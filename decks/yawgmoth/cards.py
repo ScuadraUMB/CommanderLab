@@ -292,7 +292,7 @@ card('Ravenous Chupacabra', '2BB', 'C', pt=(2, 2), sub={'Horror'}, threat=2, rol
 
 
 def _shriek(g, p):
-    _destroy_best(g, lambda c: hash(id(c)) % 5 != 0)    # ~80% of opposing creatures are nonblack nonartifact
+    _destroy_best(g, lambda c: (c.p + c.t) % 5 != 0)    # ~80% of opposing creatures count as nonblack nonartifact
     if g.flags.pop('evoke', False):
         g.sac(p)
 card('Shriekmaw', '4B', 'C', pt=(3, 2), kw={'fear'}, sub={'Elemental'}, threat=2, role='removal', val=2, etb=_shriek)
@@ -384,7 +384,7 @@ CARDS['Necromancy']['types'] = {'S'}; CARDS['Necromancy']['spell'] = _reanimate
 
 
 def best_gy_creature(g, max_mv=99):
-    cs = [c for c in set(g.gy) if c in CARDS and 'C' in CARDS[c]['types'] and CARDS[c]['mv'] <= max_mv]
+    cs = [c for c in sorted(set(g.gy)) if c in CARDS and 'C' in CARDS[c]['types'] and CARDS[c]['mv'] <= max_mv]
     if not cs:
         return None
     return max(cs, key=lambda c: CARDS[c]['val'] + (1.5 if CARDS[c].get('etb') else 0))
@@ -392,7 +392,7 @@ def best_gy_creature(g, max_mv=99):
 
 def _agadeem(g, x=0, **kw):  # return creature cards with different mana values X or less
     taken = set()
-    cs = sorted([c for c in set(g.gy) if c in CARDS and 'C' in CARDS[c]['types'] and CARDS[c]['mv'] <= x],
+    cs = sorted([c for c in sorted(set(g.gy)) if c in CARDS and 'C' in CARDS[c]['types'] and CARDS[c]['mv'] <= x],
                 key=lambda c: -CARDS[c]['val'])
     for c in cs:
         if CARDS[c]['mv'] not in taken:

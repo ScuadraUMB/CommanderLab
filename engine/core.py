@@ -95,7 +95,7 @@ class Win(Exception):
 # ------------------------------------------------------------------- objects
 class Perm:
     __slots__ = ('uid', 'name', 'tapped', 'sick', 'plus', 'minus', 'token', 'dmg',
-                 'tp', 'tt', 'tkw', 'equip', 'loy', 'dt_hit', 'entered')
+                 'tp', 'tt', 'tkw', 'equip', 'loy', 'dt_hit', 'entered', 'xsub', 'pkw', 'data')
 
     def __init__(self, uid, name, token=False):
         self.uid, self.name, self.token = uid, name, token
@@ -103,6 +103,7 @@ class Perm:
         self.plus = 0; self.minus = 0; self.dmg = 0
         self.tp = 0; self.tt = 0; self.tkw = set()
         self.equip = None; self.loy = 0; self.dt_hit = False; self.entered = 0
+        self.xsub = set(); self.pkw = set(); self.data = {}
 
     @property
     def d(self):
@@ -199,10 +200,10 @@ class Game:
         return any(p.name == name for p in self.perms)
 
     def creatures(self):
-        return [p for p in self.perms if 'C' in p.d['types']]
+        return [p for p in self.perms if 'C' in p.d['types'] or p.data.get('creature')]
 
     def is_creature(self, p):
-        return 'C' in p.d['types']
+        return 'C' in p.d['types'] or p.data.get('creature', False)
 
     def new_uid(self):
         self.uid += 1
@@ -210,11 +211,24 @@ class Game:
 
     # ---------------------------------------------------------- P/T
     def kws(self, p):
-        return p.d['kw'] | p.tkw
+        return p.d['kw'] | p.tkw | p.pkw
+
+    def is_type(self, p, t):
+        d = p.d
+        return t in d['sub'] or t in p.xsub or 'changeling' in d['kw']
+
+    def count_type(self, t):
+        return sum(1 for p in self.creatures() if self.is_type(p, t))
+
+    def base_pt(self, p):
+        d = p.d
+        f = d.get('pt_fn')
+        if f:
+            return f(self, p)
+        return d['pt'] if d['pt'] else (0, 0)
 
     def power(self, p):
-        d = p.d
-        base = d['pt'][0] if d['pt'] else 0
+        base = self.base_pt(p)[0]
         v = base + p.plus - p.minus + p.tp
         for q in self.perms:
             h = CARDS[q.name].get('buff')
@@ -223,8 +237,7 @@ class Game:
         return v
 
     def tough(self, p):
-        d = p.d
-        base = d['pt'][1] if d['pt'] else 0
+        base = self.base_pt(p)[1]
         v = base + p.plus - p.minus + p.tt
         for q in self.perms:
             h = CARDS[q.name].get('buff')
@@ -310,6 +323,11 @@ class Game:
         p.plus, p.minus = plus, minus
         p.entered = self.round
         d = CARDS[name]
+        if 'C' in d['types']:
+            for q in self.perms:
+                h = CARDS[q.name].get('enter_plus')
+                if h:
+                    p.plus += h(self, q, p)
         if 'P' in d['types']:
             p.loy = d.get('loyalty', 3)
         self.perms.append(p)
@@ -409,7 +427,7 @@ class Game:
 
     def gy_event(self, ev, *a):
         """Triggers of cards in my graveyard (Nether Traitor, Bloodghast)."""
-        for name in list(set(self.gy)):
+        for name in sorted(set(self.gy)):
             h = CARDS.get(name, {}).get('gy_' + ev)
             if h:
                 h(self, name, *a)
@@ -490,11 +508,16 @@ class Game:
             if LANDS[L['n']]['swamp'] and self.has('Crypt Ghast'):
                 self.pool.append('B')
         for p in self.perms:
-            m = p.d.get('mana')
+            p.tapped = False
+            d = p.d
+            if 'C' in d['types'] and p.sick:
+                continue
+            f = d.get('mana_fn')
+            m = f(self, p) if f else d.get('mana')
             if m:
                 self.pool += list(m)
-        for p in self.perms:
-            p.tapped = False
+                if 'C' in d['types']:
+                    p.tapped = True
 
     def cost(self, name, alt=None):
         d = CARDS[name]
@@ -565,6 +588,10 @@ class Game:
         m = self.aggro_mult()
         for i in self.living():
             if self.rng.random() < self.P['p_counter'] * m:
+                if CARDS[name].get('uncounterable'):
+                    return False
+                if hasattr(self.plan, 'stop_counter') and self.plan.stop_counter(self, name):
+                    return False
                 self.L('COUNTERED', name)
                 return True
         return False
@@ -578,6 +605,10 @@ class Game:
             self.hand.remove(name)
         elif zone == 'cmd':
             self.cmd_zone = False
+        elif zone == 'lib':
+            self.lib.remove(name)
+        elif zone == 'exile':
+            self.exile.remove(name)
         self.casts[name] += 1
         d = CARDS[name]
         self.A += d['salt'] if d['salt'] is not None else 0.5
@@ -604,7 +635,7 @@ class Game:
         h = d.get('spell')
         if h:
             h(self, x=x, **kw)
-        if name not in self.exile:
+        if name not in self.exile and not d.get('no_gy'):
             self.gy.append(name)
 
     def play_land(self):
@@ -625,6 +656,18 @@ class Game:
         tapped = d['etb'] == 'tapped'
         if d['etb'] == 'castle':
             tapped = not any(LANDS[x['n']]['swamp'] for x in self.lands)
+        if d['etb'] == 'castle_forest':
+            tapped = not any(x['n'] == 'Forest' for x in self.lands)
+        if d.get('hideaway'):
+            k = d['hideaway']
+            top = [self.lib.pop() for _ in range(min(k, len(self.lib)))]
+            if top:
+                best = max(top, key=lambda c: (c in CARDS and not self.is_land(c),
+                                               CARDS[c]['val'] if c in CARDS else 0, c))
+                top.remove(best)
+                self.flags['mosswort'] = best
+                for c in top:
+                    self.lib.insert(0, c)
         if d['etb'] == 'mdfc':
             if self.life > 15:
                 self.lose_life(3)
@@ -639,6 +682,32 @@ class Game:
         self.emit('landfall')
         self.gy_event('landfall')
         return True
+
+    def put_land(self, n, tapped=True):
+        """A land enters from an effect (search, return from graveyard)."""
+        self.lands.append(dict(n=n, tapped=tapped))
+        if not tapped:
+            self.pool.append(LANDS[n]['prod'])
+        self.emit('landfall')
+        self.gy_event('landfall')
+
+    def fetch_basic(self, tapped=True, basic='Forest'):
+        if basic in self.lib:
+            self.lib.remove(basic)
+            self.rng.shuffle(self.lib)
+            self.put_land(basic, tapped)
+            return True
+        return False
+
+    def mill(self, n):
+        out = []
+        for _ in range(n):
+            if self.lib:
+                out.append(self.lib.pop())
+        self.gy += out
+        if out:
+            self.emit('discard', out)
+        return out
 
     # ---------------------------------------------------------- archenemy
     def p_me(self):
@@ -709,6 +778,16 @@ class Game:
                 self.drain(i, pw, p.name)
                 if pw > 0:
                     self.emit('combat_damage', p, i)
+                    if 'trash_draw' in p.tkw:
+                        self.draw(2)
+                continue
+            if self.flags.get('ruxa') and 'vanilla' in p.d['kw']:
+                self.drain(i, pw, p.name)
+                if pw > 0:
+                    self.emit('combat_damage', p, i)
+                p.dmg += max(0, self.opower(c))
+                if c.dt and self.opower(c) > 0:
+                    p.dt_hit = True
                 continue
             need = 1 if dt else max(0, self.otough(c) - c.dmg)
             c.dmg += min(pw, need) if 'trample' in self.kws(p) else pw
@@ -732,6 +811,7 @@ class Game:
             return
         for c in atk:
             c.tapped = True
+        self.emit('opp_combat')
         blocks = self.plan.blocks(self, atk) if hasattr(self.plan, 'blocks') else default_blocks(self, atk)
         dmg = 0
         for c in atk:
@@ -777,7 +857,7 @@ class Game:
         cands = []
         for p in self.perms:
             d = p.d
-            if p.uid in prot or p.token or 'L' in d['types']:
+            if p.uid in prot or p.token or 'L' in d['types'] or self.kws(p) & {'hexproof', 'shroud'}:
                 continue
             if kind == 'C' and 'C' not in d['types']:
                 continue
@@ -892,13 +972,14 @@ class Game:
         self.died_mine_turn = 0
         for o in self.opps:
             o.lost_turn = 0
-        self.untap_mana()
         for p in self.perms:
             p.sick = False
+        self.untap_mana()
         self.emit('upkeep')
         self.emit('any_upkeep')
         n = 0 if (self.round == 1 and self.seat == 0) else 1
         self.draw(n)
+        self.emit('draw_step')
         self.plan.main(self, 1)
         self.plan.combat(self)
         self.plan.main(self, 2)

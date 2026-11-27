@@ -334,7 +334,7 @@ def try_ritual(g, n):
 
 def cast_best(g):
     cands = []
-    for n in set(g.hand):
+    for n in sorted(set(g.hand)):
         if n not in CARDS or n == 'BLANK':
             continue
         if g.is_land(n) and n != "Agadeem's Awakening // Agadeem, the Undercrypt":
