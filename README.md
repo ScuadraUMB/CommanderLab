@@ -4,11 +4,18 @@ Monte Carlo simulations of Commander decks: how fast they win, how often, and wh
 cards pull their weight, against a pod of three abstract opponents. Includes a practice
 trainer that grades your play like a chess analysis board.
 
-Deck 1 is Nekusar, the Mindrazer. Yawgmoth, Thran Physician and Beorn the Fierce are next.
+Decks: Nekusar, the Mindrazer (own simulator, `decks/nekusar/`), Yawgmoth, Thran Physician
+(on the shared engine, `engine/`), and Beorn the Fierce (decklist in; model next).
 
 ## Layout
 
 ```
+engine/core.py          shared rules core: zones, mana, triggers, counters, tokens, combat, opponents
+decks/yawgmoth/         deck.txt, cards.py (card definitions), plan.py (AI), run.py (runner)
+decks/beorn/            deck.txt
+tests/test_yawgmoth.py  rules checks on the engine (python3 tests/test_yawgmoth.py)
+experiments/yawgmoth/   exp1.py (baseline modes), exp2.py (card value), trace.py (one game, logged)
+experiments/calibrate_opponents.py  matches the new opponents to the old opponent model
 decks/nekusar/          the Nekusar simulator and its decklists
   sim.py                rules, mana, opponents, interaction, AI (Python)
   runner.py             batch runner (2 processes) and summary statistics
@@ -64,13 +71,35 @@ Known blind spots: your creatures never attack, opponent threats are only a powe
 Rebuild with `python3 build.py`. Tests: `node test_ai.js` (AI matches Python), `node test_human.js`
 (3,000 random games with tapping and stack responses), `node test_rules.js` (16 rules checks).
 
+## The shared engine
+
+`engine/core.py` holds the rules every deck uses; a deck adds `cards.py` (each card as data plus
+small hook functions: on enter, on a creature dying, on upkeep, and so on) and `plan.py` (its AI).
+`unmodeled()` lists any card in a decklist with no definition, so nothing is silently blanked.
+
+Opponents now have real creatures (power, toughness, flying, reach, deathtouch) instead of a
+board-power number. They block with a simple heuristic (free kills, chump when the attack is
+lethal or big, sometimes trade) and attack you with most of their untapped creatures when you are
+their target. Their creatures also die to the rest of the table at a fixed rate (`attrition`). The
+settings `p_creature=0.5, attrition=0.08` were chosen so the damage you take by round matches the
+old Nekusar opponent model (`experiments/calibrate_opponents.py`).
+
+Run Yawgmoth from the repo root:
+
+```
+python3 decks/yawgmoth/run.py goldfish 500         # quick check
+python3 experiments/yawgmoth/exp1.py                # baseline in all modes
+python3 experiments/yawgmoth/exp2.py                # card value (about 18 minutes)
+python3 experiments/yawgmoth/trace.py archenemy 7   # one game, every action logged
+```
+
 ## Roadmap: a shared engine for more decks
 
 Nekusar's simulator is written for one deck. Yawgmoth and Beorn need things it doesn't model:
 creatures with power and toughness, combat against opposing blockers, tokens, sacrifice,
 death and enter-the-battlefield triggers, +1/+1 and -1/-1 counters, reanimation and multi-card combos.
 
-The plan:
+The plan (1 and 2 are done for Yawgmoth):
 1. `engine/`: one rules core (zones, mana, turns, triggers, combat against abstract boards, the pod and interaction model) with cards described as data made from effect pieces.
 2. `decks/<name>/plan.py`: each deck's AI priorities and win conditions.
 3. An unmodeled-card report, so anything the engine can't represent is listed rather than silently blanked.
