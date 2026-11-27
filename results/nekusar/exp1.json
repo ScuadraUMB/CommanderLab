@@ -1,0 +1,3321 @@
+{
+ "base_goldfish": {
+  "n": 4000,
+  "win": 0.9855,
+  "mean_turn": 7.889649923896499,
+  "median_turn": 8.0,
+  "by": {
+   "4": 0.00025,
+   "5": 0.0165,
+   "6": 0.1235,
+   "7": 0.428,
+   "8": 0.73,
+   "9": 0.87625,
+   "10": 0.93375,
+   "11": 0.95975,
+   "12": 0.975,
+   "13": 0.98,
+   "14": 0.98475,
+   "15": 0.985,
+   "16": 0.9855
+  },
+  "reasons": {
+   "win": 3942,
+   "died": 54,
+   "timeout": 4
+  },
+  "nek_first_mean": 4.766416040100251,
+  "nek_first_dist": {
+   "2": 56,
+   "3": 385,
+   "4": 1595,
+   "5": 1144,
+   "6": 448,
+   "7": 150,
+   "8": 101,
+   "9": 62,
+   "10": 20,
+   "11": 15,
+   "12": 7,
+   "13": 3,
+   "14": 1,
+   "15": 3
+  },
+  "nek_never": 0.0025,
+  "nek_casts": 0.9975,
+  "dmg_share": {
+   "Nekusar, the Mindrazer": 0.4197425914631599,
+   "Ghyrson Starn, Kelermorph": 0.0846227431846474,
+   "Sheoldred, the Apocalypse": 0.07129280743234775,
+   "Kederekt Parasite": 0.047034914322474995,
+   "Scrawling Crawler": 0.04513212969847861,
+   "Spiteful Visions": 0.04160017711979815,
+   "Razorkin Needlehead": 0.03895591220873401,
+   "Underworld Dreams": 0.03723275379512586,
+   "Phyrexian Tyranny": 0.03572055174488065,
+   "Liliana's Caress": 0.02874437101584888,
+   "Bloodchief Ascension": 0.027503696958051015,
+   "Fate Unraveler": 0.027413883852856893,
+   "Psychosis Crawler": 0.027100582323109957,
+   "Kuja, Genome Sorcerer": 0.023451663839990644,
+   "Megrim": 0.02155096789285923,
+   "Fevered Visions": 0.012768081675620128,
+   "Stormfist Crusader": 0.010029826305631909,
+   "Khorvath's Fury": 0.00010234516638399906,
+   "Waste Not (cards)": 0.0
+  },
+  "dmg_per_game": {
+   "Nekusar, the Mindrazer": 50.24025,
+   "Ghyrson Starn, Kelermorph": 10.12875,
+   "Sheoldred, the Apocalypse": 8.53325,
+   "Kederekt Parasite": 5.62975,
+   "Scrawling Crawler": 5.402,
+   "Spiteful Visions": 4.97925,
+   "Razorkin Needlehead": 4.66275,
+   "Underworld Dreams": 4.4565,
+   "Phyrexian Tyranny": 4.2755,
+   "Liliana's Caress": 3.4405,
+   "Bloodchief Ascension": 3.292,
+   "Fate Unraveler": 3.28125,
+   "Psychosis Crawler": 3.24375,
+   "Kuja, Genome Sorcerer": 2.807,
+   "Megrim": 2.5795,
+   "Fevered Visions": 1.52825,
+   "Stormfist Crusader": 1.2005,
+   "Khorvath's Fury": 0.01225,
+   "Waste Not (cards)": 0.0
+  },
+  "removed_per_game": {},
+  "saves_per_game": {},
+  "A_end": 6.201952250000001,
+  "by_nek_turn": {
+   "0": {
+    "n": 10,
+    "win": 1.0,
+    "mean_turn": 7.9
+   },
+   "2": {
+    "n": 56,
+    "win": 1.0,
+    "mean_turn": 5.875
+   },
+   "3": {
+    "n": 385,
+    "win": 0.9922077922077922,
+    "mean_turn": 6.939790575916231
+   },
+   "4": {
+    "n": 1595,
+    "win": 0.9918495297805643,
+    "mean_turn": 7.451959544879899
+   },
+   "5": {
+    "n": 1144,
+    "win": 0.9807692307692307,
+    "mean_turn": 7.953654188948307
+   },
+   "6": {
+    "n": 448,
+    "win": 0.984375,
+    "mean_turn": 8.485260770975056
+   },
+   "7": {
+    "n": 150,
+    "win": 0.9666666666666667,
+    "mean_turn": 9.275862068965518
+   },
+   "8": {
+    "n": 101,
+    "win": 0.9801980198019802,
+    "mean_turn": 10.181818181818182
+   },
+   "9": {
+    "n": 62,
+    "win": 0.967741935483871,
+    "mean_turn": 10.95
+   },
+   "10": {
+    "n": 20,
+    "win": 1.0,
+    "mean_turn": 12.2
+   },
+   "11": {
+    "n": 15,
+    "win": 1.0,
+    "mean_turn": 12.8
+   },
+   "12": {
+    "n": 7,
+    "win": 1.0,
+    "mean_turn": 13.857142857142858
+   },
+   "13": {
+    "n": 3,
+    "win": 0.6666666666666666,
+    "mean_turn": 14.0
+   },
+   "14": {
+    "n": 1,
+    "win": 1.0,
+    "mean_turn": 16.0
+   },
+   "15": {
+    "n": 3,
+    "win": 0.0,
+    "mean_turn": 0.0
+   }
+  },
+  "per_card": {
+   "Arcane Denial": {
+    "seen": 0.27375,
+    "cast_when_seen": 0.0,
+    "win10_early": 0.9266666666666666,
+    "win10_not": 0.935,
+    "n_early": 600
+   },
+   "Arcane Signet": {
+    "seen": 0.2705,
+    "cast_when_seen": 0.8364140480591498,
+    "win10_early": 0.9524680073126143,
+    "win10_not": 0.9307848247900377,
+    "n_early": 547
+   },
+   "Bedevil": {
+    "seen": 0.26425,
+    "cast_when_seen": 0.0,
+    "win10_early": 0.9258589511754068,
+    "win10_not": 0.9350159559036844,
+    "n_early": 553
+   },
+   "Blasphemous Act": {
+    "seen": 0.25225,
+    "cast_when_seen": 0.0,
+    "win10_early": 0.924812030075188,
+    "win10_not": 0.9351211072664359,
+    "n_early": 532
+   },
+   "Bloodchief Ascension": {
+    "seen": 0.2665,
+    "cast_when_seen": 0.801125703564728,
+    "win10_early": 0.9376083188908145,
+    "win10_not": 0.9330996202161846,
+    "n_early": 577
+   },
+   "Chaos Warp": {
+    "seen": 0.2565,
+    "cast_when_seen": 0.0,
+    "win10_early": 0.9269662921348315,
+    "win10_not": 0.9347951529140219,
+    "n_early": 534
+   },
+   "Counterspell": {
+    "seen": 0.269,
+    "cast_when_seen": 0.0,
+    "win10_early": 0.927797833935018,
+    "win10_not": 0.9347069065583284,
+    "n_early": 554
+   },
+   "Cyclonic Rift": {
+    "seen": 0.264,
+    "cast_when_seen": 0.00946969696969697,
+    "win10_early": 0.9066427289048474,
+    "win10_not": 0.938135347081034,
+    "n_early": 557
+   },
+   "Damnation": {
+    "seen": 0.2695,
+    "cast_when_seen": 0.0,
+    "win10_early": 0.9147424511545293,
+    "win10_not": 0.9368635437881874,
+    "n_early": 563
+   },
+   "Dark Deal": {
+    "seen": 0.2695,
+    "cast_when_seen": 0.2940630797773655,
+    "win10_early": 0.9344569288389513,
+    "win10_not": 0.9336410848240047,
+    "n_early": 534
+   },
+   "Dark Ritual": {
+    "seen": 0.273,
+    "cast_when_seen": 0.38461538461538464,
+    "win10_early": 0.9654545454545455,
+    "win10_not": 0.928695652173913,
+    "n_early": 550
+   },
+   "Dimir Signet": {
+    "seen": 0.2745,
+    "cast_when_seen": 0.8533697632058288,
+    "win10_early": 0.9523809523809523,
+    "win10_not": 0.9306728808622197,
+    "n_early": 567
+   },
+   "Drown in the Loch": {
+    "seen": 0.2635,
+    "cast_when_seen": 0.0,
+    "win10_early": 0.9197080291970803,
+    "win10_not": 0.9359791425260718,
+    "n_early": 548
+   },
+   "Echo of Eons": {
+    "seen": 0.2585,
+    "cast_when_seen": 0.25918762088974856,
+    "win10_early": 0.922509225092251,
+    "win10_not": 0.9355118565644881,
+    "n_early": 542
+   },
+   "Fate Unraveler": {
+    "seen": 0.2685,
+    "cast_when_seen": 0.5605214152700186,
+    "win10_early": 0.9269662921348315,
+    "win10_not": 0.9347951529140219,
+    "n_early": 534
+   },
+   "Feed the Swarm": {
+    "seen": 0.259,
+    "cast_when_seen": 0.0,
+    "win10_early": 0.9258589511754068,
+    "win10_not": 0.9350159559036844,
+    "n_early": 553
+   },
+   "Fellwar Stone": {
+    "seen": 0.263,
+    "cast_when_seen": 0.8498098859315589,
+    "win10_early": 0.9650959860383944,
+    "win10_not": 0.9285088999124599,
+    "n_early": 573
+   },
+   "Fevered Visions": {
+    "seen": 0.26675,
+    "cast_when_seen": 0.6522961574507966,
+    "win10_early": 0.9581151832460733,
+    "win10_not": 0.9296761015465421,
+    "n_early": 573
+   },
+   "Forced Fruition": {
+    "seen": 0.265,
+    "cast_when_seen": 0.6235849056603774,
+    "win10_early": 0.9141856392294221,
+    "win10_not": 0.937007874015748,
+    "n_early": 571
+   },
+   "Galvanic Iteration": {
+    "seen": 0.2665,
+    "cast_when_seen": 0.11444652908067542,
+    "win10_early": 0.9236234458259325,
+    "win10_not": 0.9354087867326156,
+    "n_early": 563
+   },
+   "Ghyrson Starn, Kelermorph": {
+    "seen": 0.265,
+    "cast_when_seen": 0.8141509433962264,
+    "win10_early": 0.965183752417795,
+    "win10_not": 0.9290841228825725,
+    "n_early": 517
+   },
+   "Harmonic Prodigy": {
+    "seen": 0.27075,
+    "cast_when_seen": 0.804247460757156,
+    "win10_early": 0.9640933572710951,
+    "win10_not": 0.9288411269241941,
+    "n_early": 557
+   },
+   "Infernal Grasp": {
+    "seen": 0.2635,
+    "cast_when_seen": 0.0,
+    "win10_early": 0.8789571694599627,
+    "win10_not": 0.9422466069881605,
+    "n_early": 537
+   },
+   "Izzet Signet": {
+    "seen": 0.27025,
+    "cast_when_seen": 0.8584643848288621,
+    "win10_early": 0.9622302158273381,
+    "win10_not": 0.9291521486643438,
+    "n_early": 556
+   },
+   "Jace's Archivist": {
+    "seen": 0.252,
+    "cast_when_seen": 0.7876984126984127,
+    "win10_early": 0.9534450651769087,
+    "win10_not": 0.9306959283857926,
+    "n_early": 537
+   },
+   "Kederekt Parasite": {
+    "seen": 0.2715,
+    "cast_when_seen": 0.8084714548802947,
+    "win10_early": 0.9456140350877194,
+    "win10_not": 0.9317784256559767,
+    "n_early": 570
+   },
+   "Kess, Dissident Mage": {
+    "seen": 0.2545,
+    "cast_when_seen": 0.6571709233791748,
+    "win10_early": 0.9119850187265918,
+    "win10_not": 0.9371032890940566,
+    "n_early": 534
+   },
+   "Khorvath's Fury": {
+    "seen": 0.268,
+    "cast_when_seen": 0.22201492537313433,
+    "win10_early": 0.9392857142857143,
+    "win10_not": 0.9328488372093023,
+    "n_early": 560
+   },
+   "Kuja, Genome Sorcerer": {
+    "seen": 0.26275,
+    "cast_when_seen": 0.6612749762131304,
+    "win10_early": 0.9414715719063546,
+    "win10_not": 0.932392710170488,
+    "n_early": 598
+   },
+   "Lightning Greaves": {
+    "seen": 0.2655,
+    "cast_when_seen": 0.803201506591337,
+    "win10_early": 0.9168141592920354,
+    "win10_not": 0.9365356622998544,
+    "n_early": 565
+   },
+   "Liliana's Caress": {
+    "seen": 0.2815,
+    "cast_when_seen": 0.7397868561278863,
+    "win10_early": 0.9402261712439418,
+    "win10_not": 0.9325643300798581,
+    "n_early": 619
+   },
+   "Magus of the Wheel": {
+    "seen": 0.263,
+    "cast_when_seen": 0.7642585551330798,
+    "win10_early": 0.9310344827586207,
+    "win10_not": 0.9342105263157895,
+    "n_early": 580
+   },
+   "Megrim": {
+    "seen": 0.25625,
+    "cast_when_seen": 0.7063414634146341,
+    "win10_early": 0.9356617647058824,
+    "win10_not": 0.9334490740740741,
+    "n_early": 544
+   },
+   "Negate": {
+    "seen": 0.2675,
+    "cast_when_seen": 0.0,
+    "win10_early": 0.9155405405405406,
+    "win10_not": 0.9369131455399061,
+    "n_early": 592
+   },
+   "Nightscape Familiar": {
+    "seen": 0.255,
+    "cast_when_seen": 0.7872549019607843,
+    "win10_early": 0.9413919413919414,
+    "win10_not": 0.932541980312681,
+    "n_early": 546
+   },
+   "Phyrexian Tyranny": {
+    "seen": 0.2655,
+    "cast_when_seen": 0.7109227871939736,
+    "win10_early": 0.8553571428571428,
+    "win10_not": 0.9465116279069767,
+    "n_early": 560
+   },
+   "Propaganda": {
+    "seen": 0.26325,
+    "cast_when_seen": 0.0,
+    "win10_early": 0.9243856332703214,
+    "win10_not": 0.9351771823681936,
+    "n_early": 529
+   },
+   "Psychosis Crawler": {
+    "seen": 0.26875,
+    "cast_when_seen": 0.5730232558139535,
+    "win10_early": 0.945054945054945,
+    "win10_not": 0.9319629415170817,
+    "n_early": 546
+   },
+   "Rakdos Signet": {
+    "seen": 0.257,
+    "cast_when_seen": 0.8647859922178989,
+    "win10_early": 0.9657142857142857,
+    "win10_not": 0.9289208633093525,
+    "n_early": 525
+   },
+   "Razorkin Needlehead": {
+    "seen": 0.25875,
+    "cast_when_seen": 0.7188405797101449,
+    "win10_early": 0.9481481481481482,
+    "win10_not": 0.9315028901734104,
+    "n_early": 540
+   },
+   "Reforge the Soul": {
+    "seen": 0.276,
+    "cast_when_seen": 0.35688405797101447,
+    "win10_early": 0.9326765188834154,
+    "win10_not": 0.9339427897375405,
+    "n_early": 609
+   },
+   "Scrawling Crawler": {
+    "seen": 0.27175,
+    "cast_when_seen": 0.7221711131554738,
+    "win10_early": 0.98014440433213,
+    "win10_not": 0.926291352292513,
+    "n_early": 554
+   },
+   "Sheoldred, the Apocalypse": {
+    "seen": 0.26525,
+    "cast_when_seen": 0.8020735155513666,
+    "win10_early": 0.9502762430939227,
+    "win10_not": 0.9311541799247903,
+    "n_early": 543
+   },
+   "Sigil of Sleep": {
+    "seen": 0.27,
+    "cast_when_seen": 0.0,
+    "win10_early": 0.9158415841584159,
+    "win10_not": 0.9369475545079552,
+    "n_early": 606
+   },
+   "Sol Ring": {
+    "seen": 0.277,
+    "cast_when_seen": 0.8835740072202166,
+    "win10_early": 0.968978102189781,
+    "win10_not": 0.9281575898030128,
+    "n_early": 548
+   },
+   "Spiteful Visions": {
+    "seen": 0.27325,
+    "cast_when_seen": 0.7035681610247027,
+    "win10_early": 0.9472759226713533,
+    "win10_not": 0.9315068493150684,
+    "n_early": 569
+   },
+   "Stormfist Crusader": {
+    "seen": 0.27775,
+    "cast_when_seen": 0.7452745274527453,
+    "win10_early": 0.9713322091062394,
+    "win10_not": 0.9272086879953038,
+    "n_early": 593
+   },
+   "Swiftfoot Boots": {
+    "seen": 0.2615,
+    "cast_when_seen": 0.8135755258126195,
+    "win10_early": 0.9084380610412927,
+    "win10_not": 0.9378449027011327,
+    "n_early": 557
+   },
+   "Talisman of Creativity": {
+    "seen": 0.27925,
+    "cast_when_seen": 0.8710832587287377,
+    "win10_early": 0.9744463373083475,
+    "win10_not": 0.9267506592440669,
+    "n_early": 587
+   },
+   "Talisman of Dominance": {
+    "seen": 0.26225,
+    "cast_when_seen": 0.8627264061010487,
+    "win10_early": 0.975517890772128,
+    "win10_not": 0.927356586912655,
+    "n_early": 531
+   },
+   "Talisman of Indulgence": {
+    "seen": 0.26825,
+    "cast_when_seen": 0.8816402609506058,
+    "win10_early": 0.965034965034965,
+    "win10_not": 0.9285297549591599,
+    "n_early": 572
+   },
+   "Teferi's Puzzle Box": {
+    "seen": 0.25375,
+    "cast_when_seen": 0.632512315270936,
+    "win10_early": 0.9531531531531532,
+    "win10_not": 0.9306240928882439,
+    "n_early": 555
+   },
+   "Terminate": {
+    "seen": 0.263,
+    "cast_when_seen": 0.0,
+    "win10_early": 0.9145907473309609,
+    "win10_not": 0.9368819080860966,
+    "n_early": 562
+   },
+   "Thought Vessel": {
+    "seen": 0.2695,
+    "cast_when_seen": 0.8376623376623377,
+    "win10_early": 0.9405594405594405,
+    "win10_not": 0.9326137689614936,
+    "n_early": 572
+   },
+   "Time Spiral": {
+    "seen": 0.259,
+    "cast_when_seen": 0.20366795366795368,
+    "win10_early": 0.9188679245283019,
+    "win10_not": 0.9360230547550432,
+    "n_early": 530
+   },
+   "Toxic Deluge": {
+    "seen": 0.262,
+    "cast_when_seen": 0.0,
+    "win10_early": 0.9211009174311927,
+    "win10_not": 0.9357452966714906,
+    "n_early": 545
+   },
+   "Twincast": {
+    "seen": 0.27475,
+    "cast_when_seen": 0.10464058234758872,
+    "win10_early": 0.9373913043478261,
+    "win10_not": 0.9331386861313868,
+    "n_early": 575
+   },
+   "Underworld Dreams": {
+    "seen": 0.28525,
+    "cast_when_seen": 0.6669588080631026,
+    "win10_early": 0.9343434343434344,
+    "win10_not": 0.9336465061655901,
+    "n_early": 594
+   },
+   "Waste Not": {
+    "seen": 0.25925,
+    "cast_when_seen": 0.7492767598842816,
+    "win10_early": 0.9202772963604853,
+    "win10_not": 0.9360210341805434,
+    "n_early": 577
+   },
+   "Wheel and Deal": {
+    "seen": 0.268,
+    "cast_when_seen": 0.3871268656716418,
+    "win10_early": 0.9559633027522936,
+    "win10_not": 0.9302460202604921,
+    "n_early": 545
+   },
+   "Whispering Madness": {
+    "seen": 0.2635,
+    "cast_when_seen": 0.2846299810246679,
+    "win10_early": 0.9183303085299456,
+    "win10_not": 0.9362133951870107,
+    "n_early": 551
+   },
+   "Windfall": {
+    "seen": 0.263,
+    "cast_when_seen": 0.47718631178707227,
+    "win10_early": 0.9485714285714286,
+    "win10_not": 0.9315107913669065,
+    "n_early": 525
+   },
+   "Winds of Change": {
+    "seen": 0.2685,
+    "cast_when_seen": 0.5595903165735568,
+    "win10_early": 0.9382716049382716,
+    "win10_not": 0.933003204194582,
+    "n_early": 567
+   }
+  }
+ },
+ "base_flat": {
+  "n": 4000,
+  "win": 0.5925,
+  "mean_turn": 9.40084388185654,
+  "median_turn": 9.0,
+  "by": {
+   "4": 0.0,
+   "5": 0.00425,
+   "6": 0.03,
+   "7": 0.1115,
+   "8": 0.23025,
+   "9": 0.3405,
+   "10": 0.429,
+   "11": 0.49575,
+   "12": 0.53825,
+   "13": 0.56425,
+   "14": 0.57775,
+   "15": 0.5885,
+   "16": 0.5925
+  },
+  "reasons": {
+   "win": 2370,
+   "opponent_won": 1307,
+   "timeout": 50,
+   "died": 273
+  },
+  "nek_first_mean": 5.143342924404918,
+  "nek_first_dist": {
+   "2": 52,
+   "3": 312,
+   "4": 1284,
+   "5": 1034,
+   "6": 515,
+   "7": 265,
+   "8": 145,
+   "9": 95,
+   "10": 51,
+   "11": 34,
+   "12": 18,
+   "13": 6,
+   "14": 4,
+   "15": 5,
+   "16": 3
+  },
+  "nek_never": 0.04425,
+  "nek_casts": 1.93125,
+  "dmg_share": {
+   "Nekusar, the Mindrazer": 0.4397055816806379,
+   "Sheoldred, the Apocalypse": 0.06067198255298848,
+   "Ghyrson Starn, Kelermorph": 0.06050841682000954,
+   "Spiteful Visions": 0.050719007701219926,
+   "Scrawling Crawler": 0.04612826279561098,
+   "Kederekt Parasite": 0.04456893614121175,
+   "Underworld Dreams": 0.044130034757718255,
+   "Razorkin Needlehead": 0.03872146118721461,
+   "Phyrexian Tyranny": 0.03147277312069788,
+   "Fate Unraveler": 0.03050500920057248,
+   "Liliana's Caress": 0.026530361889184215,
+   "Bloodchief Ascension": 0.025658011313296532,
+   "Kuja, Genome Sorcerer": 0.024515777277993592,
+   "Psychosis Crawler": 0.022460301233558237,
+   "Megrim": 0.022302187691678594,
+   "Fevered Visions": 0.019668779390717643,
+   "Stormfist Crusader": 0.011111565460369385,
+   "Khorvath's Fury": 0.0006215497853199755,
+   "Waste Not (cards)": 0.0
+  },
+  "dmg_per_game": {
+   "Nekusar, the Mindrazer": 40.32375,
+   "Sheoldred, the Apocalypse": 5.564,
+   "Ghyrson Starn, Kelermorph": 5.549,
+   "Spiteful Visions": 4.65125,
+   "Scrawling Crawler": 4.23025,
+   "Kederekt Parasite": 4.08725,
+   "Underworld Dreams": 4.047,
+   "Razorkin Needlehead": 3.551,
+   "Phyrexian Tyranny": 2.88625,
+   "Fate Unraveler": 2.7975,
+   "Liliana's Caress": 2.433,
+   "Bloodchief Ascension": 2.353,
+   "Kuja, Genome Sorcerer": 2.24825,
+   "Psychosis Crawler": 2.05975,
+   "Megrim": 2.04525,
+   "Fevered Visions": 1.80375,
+   "Stormfist Crusader": 1.019,
+   "Khorvath's Fury": 0.057,
+   "Waste Not (cards)": 0.0
+  },
+  "removed_per_game": {
+   "Nekusar, the Mindrazer": 0.786,
+   "Nightscape Familiar": 0.07875,
+   "Stormfist Crusader": 0.07325,
+   "Scrawling Crawler": 0.07225,
+   "Razorkin Needlehead": 0.06975,
+   "Sheoldred, the Apocalypse": 0.065,
+   "Kederekt Parasite": 0.0645,
+   "Harmonic Prodigy": 0.064,
+   "Jace's Archivist": 0.06125,
+   "Kuja, Genome Sorcerer": 0.056,
+   "Kess, Dissident Mage": 0.05525,
+   "Magus of the Wheel": 0.05475,
+   "Ghyrson Starn, Kelermorph": 0.054,
+   "Fate Unraveler": 0.0495,
+   "Bloodchief Ascension": 0.04475,
+   "Liliana's Caress": 0.03725,
+   "Psychosis Crawler": 0.03575,
+   "Sol Ring": 0.0335,
+   "Megrim": 0.03325,
+   "Waste Not": 0.0315,
+   "Teferi's Puzzle Box": 0.0315,
+   "Phyrexian Tyranny": 0.03125,
+   "Underworld Dreams": 0.02975,
+   "Spiteful Visions": 0.027,
+   "Propaganda": 0.02075,
+   "Fevered Visions": 0.01775,
+   "Forced Fruition": 0.01425
+  },
+  "saves_per_game": {
+   "Arcane Denial": 0.05675,
+   "Counterspell": 0.0555,
+   "Negate": 0.05425,
+   "Drown in the Loch": 0.04575,
+   "Cyclonic Rift": 0.0065,
+   "Terminate": 0.004,
+   "Infernal Grasp": 0.00325,
+   "Chaos Warp": 0.00225,
+   "Bedevil": 0.00175
+  },
+  "A_end": 8.285851749999999,
+  "by_nek_turn": {
+   "0": {
+    "n": 177,
+    "win": 0.0847457627118644,
+    "mean_turn": 9.333333333333334
+   },
+   "2": {
+    "n": 52,
+    "win": 0.7307692307692307,
+    "mean_turn": 7.473684210526316
+   },
+   "3": {
+    "n": 312,
+    "win": 0.7211538461538461,
+    "mean_turn": 8.573333333333334
+   },
+   "4": {
+    "n": 1284,
+    "win": 0.6713395638629284,
+    "mean_turn": 8.904872389791183
+   },
+   "5": {
+    "n": 1034,
+    "win": 0.6402321083172147,
+    "mean_turn": 9.43655589123867
+   },
+   "6": {
+    "n": 515,
+    "win": 0.5436893203883495,
+    "mean_turn": 10.014285714285714
+   },
+   "7": {
+    "n": 265,
+    "win": 0.5283018867924528,
+    "mean_turn": 10.514285714285714
+   },
+   "8": {
+    "n": 145,
+    "win": 0.45517241379310347,
+    "mean_turn": 10.787878787878787
+   },
+   "9": {
+    "n": 95,
+    "win": 0.4421052631578947,
+    "mean_turn": 11.833333333333334
+   },
+   "10": {
+    "n": 51,
+    "win": 0.37254901960784315,
+    "mean_turn": 12.210526315789474
+   },
+   "11": {
+    "n": 34,
+    "win": 0.35294117647058826,
+    "mean_turn": 13.666666666666666
+   },
+   "12": {
+    "n": 18,
+    "win": 0.3333333333333333,
+    "mean_turn": 13.333333333333334
+   },
+   "13": {
+    "n": 6,
+    "win": 0.5,
+    "mean_turn": 14.333333333333334
+   },
+   "14": {
+    "n": 4,
+    "win": 0.0,
+    "mean_turn": 0.0
+   },
+   "15": {
+    "n": 5,
+    "win": 0.0,
+    "mean_turn": 0.0
+   },
+   "16": {
+    "n": 3,
+    "win": 0.0,
+    "mean_turn": 0.0
+   }
+  },
+  "per_card": {
+   "Arcane Denial": {
+    "seen": 0.272,
+    "cast_when_seen": 0.25827205882352944,
+    "win10_early": 0.42984014209591476,
+    "win10_not": 0.4288623799825429,
+    "n_early": 563
+   },
+   "Arcane Signet": {
+    "seen": 0.2655,
+    "cast_when_seen": 0.8775894538606404,
+    "win10_early": 0.5297619047619048,
+    "win10_not": 0.4144736842105263,
+    "n_early": 504
+   },
+   "Bedevil": {
+    "seen": 0.27,
+    "cast_when_seen": 0.19444444444444445,
+    "win10_early": 0.44337811900191937,
+    "win10_not": 0.4268467950560506,
+    "n_early": 521
+   },
+   "Blasphemous Act": {
+    "seen": 0.25275,
+    "cast_when_seen": 0.11177052423343224,
+    "win10_early": 0.39166666666666666,
+    "win10_not": 0.4340909090909091,
+    "n_early": 480
+   },
+   "Bloodchief Ascension": {
+    "seen": 0.266,
+    "cast_when_seen": 0.8430451127819549,
+    "win10_early": 0.4582560296846011,
+    "win10_not": 0.42444380236925744,
+    "n_early": 539
+   },
+   "Chaos Warp": {
+    "seen": 0.25925,
+    "cast_when_seen": 0.23529411764705882,
+    "win10_early": 0.3975659229208925,
+    "win10_not": 0.433418876532649,
+    "n_early": 493
+   },
+   "Counterspell": {
+    "seen": 0.26725,
+    "cast_when_seen": 0.2432179607109448,
+    "win10_early": 0.39801980198019804,
+    "win10_not": 0.4334763948497854,
+    "n_early": 505
+   },
+   "Cyclonic Rift": {
+    "seen": 0.26625,
+    "cast_when_seen": 0.02535211267605634,
+    "win10_early": 0.3988439306358382,
+    "win10_not": 0.4334961218040793,
+    "n_early": 519
+   },
+   "Damnation": {
+    "seen": 0.27275,
+    "cast_when_seen": 0.06599450045829514,
+    "win10_early": 0.390625,
+    "win10_not": 0.43463302752293576,
+    "n_early": 512
+   },
+   "Dark Deal": {
+    "seen": 0.26925,
+    "cast_when_seen": 0.2692664809656453,
+    "win10_early": 0.44488977955911824,
+    "win10_not": 0.4267352185089974,
+    "n_early": 499
+   },
+   "Dark Ritual": {
+    "seen": 0.265,
+    "cast_when_seen": 0.5226415094339623,
+    "win10_early": 0.48214285714285715,
+    "win10_not": 0.4213386727688787,
+    "n_early": 504
+   },
+   "Dimir Signet": {
+    "seen": 0.26525,
+    "cast_when_seen": 0.8991517436380773,
+    "win10_early": 0.4632768361581921,
+    "win10_not": 0.42375324300951284,
+    "n_early": 531
+   },
+   "Drown in the Loch": {
+    "seen": 0.25375,
+    "cast_when_seen": 0.22857142857142856,
+    "win10_early": 0.41700404858299595,
+    "win10_not": 0.4306902452937821,
+    "n_early": 494
+   },
+   "Echo of Eons": {
+    "seen": 0.25575,
+    "cast_when_seen": 0.30498533724340177,
+    "win10_early": 0.44861660079051385,
+    "win10_not": 0.4261591299370349,
+    "n_early": 506
+   },
+   "Fate Unraveler": {
+    "seen": 0.26225,
+    "cast_when_seen": 0.6501429933269781,
+    "win10_early": 0.4303030303030303,
+    "win10_not": 0.4288159771754636,
+    "n_early": 495
+   },
+   "Feed the Swarm": {
+    "seen": 0.253,
+    "cast_when_seen": 0.34881422924901184,
+    "win10_early": 0.3988212180746562,
+    "win10_not": 0.4334001718705242,
+    "n_early": 509
+   },
+   "Fellwar Stone": {
+    "seen": 0.26325,
+    "cast_when_seen": 0.8964862298195632,
+    "win10_early": 0.5447619047619048,
+    "win10_not": 0.4115107913669065,
+    "n_early": 525
+   },
+   "Fevered Visions": {
+    "seen": 0.263,
+    "cast_when_seen": 0.7034220532319392,
+    "win10_early": 0.5190839694656488,
+    "win10_not": 0.4154200230149597,
+    "n_early": 524
+   },
+   "Forced Fruition": {
+    "seen": 0.267,
+    "cast_when_seen": 0.6104868913857678,
+    "win10_early": 0.4584139264990329,
+    "win10_not": 0.42463393626184326,
+    "n_early": 517
+   },
+   "Galvanic Iteration": {
+    "seen": 0.25975,
+    "cast_when_seen": 0.18190567853705486,
+    "win10_early": 0.3798449612403101,
+    "win10_not": 0.4362801377726751,
+    "n_early": 516
+   },
+   "Ghyrson Starn, Kelermorph": {
+    "seen": 0.2495,
+    "cast_when_seen": 0.8326653306613226,
+    "win10_early": 0.4693446088794926,
+    "win10_not": 0.4235894527927417,
+    "n_early": 473
+   },
+   "Harmonic Prodigy": {
+    "seen": 0.265,
+    "cast_when_seen": 0.8415094339622642,
+    "win10_early": 0.4592445328031809,
+    "win10_not": 0.42464969974263655,
+    "n_early": 503
+   },
+   "Infernal Grasp": {
+    "seen": 0.26875,
+    "cast_when_seen": 0.3041860465116279,
+    "win10_early": 0.3884462151394422,
+    "win10_not": 0.434819897084048,
+    "n_early": 502
+   },
+   "Izzet Signet": {
+    "seen": 0.26875,
+    "cast_when_seen": 0.8902325581395348,
+    "win10_early": 0.5115830115830116,
+    "win10_not": 0.4167145318782309,
+    "n_early": 518
+   },
+   "Jace's Archivist": {
+    "seen": 0.25025,
+    "cast_when_seen": 0.8261738261738262,
+    "win10_early": 0.44672131147540983,
+    "win10_not": 0.4265375854214123,
+    "n_early": 488
+   },
+   "Kederekt Parasite": {
+    "seen": 0.2625,
+    "cast_when_seen": 0.8495238095238096,
+    "win10_early": 0.46934865900383144,
+    "win10_not": 0.42294422081656124,
+    "n_early": 522
+   },
+   "Kess, Dissident Mage": {
+    "seen": 0.25725,
+    "cast_when_seen": 0.6987366375121478,
+    "win10_early": 0.37474541751527496,
+    "win10_not": 0.43659162154459963,
+    "n_early": 491
+   },
+   "Khorvath's Fury": {
+    "seen": 0.25975,
+    "cast_when_seen": 0.24735322425409048,
+    "win10_early": 0.40078585461689586,
+    "win10_not": 0.433113720996849,
+    "n_early": 509
+   },
+   "Kuja, Genome Sorcerer": {
+    "seen": 0.25975,
+    "cast_when_seen": 0.7006737247353224,
+    "win10_early": 0.4528301886792453,
+    "win10_not": 0.42536023054755046,
+    "n_early": 530
+   },
+   "Lightning Greaves": {
+    "seen": 0.26125,
+    "cast_when_seen": 0.7559808612440191,
+    "win10_early": 0.4098671726755218,
+    "win10_not": 0.43190325367117766,
+    "n_early": 527
+   },
+   "Liliana's Caress": {
+    "seen": 0.28075,
+    "cast_when_seen": 0.8183437221727515,
+    "win10_early": 0.43859649122807015,
+    "win10_not": 0.4274052478134111,
+    "n_early": 570
+   },
+   "Magus of the Wheel": {
+    "seen": 0.262,
+    "cast_when_seen": 0.8110687022900763,
+    "win10_early": 0.44485981308411215,
+    "win10_not": 0.42655122655122657,
+    "n_early": 535
+   },
+   "Megrim": {
+    "seen": 0.257,
+    "cast_when_seen": 0.7577821011673151,
+    "win10_early": 0.4077868852459016,
+    "win10_not": 0.4319476082004556,
+    "n_early": 488
+   },
+   "Negate": {
+    "seen": 0.26025,
+    "cast_when_seen": 0.2670509125840538,
+    "win10_early": 0.4226618705035971,
+    "win10_not": 0.43002322880371663,
+    "n_early": 556
+   },
+   "Nightscape Familiar": {
+    "seen": 0.2595,
+    "cast_when_seen": 0.8092485549132948,
+    "win10_early": 0.3971774193548387,
+    "win10_not": 0.4335045662100457,
+    "n_early": 496
+   },
+   "Phyrexian Tyranny": {
+    "seen": 0.259,
+    "cast_when_seen": 0.75,
+    "win10_early": 0.3384321223709369,
+    "win10_not": 0.4426229508196721,
+    "n_early": 523
+   },
+   "Propaganda": {
+    "seen": 0.25725,
+    "cast_when_seen": 0.6822157434402333,
+    "win10_early": 0.37995824634655534,
+    "win10_not": 0.4356716841806305,
+    "n_early": 479
+   },
+   "Psychosis Crawler": {
+    "seen": 0.262,
+    "cast_when_seen": 0.6135496183206107,
+    "win10_early": 0.432,
+    "win10_not": 0.42857142857142855,
+    "n_early": 500
+   },
+   "Rakdos Signet": {
+    "seen": 0.25775,
+    "cast_when_seen": 0.8884578079534433,
+    "win10_early": 0.47401247401247404,
+    "win10_not": 0.42284739982949704,
+    "n_early": 481
+   },
+   "Razorkin Needlehead": {
+    "seen": 0.2545,
+    "cast_when_seen": 0.7721021611001965,
+    "win10_early": 0.46586345381526106,
+    "win10_not": 0.4237578526556254,
+    "n_early": 498
+   },
+   "Reforge the Soul": {
+    "seen": 0.27025,
+    "cast_when_seen": 0.40148011100832565,
+    "win10_early": 0.4614003590664273,
+    "win10_not": 0.4237583502759222,
+    "n_early": 557
+   },
+   "Scrawling Crawler": {
+    "seen": 0.2605,
+    "cast_when_seen": 0.7735124760076776,
+    "win10_early": 0.541015625,
+    "win10_not": 0.41255733944954126,
+    "n_early": 512
+   },
+   "Sheoldred, the Apocalypse": {
+    "seen": 0.2545,
+    "cast_when_seen": 0.8172888015717092,
+    "win10_early": 0.4898373983739837,
+    "win10_not": 0.4204675028506271,
+    "n_early": 492
+   },
+   "Sigil of Sleep": {
+    "seen": 0.25625,
+    "cast_when_seen": 0.4526829268292683,
+    "win10_early": 0.41208791208791207,
+    "win10_not": 0.431673422119282,
+    "n_early": 546
+   },
+   "Sol Ring": {
+    "seen": 0.26325,
+    "cast_when_seen": 0.9192782526115859,
+    "win10_early": 0.5895953757225434,
+    "win10_not": 0.4050560183855214,
+    "n_early": 519
+   },
+   "Spiteful Visions": {
+    "seen": 0.2645,
+    "cast_when_seen": 0.7637051039697542,
+    "win10_early": 0.5205479452054794,
+    "win10_not": 0.41559186013184296,
+    "n_early": 511
+   },
+   "Stormfist Crusader": {
+    "seen": 0.273,
+    "cast_when_seen": 0.7847985347985348,
+    "win10_early": 0.532608695652174,
+    "win10_not": 0.4124129930394432,
+    "n_early": 552
+   },
+   "Swiftfoot Boots": {
+    "seen": 0.259,
+    "cast_when_seen": 0.7673745173745173,
+    "win10_early": 0.4302788844621514,
+    "win10_not": 0.4288164665523156,
+    "n_early": 502
+   },
+   "Talisman of Creativity": {
+    "seen": 0.27025,
+    "cast_when_seen": 0.906567992599445,
+    "win10_early": 0.5072992700729927,
+    "win10_not": 0.4165701042873696,
+    "n_early": 548
+   },
+   "Talisman of Dominance": {
+    "seen": 0.26125,
+    "cast_when_seen": 0.8918660287081339,
+    "win10_early": 0.5244897959183673,
+    "win10_not": 0.41566951566951565,
+    "n_early": 490
+   },
+   "Talisman of Indulgence": {
+    "seen": 0.2705,
+    "cast_when_seen": 0.8946395563770795,
+    "win10_early": 0.4951830443159923,
+    "win10_not": 0.419132433208848,
+    "n_early": 519
+   },
+   "Teferi's Puzzle Box": {
+    "seen": 0.2485,
+    "cast_when_seen": 0.6881287726358148,
+    "win10_early": 0.4685714285714286,
+    "win10_not": 0.42302158273381296,
+    "n_early": 525
+   },
+   "Terminate": {
+    "seen": 0.26625,
+    "cast_when_seen": 0.30704225352112674,
+    "win10_early": 0.40194174757281553,
+    "win10_not": 0.43299856527977043,
+    "n_early": 515
+   },
+   "Thought Vessel": {
+    "seen": 0.26625,
+    "cast_when_seen": 0.8976525821596244,
+    "win10_early": 0.4738878143133462,
+    "win10_not": 0.42233706574791846,
+    "n_early": 517
+   },
+   "Time Spiral": {
+    "seen": 0.255,
+    "cast_when_seen": 0.26666666666666666,
+    "win10_early": 0.41358024691358025,
+    "win10_not": 0.4311326124075128,
+    "n_early": 486
+   },
+   "Toxic Deluge": {
+    "seen": 0.25325,
+    "cast_when_seen": 0.09970384995064166,
+    "win10_early": 0.4079207920792079,
+    "win10_not": 0.43204577968526464,
+    "n_early": 505
+   },
+   "Twincast": {
+    "seen": 0.276,
+    "cast_when_seen": 0.15217391304347827,
+    "win10_early": 0.43346007604562736,
+    "win10_not": 0.4283246977547496,
+    "n_early": 526
+   },
+   "Underworld Dreams": {
+    "seen": 0.283,
+    "cast_when_seen": 0.7208480565371025,
+    "win10_early": 0.4666666666666667,
+    "win10_not": 0.423121387283237,
+    "n_early": 540
+   },
+   "Waste Not": {
+    "seen": 0.2505,
+    "cast_when_seen": 0.7884231536926147,
+    "win10_early": 0.4338919925512104,
+    "win10_not": 0.42824140918278947,
+    "n_early": 537
+   },
+   "Wheel and Deal": {
+    "seen": 0.26425,
+    "cast_when_seen": 0.43519394512771997,
+    "win10_early": 0.499009900990099,
+    "win10_not": 0.4188841201716738,
+    "n_early": 505
+   },
+   "Whispering Madness": {
+    "seen": 0.2645,
+    "cast_when_seen": 0.30245746691871456,
+    "win10_early": 0.43259557344064387,
+    "win10_not": 0.42848986582928916,
+    "n_early": 497
+   },
+   "Windfall": {
+    "seen": 0.25625,
+    "cast_when_seen": 0.48878048780487804,
+    "win10_early": 0.4896694214876033,
+    "win10_not": 0.4206484641638225,
+    "n_early": 484
+   },
+   "Winds of Change": {
+    "seen": 0.26275,
+    "cast_when_seen": 0.4900095147478592,
+    "win10_early": 0.4149139579349904,
+    "win10_not": 0.4311187805579523,
+    "n_early": 523
+   }
+  }
+ },
+ "base_archenemy": {
+  "n": 4000,
+  "win": 0.621,
+  "mean_turn": 9.261272141706923,
+  "median_turn": 9.0,
+  "by": {
+   "4": 0.0,
+   "5": 0.0035,
+   "6": 0.03,
+   "7": 0.12625,
+   "8": 0.26075,
+   "9": 0.3825,
+   "10": 0.46625,
+   "11": 0.52575,
+   "12": 0.56625,
+   "13": 0.59575,
+   "14": 0.609,
+   "15": 0.61875,
+   "16": 0.621
+  },
+  "reasons": {
+   "opponent_won": 1265,
+   "win": 2484,
+   "died": 206,
+   "timeout": 45
+  },
+  "nek_first_mean": 5.060306732518846,
+  "nek_first_dist": {
+   "2": 52,
+   "3": 302,
+   "4": 1372,
+   "5": 1039,
+   "6": 507,
+   "7": 251,
+   "8": 146,
+   "9": 85,
+   "10": 31,
+   "11": 34,
+   "12": 15,
+   "13": 8,
+   "14": 2,
+   "15": 2,
+   "16": 1
+  },
+  "nek_never": 0.03825,
+  "nek_casts": 1.8955,
+  "dmg_share": {
+   "Nekusar, the Mindrazer": 0.42967708134882837,
+   "Ghyrson Starn, Kelermorph": 0.06636449270760568,
+   "Sheoldred, the Apocalypse": 0.05810630596304058,
+   "Spiteful Visions": 0.0525258779450054,
+   "Scrawling Crawler": 0.04691634385385576,
+   "Kederekt Parasite": 0.04594261340784488,
+   "Underworld Dreams": 0.04435765542643043,
+   "Razorkin Needlehead": 0.03994940835291378,
+   "Phyrexian Tyranny": 0.03217544082470735,
+   "Fate Unraveler": 0.0309794458203679,
+   "Liliana's Caress": 0.02897112677547046,
+   "Bloodchief Ascension": 0.025544548167905,
+   "Megrim": 0.023433034863783578,
+   "Kuja, Genome Sorcerer": 0.023120806079464873,
+   "Fevered Visions": 0.01991913803687475,
+   "Psychosis Crawler": 0.01960690925255604,
+   "Stormfist Crusader": 0.011989056116508965,
+   "Khorvath's Fury": 0.0004207150568362228,
+   "Waste Not (cards)": 0.0
+  },
+  "dmg_per_game": {
+   "Nekusar, the Mindrazer": 40.59675,
+   "Ghyrson Starn, Kelermorph": 6.27025,
+   "Sheoldred, the Apocalypse": 5.49,
+   "Spiteful Visions": 4.96275,
+   "Scrawling Crawler": 4.43275,
+   "Kederekt Parasite": 4.34075,
+   "Underworld Dreams": 4.191,
+   "Razorkin Needlehead": 3.7745,
+   "Phyrexian Tyranny": 3.04,
+   "Fate Unraveler": 2.927,
+   "Liliana's Caress": 2.73725,
+   "Bloodchief Ascension": 2.4135,
+   "Megrim": 2.214,
+   "Kuja, Genome Sorcerer": 2.1845,
+   "Fevered Visions": 1.882,
+   "Psychosis Crawler": 1.8525,
+   "Stormfist Crusader": 1.13275,
+   "Khorvath's Fury": 0.03975,
+   "Waste Not (cards)": 0.0
+  },
+  "removed_per_game": {
+   "Nekusar, the Mindrazer": 0.764,
+   "Scrawling Crawler": 0.07175,
+   "Sheoldred, the Apocalypse": 0.07025,
+   "Nightscape Familiar": 0.0675,
+   "Kederekt Parasite": 0.06525,
+   "Stormfist Crusader": 0.064,
+   "Razorkin Needlehead": 0.06225,
+   "Kuja, Genome Sorcerer": 0.05875,
+   "Ghyrson Starn, Kelermorph": 0.05525,
+   "Harmonic Prodigy": 0.05425,
+   "Jace's Archivist": 0.05425,
+   "Kess, Dissident Mage": 0.05425,
+   "Magus of the Wheel": 0.047,
+   "Fate Unraveler": 0.04625,
+   "Bloodchief Ascension": 0.041,
+   "Sol Ring": 0.03825,
+   "Psychosis Crawler": 0.03825,
+   "Teferi's Puzzle Box": 0.0295,
+   "Phyrexian Tyranny": 0.028,
+   "Waste Not": 0.026,
+   "Underworld Dreams": 0.02575,
+   "Megrim": 0.02375,
+   "Liliana's Caress": 0.02325,
+   "Spiteful Visions": 0.0225,
+   "Propaganda": 0.0165,
+   "Forced Fruition": 0.013,
+   "Fevered Visions": 0.01175
+  },
+  "saves_per_game": {
+   "Arcane Denial": 0.05275,
+   "Counterspell": 0.052,
+   "Negate": 0.051,
+   "Drown in the Loch": 0.0435,
+   "Cyclonic Rift": 0.006,
+   "Terminate": 0.0025,
+   "Bedevil": 0.0025,
+   "Infernal Grasp": 0.00225,
+   "Chaos Warp": 0.001
+  },
+  "A_end": 8.218860425,
+  "by_nek_turn": {
+   "0": {
+    "n": 153,
+    "win": 0.11764705882352941,
+    "mean_turn": 9.666666666666666
+   },
+   "2": {
+    "n": 52,
+    "win": 0.6730769230769231,
+    "mean_turn": 7.942857142857143
+   },
+   "3": {
+    "n": 302,
+    "win": 0.6754966887417219,
+    "mean_turn": 8.617647058823529
+   },
+   "4": {
+    "n": 1372,
+    "win": 0.6931486880466472,
+    "mean_turn": 8.74763406940063
+   },
+   "5": {
+    "n": 1039,
+    "win": 0.670837343599615,
+    "mean_turn": 9.242467718794835
+   },
+   "6": {
+    "n": 507,
+    "win": 0.5739644970414202,
+    "mean_turn": 9.77319587628866
+   },
+   "7": {
+    "n": 251,
+    "win": 0.5577689243027888,
+    "mean_turn": 10.485714285714286
+   },
+   "8": {
+    "n": 146,
+    "win": 0.4931506849315068,
+    "mean_turn": 10.902777777777779
+   },
+   "9": {
+    "n": 85,
+    "win": 0.5058823529411764,
+    "mean_turn": 11.930232558139535
+   },
+   "10": {
+    "n": 31,
+    "win": 0.3870967741935484,
+    "mean_turn": 12.0
+   },
+   "11": {
+    "n": 34,
+    "win": 0.35294117647058826,
+    "mean_turn": 12.916666666666666
+   },
+   "12": {
+    "n": 15,
+    "win": 0.4666666666666667,
+    "mean_turn": 13.714285714285714
+   },
+   "13": {
+    "n": 8,
+    "win": 0.25,
+    "mean_turn": 14.5
+   },
+   "14": {
+    "n": 2,
+    "win": 0.0,
+    "mean_turn": 0.0
+   },
+   "15": {
+    "n": 2,
+    "win": 0.0,
+    "mean_turn": 0.0
+   },
+   "16": {
+    "n": 1,
+    "win": 0.0,
+    "mean_turn": 0.0
+   }
+  },
+  "per_card": {
+   "Arcane Denial": {
+    "seen": 0.277,
+    "cast_when_seen": 0.23465703971119134,
+    "win10_early": 0.4789473684210526,
+    "win10_not": 0.4641399416909621,
+    "n_early": 570
+   },
+   "Arcane Signet": {
+    "seen": 0.266,
+    "cast_when_seen": 0.8787593984962406,
+    "win10_early": 0.5320388349514563,
+    "win10_not": 0.45652797704447634,
+    "n_early": 515
+   },
+   "Bedevil": {
+    "seen": 0.268,
+    "cast_when_seen": 0.17164179104477612,
+    "win10_early": 0.4875717017208413,
+    "win10_not": 0.46304285303422493,
+    "n_early": 523
+   },
+   "Blasphemous Act": {
+    "seen": 0.25325,
+    "cast_when_seen": 0.0947680157946693,
+    "win10_early": 0.46421267893660534,
+    "win10_not": 0.46653375106807177,
+    "n_early": 489
+   },
+   "Bloodchief Ascension": {
+    "seen": 0.2675,
+    "cast_when_seen": 0.8411214953271028,
+    "win10_early": 0.4666666666666667,
+    "win10_not": 0.4661849710982659,
+    "n_early": 540
+   },
+   "Chaos Warp": {
+    "seen": 0.26325,
+    "cast_when_seen": 0.22507122507122507,
+    "win10_early": 0.45161290322580644,
+    "win10_not": 0.4683219178082192,
+    "n_early": 496
+   },
+   "Counterspell": {
+    "seen": 0.26525,
+    "cast_when_seen": 0.24222431668237512,
+    "win10_early": 0.4396887159533074,
+    "win10_not": 0.47016637980493403,
+    "n_early": 514
+   },
+   "Cyclonic Rift": {
+    "seen": 0.26875,
+    "cast_when_seen": 0.024186046511627906,
+    "win10_early": 0.43846153846153846,
+    "win10_not": 0.4704022988505747,
+    "n_early": 520
+   },
+   "Damnation": {
+    "seen": 0.275,
+    "cast_when_seen": 0.06181818181818182,
+    "win10_early": 0.4367816091954023,
+    "win10_not": 0.4706728004600345,
+    "n_early": 522
+   },
+   "Dark Deal": {
+    "seen": 0.264,
+    "cast_when_seen": 0.2850378787878788,
+    "win10_early": 0.5029940119760479,
+    "win10_not": 0.46098885395827377,
+    "n_early": 501
+   },
+   "Dark Ritual": {
+    "seen": 0.26975,
+    "cast_when_seen": 0.5060240963855421,
+    "win10_early": 0.48221343873517786,
+    "win10_not": 0.4639381797366915,
+    "n_early": 506
+   },
+   "Dimir Signet": {
+    "seen": 0.26975,
+    "cast_when_seen": 0.8850787766450418,
+    "win10_early": 0.5290806754221389,
+    "win10_not": 0.45659071243149696,
+    "n_early": 533
+   },
+   "Drown in the Loch": {
+    "seen": 0.26225,
+    "cast_when_seen": 0.22116301239275502,
+    "win10_early": 0.45546558704453444,
+    "win10_not": 0.4677695379349686,
+    "n_early": 494
+   },
+   "Echo of Eons": {
+    "seen": 0.25825,
+    "cast_when_seen": 0.30396902226524686,
+    "win10_early": 0.44204322200392926,
+    "win10_not": 0.46977943282727014,
+    "n_early": 509
+   },
+   "Fate Unraveler": {
+    "seen": 0.2665,
+    "cast_when_seen": 0.6454033771106942,
+    "win10_early": 0.46613545816733065,
+    "win10_not": 0.4662664379645512,
+    "n_early": 502
+   },
+   "Feed the Swarm": {
+    "seen": 0.25275,
+    "cast_when_seen": 0.3560830860534125,
+    "win10_early": 0.4166666666666667,
+    "win10_not": 0.473593570608496,
+    "n_early": 516
+   },
+   "Fellwar Stone": {
+    "seen": 0.2635,
+    "cast_when_seen": 0.8927893738140418,
+    "win10_early": 0.555765595463138,
+    "win10_not": 0.4526073177758571,
+    "n_early": 529
+   },
+   "Fevered Visions": {
+    "seen": 0.265,
+    "cast_when_seen": 0.6915094339622642,
+    "win10_early": 0.5415094339622641,
+    "win10_not": 0.4547550432276657,
+    "n_early": 530
+   },
+   "Forced Fruition": {
+    "seen": 0.2655,
+    "cast_when_seen": 0.5790960451977402,
+    "win10_early": 0.47701149425287354,
+    "win10_not": 0.46463484761357104,
+    "n_early": 522
+   },
+   "Galvanic Iteration": {
+    "seen": 0.2605,
+    "cast_when_seen": 0.16506717850287908,
+    "win10_early": 0.4435946462715105,
+    "win10_not": 0.46965775093471385,
+    "n_early": 523
+   },
+   "Ghyrson Starn, Kelermorph": {
+    "seen": 0.25275,
+    "cast_when_seen": 0.827893175074184,
+    "win10_early": 0.5010660980810234,
+    "win10_not": 0.4616256018125177,
+    "n_early": 469
+   },
+   "Harmonic Prodigy": {
+    "seen": 0.26625,
+    "cast_when_seen": 0.8328638497652582,
+    "win10_early": 0.5119047619047619,
+    "win10_not": 0.45966819221967964,
+    "n_early": 504
+   },
+   "Infernal Grasp": {
+    "seen": 0.27,
+    "cast_when_seen": 0.30185185185185187,
+    "win10_early": 0.43548387096774194,
+    "win10_not": 0.4706050228310502,
+    "n_early": 496
+   },
+   "Izzet Signet": {
+    "seen": 0.27425,
+    "cast_when_seen": 0.8851412944393802,
+    "win10_early": 0.5291902071563088,
+    "win10_not": 0.45661573940616895,
+    "n_early": 531
+   },
+   "Jace's Archivist": {
+    "seen": 0.25575,
+    "cast_when_seen": 0.8220918866080157,
+    "win10_early": 0.5040322580645161,
+    "win10_not": 0.4609018264840183,
+    "n_early": 496
+   },
+   "Kederekt Parasite": {
+    "seen": 0.268,
+    "cast_when_seen": 0.8572761194029851,
+    "win10_early": 0.49242424242424243,
+    "win10_not": 0.46226958525345624,
+    "n_early": 528
+   },
+   "Kess, Dissident Mage": {
+    "seen": 0.256,
+    "cast_when_seen": 0.66796875,
+    "win10_early": 0.3898989898989899,
+    "win10_not": 0.4770328102710414,
+    "n_early": 495
+   },
+   "Khorvath's Fury": {
+    "seen": 0.26475,
+    "cast_when_seen": 0.24362606232294617,
+    "win10_early": 0.45664739884393063,
+    "win10_not": 0.46768170066072967,
+    "n_early": 519
+   },
+   "Kuja, Genome Sorcerer": {
+    "seen": 0.2635,
+    "cast_when_seen": 0.6783681214421252,
+    "win10_early": 0.474169741697417,
+    "win10_not": 0.4650086755349913,
+    "n_early": 542
+   },
+   "Lightning Greaves": {
+    "seen": 0.2605,
+    "cast_when_seen": 0.7687140115163148,
+    "win10_early": 0.4482758620689655,
+    "win10_not": 0.46894767107533064,
+    "n_early": 522
+   },
+   "Liliana's Caress": {
+    "seen": 0.2805,
+    "cast_when_seen": 0.8074866310160428,
+    "win10_early": 0.48257839721254353,
+    "win10_not": 0.46351430239346175,
+    "n_early": 574
+   },
+   "Magus of the Wheel": {
+    "seen": 0.26375,
+    "cast_when_seen": 0.8018957345971564,
+    "win10_early": 0.4962825278810409,
+    "win10_not": 0.4615829000577701,
+    "n_early": 538
+   },
+   "Megrim": {
+    "seen": 0.25575,
+    "cast_when_seen": 0.7526881720430108,
+    "win10_early": 0.439918533604888,
+    "win10_not": 0.4699344542604731,
+    "n_early": 491
+   },
+   "Negate": {
+    "seen": 0.26725,
+    "cast_when_seen": 0.2600561272217025,
+    "win10_early": 0.44028520499108736,
+    "win10_not": 0.4704856062808956,
+    "n_early": 561
+   },
+   "Nightscape Familiar": {
+    "seen": 0.26175,
+    "cast_when_seen": 0.7956064947468959,
+    "win10_early": 0.45490981963927857,
+    "win10_not": 0.46786632390745503,
+    "n_early": 499
+   },
+   "Phyrexian Tyranny": {
+    "seen": 0.255,
+    "cast_when_seen": 0.75,
+    "win10_early": 0.35361216730038025,
+    "win10_not": 0.48330454807138745,
+    "n_early": 526
+   },
+   "Propaganda": {
+    "seen": 0.2585,
+    "cast_when_seen": 0.6876208897485493,
+    "win10_early": 0.4326530612244898,
+    "win10_not": 0.47094017094017093,
+    "n_early": 490
+   },
+   "Psychosis Crawler": {
+    "seen": 0.2645,
+    "cast_when_seen": 0.5793950850661626,
+    "win10_early": 0.470703125,
+    "win10_not": 0.46559633027522934,
+    "n_early": 512
+   },
+   "Rakdos Signet": {
+    "seen": 0.25975,
+    "cast_when_seen": 0.8854667949951877,
+    "win10_early": 0.508130081300813,
+    "win10_not": 0.4603762827822121,
+    "n_early": 492
+   },
+   "Razorkin Needlehead": {
+    "seen": 0.26,
+    "cast_when_seen": 0.7634615384615384,
+    "win10_early": 0.5235294117647059,
+    "win10_not": 0.45787965616045845,
+    "n_early": 510
+   },
+   "Reforge the Soul": {
+    "seen": 0.26975,
+    "cast_when_seen": 0.40222428174235403,
+    "win10_early": 0.4991181657848324,
+    "win10_not": 0.4608214389746577,
+    "n_early": 567
+   },
+   "Scrawling Crawler": {
+    "seen": 0.261,
+    "cast_when_seen": 0.7691570881226054,
+    "win10_early": 0.5633528265107213,
+    "win10_not": 0.45196443934614283,
+    "n_early": 513
+   },
+   "Sheoldred, the Apocalypse": {
+    "seen": 0.26125,
+    "cast_when_seen": 0.8066985645933015,
+    "win10_early": 0.47105788423153694,
+    "win10_not": 0.4655615890254358,
+    "n_early": 501
+   },
+   "Sigil of Sleep": {
+    "seen": 0.26325,
+    "cast_when_seen": 0.4178537511870845,
+    "win10_early": 0.4412296564195298,
+    "win10_not": 0.4702639976791413,
+    "n_early": 553
+   },
+   "Sol Ring": {
+    "seen": 0.2685,
+    "cast_when_seen": 0.9162011173184358,
+    "win10_early": 0.5142857142857142,
+    "win10_not": 0.4589928057553957,
+    "n_early": 525
+   },
+   "Spiteful Visions": {
+    "seen": 0.26375,
+    "cast_when_seen": 0.75260663507109,
+    "win10_early": 0.592156862745098,
+    "win10_not": 0.44785100286532953,
+    "n_early": 510
+   },
+   "Stormfist Crusader": {
+    "seen": 0.27875,
+    "cast_when_seen": 0.7713004484304933,
+    "win10_early": 0.590339892665474,
+    "win10_not": 0.44609125254286547,
+    "n_early": 559
+   },
+   "Swiftfoot Boots": {
+    "seen": 0.2615,
+    "cast_when_seen": 0.768642447418738,
+    "win10_early": 0.4647058823529412,
+    "win10_not": 0.4664756446991404,
+    "n_early": 510
+   },
+   "Talisman of Creativity": {
+    "seen": 0.2765,
+    "cast_when_seen": 0.8869801084990958,
+    "win10_early": 0.5401459854014599,
+    "win10_not": 0.4545191193511008,
+    "n_early": 548
+   },
+   "Talisman of Dominance": {
+    "seen": 0.261,
+    "cast_when_seen": 0.8936781609195402,
+    "win10_early": 0.5251509054325956,
+    "win10_not": 0.4578932343705395,
+    "n_early": 497
+   },
+   "Talisman of Indulgence": {
+    "seen": 0.26875,
+    "cast_when_seen": 0.8948837209302326,
+    "win10_early": 0.5247148288973384,
+    "win10_not": 0.45739781232009213,
+    "n_early": 526
+   },
+   "Teferi's Puzzle Box": {
+    "seen": 0.25225,
+    "cast_when_seen": 0.6739345887016849,
+    "win10_early": 0.4791666666666667,
+    "win10_not": 0.4642857142857143,
+    "n_early": 528
+   },
+   "Terminate": {
+    "seen": 0.2655,
+    "cast_when_seen": 0.2862523540489642,
+    "win10_early": 0.4397705544933078,
+    "win10_not": 0.4702329594477998,
+    "n_early": 523
+   },
+   "Thought Vessel": {
+    "seen": 0.26625,
+    "cast_when_seen": 0.8929577464788733,
+    "win10_early": 0.5221579961464354,
+    "win10_not": 0.4579143924159724,
+    "n_early": 519
+   },
+   "Time Spiral": {
+    "seen": 0.25625,
+    "cast_when_seen": 0.24390243902439024,
+    "win10_early": 0.4378818737270876,
+    "win10_not": 0.4702194357366771,
+    "n_early": 491
+   },
+   "Toxic Deluge": {
+    "seen": 0.2565,
+    "cast_when_seen": 0.09746588693957114,
+    "win10_early": 0.45596868884540115,
+    "win10_not": 0.46775580395528804,
+    "n_early": 511
+   },
+   "Twincast": {
+    "seen": 0.27875,
+    "cast_when_seen": 0.14170403587443947,
+    "win10_early": 0.4756554307116105,
+    "win10_not": 0.46480092325447203,
+    "n_early": 534
+   },
+   "Underworld Dreams": {
+    "seen": 0.2795,
+    "cast_when_seen": 0.7155635062611807,
+    "win10_early": 0.4936014625228519,
+    "win10_not": 0.4619171734723429,
+    "n_early": 547
+   },
+   "Waste Not": {
+    "seen": 0.25525,
+    "cast_when_seen": 0.781586679725759,
+    "win10_early": 0.4585635359116022,
+    "win10_not": 0.46745733294764247,
+    "n_early": 543
+   },
+   "Wheel and Deal": {
+    "seen": 0.271,
+    "cast_when_seen": 0.4326568265682657,
+    "win10_early": 0.5255905511811023,
+    "win10_not": 0.45761741122565863,
+    "n_early": 508
+   },
+   "Whispering Madness": {
+    "seen": 0.263,
+    "cast_when_seen": 0.3060836501901141,
+    "win10_early": 0.48111332007952284,
+    "win10_not": 0.4641120960823563,
+    "n_early": 503
+   },
+   "Windfall": {
+    "seen": 0.261,
+    "cast_when_seen": 0.4674329501915709,
+    "win10_early": 0.49693251533742333,
+    "win10_not": 0.46197664483053263,
+    "n_early": 489
+   },
+   "Winds of Change": {
+    "seen": 0.26725,
+    "cast_when_seen": 0.5238540692235735,
+    "win10_early": 0.44656488549618323,
+    "win10_not": 0.4692174913693901,
+    "n_early": 524
+   }
+  }
+ },
+ "base_heavy": {
+  "n": 4000,
+  "win": 0.305,
+  "mean_turn": 10.3827868852459,
+  "median_turn": 10.0,
+  "by": {
+   "4": 0.0,
+   "5": 0.00075,
+   "6": 0.0065,
+   "7": 0.03075,
+   "8": 0.0765,
+   "9": 0.126,
+   "10": 0.16925,
+   "11": 0.213,
+   "12": 0.2435,
+   "13": 0.2675,
+   "14": 0.28425,
+   "15": 0.29525,
+   "16": 0.305
+  },
+  "reasons": {
+   "opponent_won": 2387,
+   "died": 190,
+   "win": 1220,
+   "timeout": 203
+  },
+  "nek_first_mean": 5.483923263982708,
+  "nek_first_dist": {
+   "2": 50,
+   "3": 241,
+   "4": 1167,
+   "5": 894,
+   "6": 498,
+   "7": 298,
+   "8": 211,
+   "9": 132,
+   "10": 76,
+   "11": 59,
+   "12": 34,
+   "13": 18,
+   "14": 13,
+   "15": 8,
+   "16": 2
+  },
+  "nek_never": 0.07475,
+  "nek_casts": 2.6385,
+  "dmg_share": {
+   "Nekusar, the Mindrazer": 0.43833033014690165,
+   "Spiteful Visions": 0.06323107229026051,
+   "Scrawling Crawler": 0.05455364505390465,
+   "Underworld Dreams": 0.04853709189750481,
+   "Sheoldred, the Apocalypse": 0.04580750083987417,
+   "Ghyrson Starn, Kelermorph": 0.04266179030632502,
+   "Kederekt Parasite": 0.04163103564120575,
+   "Razorkin Needlehead": 0.0380424823626424,
+   "Phyrexian Tyranny": 0.03441193537550011,
+   "Fate Unraveler": 0.03312540084903644,
+   "Fevered Visions": 0.029788809821946677,
+   "Liliana's Caress": 0.02645985401459854,
+   "Bloodchief Ascension": 0.025757413798369117,
+   "Kuja, Genome Sorcerer": 0.024279998778364842,
+   "Megrim": 0.019282747457471827,
+   "Psychosis Crawler": 0.018950615398711176,
+   "Stormfist Crusader": 0.013254741471459549,
+   "Khorvath's Fury": 0.0018935344959227927,
+   "Waste Not (cards)": 0.0
+  },
+  "dmg_per_game": {
+   "Nekusar, the Mindrazer": 28.7045,
+   "Spiteful Visions": 4.14075,
+   "Scrawling Crawler": 3.5725,
+   "Underworld Dreams": 3.1785,
+   "Sheoldred, the Apocalypse": 2.99975,
+   "Ghyrson Starn, Kelermorph": 2.79375,
+   "Kederekt Parasite": 2.72625,
+   "Razorkin Needlehead": 2.49125,
+   "Phyrexian Tyranny": 2.2535,
+   "Fate Unraveler": 2.16925,
+   "Fevered Visions": 1.95075,
+   "Liliana's Caress": 1.73275,
+   "Bloodchief Ascension": 1.68675,
+   "Kuja, Genome Sorcerer": 1.59,
+   "Megrim": 1.26275,
+   "Psychosis Crawler": 1.241,
+   "Stormfist Crusader": 0.868,
+   "Khorvath's Fury": 0.124,
+   "Waste Not (cards)": 0.0
+  },
+  "removed_per_game": {
+   "Nekusar, the Mindrazer": 1.28825,
+   "Stormfist Crusader": 0.1405,
+   "Razorkin Needlehead": 0.131,
+   "Kederekt Parasite": 0.13025,
+   "Nightscape Familiar": 0.13,
+   "Scrawling Crawler": 0.1225,
+   "Fate Unraveler": 0.1125,
+   "Harmonic Prodigy": 0.103,
+   "Jace's Archivist": 0.10225,
+   "Bloodchief Ascension": 0.099,
+   "Sol Ring": 0.09675,
+   "Ghyrson Starn, Kelermorph": 0.0965,
+   "Sheoldred, the Apocalypse": 0.096,
+   "Kuja, Genome Sorcerer": 0.095,
+   "Kess, Dissident Mage": 0.09075,
+   "Magus of the Wheel": 0.0895,
+   "Liliana's Caress": 0.083,
+   "Waste Not": 0.081,
+   "Psychosis Crawler": 0.0765,
+   "Megrim": 0.075,
+   "Phyrexian Tyranny": 0.06525,
+   "Teferi's Puzzle Box": 0.065,
+   "Underworld Dreams": 0.06075,
+   "Spiteful Visions": 0.0605,
+   "Propaganda": 0.05925,
+   "Fevered Visions": 0.05025,
+   "Forced Fruition": 0.04325
+  },
+  "saves_per_game": {
+   "Negate": 0.07125,
+   "Arcane Denial": 0.07075,
+   "Counterspell": 0.06675,
+   "Drown in the Loch": 0.06375,
+   "Cyclonic Rift": 0.01375,
+   "Bedevil": 0.00775,
+   "Terminate": 0.0075,
+   "Infernal Grasp": 0.00625,
+   "Chaos Warp": 0.0055
+  },
+  "A_end": 9.492824774999999,
+  "by_nek_turn": {
+   "0": {
+    "n": 299,
+    "win": 0.043478260869565216,
+    "mean_turn": 8.76923076923077
+   },
+   "2": {
+    "n": 50,
+    "win": 0.22,
+    "mean_turn": 10.181818181818182
+   },
+   "3": {
+    "n": 241,
+    "win": 0.2946058091286307,
+    "mean_turn": 10.04225352112676
+   },
+   "4": {
+    "n": 1167,
+    "win": 0.3607540702656384,
+    "mean_turn": 9.919239904988123
+   },
+   "5": {
+    "n": 894,
+    "win": 0.3635346756152125,
+    "mean_turn": 10.095384615384615
+   },
+   "6": {
+    "n": 498,
+    "win": 0.3453815261044177,
+    "mean_turn": 10.581395348837209
+   },
+   "7": {
+    "n": 298,
+    "win": 0.28859060402684567,
+    "mean_turn": 11.093023255813954
+   },
+   "8": {
+    "n": 211,
+    "win": 0.25118483412322273,
+    "mean_turn": 11.528301886792454
+   },
+   "9": {
+    "n": 132,
+    "win": 0.22727272727272727,
+    "mean_turn": 12.133333333333333
+   },
+   "10": {
+    "n": 76,
+    "win": 0.18421052631578946,
+    "mean_turn": 12.428571428571429
+   },
+   "11": {
+    "n": 59,
+    "win": 0.23728813559322035,
+    "mean_turn": 14.357142857142858
+   },
+   "12": {
+    "n": 34,
+    "win": 0.17647058823529413,
+    "mean_turn": 14.333333333333334
+   },
+   "13": {
+    "n": 18,
+    "win": 0.16666666666666666,
+    "mean_turn": 15.0
+   },
+   "14": {
+    "n": 13,
+    "win": 0.07692307692307693,
+    "mean_turn": 16.0
+   },
+   "15": {
+    "n": 8,
+    "win": 0.0,
+    "mean_turn": 0.0
+   },
+   "16": {
+    "n": 2,
+    "win": 0.0,
+    "mean_turn": 0.0
+   }
+  },
+  "per_card": {
+   "Arcane Denial": {
+    "seen": 0.26425,
+    "cast_when_seen": 0.4153263954588458,
+    "win10_early": 0.21955719557195572,
+    "win10_not": 0.16136495083863506,
+    "n_early": 542
+   },
+   "Arcane Signet": {
+    "seen": 0.25025,
+    "cast_when_seen": 0.9270729270729271,
+    "win10_early": 0.1919191919191919,
+    "win10_not": 0.1660485021398003,
+    "n_early": 495
+   },
+   "Bedevil": {
+    "seen": 0.254,
+    "cast_when_seen": 0.2234251968503937,
+    "win10_early": 0.17693836978131214,
+    "win10_not": 0.1681441235344581,
+    "n_early": 503
+   },
+   "Blasphemous Act": {
+    "seen": 0.24675,
+    "cast_when_seen": 0.17223910840932116,
+    "win10_early": 0.15711252653927812,
+    "win10_not": 0.17086993482572968,
+    "n_early": 471
+   },
+   "Bloodchief Ascension": {
+    "seen": 0.25475,
+    "cast_when_seen": 0.9038272816486752,
+    "win10_early": 0.13152804642166344,
+    "win10_not": 0.1748492678725237,
+    "n_early": 517
+   },
+   "Chaos Warp": {
+    "seen": 0.24925,
+    "cast_when_seen": 0.2778335005015045,
+    "win10_early": 0.15320910973084886,
+    "win10_not": 0.17145294284901905,
+    "n_early": 483
+   },
+   "Counterspell": {
+    "seen": 0.253,
+    "cast_when_seen": 0.35375494071146246,
+    "win10_early": 0.17827868852459017,
+    "win10_not": 0.16799544419134396,
+    "n_early": 488
+   },
+   "Cyclonic Rift": {
+    "seen": 0.2575,
+    "cast_when_seen": 0.03203883495145631,
+    "win10_early": 0.16733067729083664,
+    "win10_not": 0.16952544311034878,
+    "n_early": 502
+   },
+   "Damnation": {
+    "seen": 0.2665,
+    "cast_when_seen": 0.11350844277673545,
+    "win10_early": 0.1488933601609658,
+    "win10_not": 0.17213816728518413,
+    "n_early": 497
+   },
+   "Dark Deal": {
+    "seen": 0.25675,
+    "cast_when_seen": 0.21421616358325218,
+    "win10_early": 0.16942148760330578,
+    "win10_not": 0.169226393629124,
+    "n_early": 484
+   },
+   "Dark Ritual": {
+    "seen": 0.25625,
+    "cast_when_seen": 0.6770731707317074,
+    "win10_early": 0.1417004048582996,
+    "win10_not": 0.1731317741015402,
+    "n_early": 494
+   },
+   "Dimir Signet": {
+    "seen": 0.25975,
+    "cast_when_seen": 0.9085659287776708,
+    "win10_early": 0.20696324951644102,
+    "win10_not": 0.1636520241171404,
+    "n_early": 517
+   },
+   "Drown in the Loch": {
+    "seen": 0.2485,
+    "cast_when_seen": 0.3893360160965795,
+    "win10_early": 0.1733615221987315,
+    "win10_not": 0.1686986107173235,
+    "n_early": 473
+   },
+   "Echo of Eons": {
+    "seen": 0.25325,
+    "cast_when_seen": 0.34945705824284307,
+    "win10_early": 0.2,
+    "win10_not": 0.16500711237553342,
+    "n_early": 485
+   },
+   "Fate Unraveler": {
+    "seen": 0.2485,
+    "cast_when_seen": 0.710261569416499,
+    "win10_early": 0.1638655462184874,
+    "win10_not": 0.16997729852440407,
+    "n_early": 476
+   },
+   "Feed the Swarm": {
+    "seen": 0.24875,
+    "cast_when_seen": 0.36381909547738694,
+    "win10_early": 0.177319587628866,
+    "win10_not": 0.16813655761024182,
+    "n_early": 485
+   },
+   "Fellwar Stone": {
+    "seen": 0.256,
+    "cast_when_seen": 0.9189453125,
+    "win10_early": 0.21357285429141717,
+    "win10_not": 0.1629036867676479,
+    "n_early": 501
+   },
+   "Fevered Visions": {
+    "seen": 0.25575,
+    "cast_when_seen": 0.7605083088954057,
+    "win10_early": 0.2357563850687623,
+    "win10_not": 0.15955313663706674,
+    "n_early": 509
+   },
+   "Forced Fruition": {
+    "seen": 0.2605,
+    "cast_when_seen": 0.6381957773512476,
+    "win10_early": 0.19284294234592445,
+    "win10_not": 0.16585644838432942,
+    "n_early": 503
+   },
+   "Galvanic Iteration": {
+    "seen": 0.258,
+    "cast_when_seen": 0.187015503875969,
+    "win10_early": 0.17835671342685372,
+    "win10_not": 0.16795201371036847,
+    "n_early": 499
+   },
+   "Ghyrson Starn, Kelermorph": {
+    "seen": 0.242,
+    "cast_when_seen": 0.8460743801652892,
+    "win10_early": 0.19912472647702406,
+    "win10_not": 0.16539655659046007,
+    "n_early": 457
+   },
+   "Harmonic Prodigy": {
+    "seen": 0.259,
+    "cast_when_seen": 0.8561776061776062,
+    "win10_early": 0.17671517671517672,
+    "win10_not": 0.16822961068485365,
+    "n_early": 481
+   },
+   "Infernal Grasp": {
+    "seen": 0.2545,
+    "cast_when_seen": 0.3143418467583497,
+    "win10_early": 0.16527196652719664,
+    "win10_not": 0.16978989210675752,
+    "n_early": 478
+   },
+   "Izzet Signet": {
+    "seen": 0.26125,
+    "cast_when_seen": 0.9119617224880383,
+    "win10_early": 0.1626984126984127,
+    "win10_not": 0.1701945080091533,
+    "n_early": 504
+   },
+   "Jace's Archivist": {
+    "seen": 0.2445,
+    "cast_when_seen": 0.852760736196319,
+    "win10_early": 0.17291666666666666,
+    "win10_not": 0.16875,
+    "n_early": 480
+   },
+   "Kederekt Parasite": {
+    "seen": 0.25125,
+    "cast_when_seen": 0.881592039800995,
+    "win10_early": 0.16962524654832348,
+    "win10_not": 0.16919553392499284,
+    "n_early": 507
+   },
+   "Kess, Dissident Mage": {
+    "seen": 0.2445,
+    "cast_when_seen": 0.7494887525562373,
+    "win10_early": 0.15336134453781514,
+    "win10_not": 0.1713961407491487,
+    "n_early": 476
+   },
+   "Khorvath's Fury": {
+    "seen": 0.25925,
+    "cast_when_seen": 0.26422372227579555,
+    "win10_early": 0.17159763313609466,
+    "win10_not": 0.16890924706555968,
+    "n_early": 507
+   },
+   "Kuja, Genome Sorcerer": {
+    "seen": 0.24975,
+    "cast_when_seen": 0.7527527527527528,
+    "win10_early": 0.17782026768642448,
+    "win10_not": 0.16796088582111016,
+    "n_early": 523
+   },
+   "Lightning Greaves": {
+    "seen": 0.25425,
+    "cast_when_seen": 0.7089478859390363,
+    "win10_early": 0.18972332015810275,
+    "win10_not": 0.16628506010303376,
+    "n_early": 506
+   },
+   "Liliana's Caress": {
+    "seen": 0.2635,
+    "cast_when_seen": 0.8396584440227703,
+    "win10_early": 0.2072072072072072,
+    "win10_not": 0.16313497822931786,
+    "n_early": 555
+   },
+   "Magus of the Wheel": {
+    "seen": 0.256,
+    "cast_when_seen": 0.8603515625,
+    "win10_early": 0.15655577299412915,
+    "win10_not": 0.1711092003439381,
+    "n_early": 511
+   },
+   "Megrim": {
+    "seen": 0.24875,
+    "cast_when_seen": 0.8020100502512563,
+    "win10_early": 0.1279317697228145,
+    "win10_not": 0.17473803455111867,
+    "n_early": 469
+   },
+   "Negate": {
+    "seen": 0.26075,
+    "cast_when_seen": 0.4084372003835091,
+    "win10_early": 0.17843866171003717,
+    "win10_not": 0.1678220681686886,
+    "n_early": 538
+   },
+   "Nightscape Familiar": {
+    "seen": 0.2425,
+    "cast_when_seen": 0.8422680412371134,
+    "win10_early": 0.15145228215767634,
+    "win10_not": 0.1716884593519045,
+    "n_early": 482
+   },
+   "Phyrexian Tyranny": {
+    "seen": 0.2525,
+    "cast_when_seen": 0.804950495049505,
+    "win10_early": 0.14314115308151093,
+    "win10_not": 0.17300543322848155,
+    "n_early": 503
+   },
+   "Propaganda": {
+    "seen": 0.25275,
+    "cast_when_seen": 0.7438180019782393,
+    "win10_early": 0.12633832976445397,
+    "win10_not": 0.17492216246815737,
+    "n_early": 467
+   },
+   "Psychosis Crawler": {
+    "seen": 0.2545,
+    "cast_when_seen": 0.6836935166994106,
+    "win10_early": 0.17805383022774326,
+    "win10_not": 0.168040943986352,
+    "n_early": 483
+   },
+   "Rakdos Signet": {
+    "seen": 0.2425,
+    "cast_when_seen": 0.9195876288659793,
+    "win10_early": 0.19956140350877194,
+    "win10_not": 0.16534988713318285,
+    "n_early": 456
+   },
+   "Razorkin Needlehead": {
+    "seen": 0.2545,
+    "cast_when_seen": 0.7848722986247544,
+    "win10_early": 0.1557377049180328,
+    "win10_not": 0.17112756264236903,
+    "n_early": 488
+   },
+   "Reforge the Soul": {
+    "seen": 0.2615,
+    "cast_when_seen": 0.4435946462715105,
+    "win10_early": 0.20108695652173914,
+    "win10_not": 0.16415313225058004,
+    "n_early": 552
+   },
+   "Scrawling Crawler": {
+    "seen": 0.2555,
+    "cast_when_seen": 0.8043052837573386,
+    "win10_early": 0.2389558232931727,
+    "win10_not": 0.15933752141633353,
+    "n_early": 498
+   },
+   "Sheoldred, the Apocalypse": {
+    "seen": 0.25475,
+    "cast_when_seen": 0.8400392541707556,
+    "win10_early": 0.11899791231732777,
+    "win10_not": 0.1760863391082079,
+    "n_early": 479
+   },
+   "Sigil of Sleep": {
+    "seen": 0.259,
+    "cast_when_seen": 0.44015444015444016,
+    "win10_early": 0.14661654135338345,
+    "win10_not": 0.17272202998846597,
+    "n_early": 532
+   },
+   "Sol Ring": {
+    "seen": 0.257,
+    "cast_when_seen": 0.9484435797665369,
+    "win10_early": 0.13636363636363635,
+    "win10_not": 0.17401259301659988,
+    "n_early": 506
+   },
+   "Spiteful Visions": {
+    "seen": 0.257,
+    "cast_when_seen": 0.791828793774319,
+    "win10_early": 0.26380368098159507,
+    "win10_not": 0.15608088863571631,
+    "n_early": 489
+   },
+   "Stormfist Crusader": {
+    "seen": 0.26175,
+    "cast_when_seen": 0.8357211079274116,
+    "win10_early": 0.1961904761904762,
+    "win10_not": 0.1651798561151079,
+    "n_early": 525
+   },
+   "Swiftfoot Boots": {
+    "seen": 0.251,
+    "cast_when_seen": 0.6852589641434262,
+    "win10_early": 0.1643002028397566,
+    "win10_not": 0.16994582264043342,
+    "n_early": 493
+   },
+   "Talisman of Creativity": {
+    "seen": 0.2705,
+    "cast_when_seen": 0.9316081330868762,
+    "win10_early": 0.20833333333333334,
+    "win10_not": 0.16330645161290322,
+    "n_early": 528
+   },
+   "Talisman of Dominance": {
+    "seen": 0.25075,
+    "cast_when_seen": 0.9042871385842473,
+    "win10_early": 0.21875,
+    "win10_not": 0.1625,
+    "n_early": 480
+   },
+   "Talisman of Indulgence": {
+    "seen": 0.25675,
+    "cast_when_seen": 0.9074975657254138,
+    "win10_early": 0.21541501976284586,
+    "win10_not": 0.16256439610761306,
+    "n_early": 506
+   },
+   "Teferi's Puzzle Box": {
+    "seen": 0.2475,
+    "cast_when_seen": 0.7626262626262627,
+    "win10_early": 0.1873767258382643,
+    "win10_not": 0.16661895219009448,
+    "n_early": 507
+   },
+   "Terminate": {
+    "seen": 0.2585,
+    "cast_when_seen": 0.31721470019342357,
+    "win10_early": 0.174,
+    "win10_not": 0.16857142857142857,
+    "n_early": 500
+   },
+   "Thought Vessel": {
+    "seen": 0.253,
+    "cast_when_seen": 0.9239130434782609,
+    "win10_early": 0.20204081632653062,
+    "win10_not": 0.16467236467236468,
+    "n_early": 490
+   },
+   "Time Spiral": {
+    "seen": 0.2495,
+    "cast_when_seen": 0.31462925851703405,
+    "win10_early": 0.16913319238900634,
+    "win10_not": 0.16926566487099517,
+    "n_early": 473
+   },
+   "Toxic Deluge": {
+    "seen": 0.25025,
+    "cast_when_seen": 0.15084915084915085,
+    "win10_early": 0.15447154471544716,
+    "win10_not": 0.17132269099201825,
+    "n_early": 492
+   },
+   "Twincast": {
+    "seen": 0.265,
+    "cast_when_seen": 0.1820754716981132,
+    "win10_early": 0.15079365079365079,
+    "win10_not": 0.1719107551487414,
+    "n_early": 504
+   },
+   "Underworld Dreams": {
+    "seen": 0.269,
+    "cast_when_seen": 0.7760223048327137,
+    "win10_early": 0.17580340264650285,
+    "win10_not": 0.1682512244309997,
+    "n_early": 529
+   },
+   "Waste Not": {
+    "seen": 0.2505,
+    "cast_when_seen": 0.8333333333333334,
+    "win10_early": 0.1576923076923077,
+    "win10_not": 0.17097701149425287,
+    "n_early": 520
+   },
+   "Wheel and Deal": {
+    "seen": 0.253,
+    "cast_when_seen": 0.4209486166007905,
+    "win10_early": 0.19668737060041408,
+    "win10_not": 0.16548194483935172,
+    "n_early": 483
+   },
+   "Whispering Madness": {
+    "seen": 0.25425,
+    "cast_when_seen": 0.295968534906588,
+    "win10_early": 0.18181818181818182,
+    "win10_not": 0.1674750356633381,
+    "n_early": 495
+   },
+   "Windfall": {
+    "seen": 0.2475,
+    "cast_when_seen": 0.4484848484848485,
+    "win10_early": 0.1961206896551724,
+    "win10_not": 0.16572398190045248,
+    "n_early": 464
+   },
+   "Winds of Change": {
+    "seen": 0.2575,
+    "cast_when_seen": 0.4262135922330097,
+    "win10_early": 0.15187376725838264,
+    "win10_not": 0.1717721156598912,
+    "n_early": 507
+   }
+  }
+ },
+ "pol_goldfish_asap": {
+  "win": 0.9863333333333333,
+  "mean_turn": 7.872254139912132,
+  "median_turn": 8,
+  "by": {
+   "4": 0.0,
+   "5": 0.016666666666666666,
+   "6": 0.124,
+   "7": 0.437,
+   "8": 0.7306666666666667,
+   "9": 0.878,
+   "10": 0.9376666666666666,
+   "11": 0.9623333333333334,
+   "12": 0.9766666666666667,
+   "13": 0.9816666666666667,
+   "14": 0.986,
+   "15": 0.986,
+   "16": 0.9863333333333333
+  },
+  "reasons": {
+   "win": 2959,
+   "died": 38,
+   "timeout": 3
+  },
+  "nek_first_mean": 4.760360962566845,
+  "nek_casts": 0.9973333333333333,
+  "removed_per_game": {}
+ },
+ "pol_goldfish_protected": {
+  "win": 0.9823333333333333,
+  "mean_turn": 8.533763148965049,
+  "median_turn": 8,
+  "by": {
+   "4": 0.0,
+   "5": 0.007,
+   "6": 0.06,
+   "7": 0.23233333333333334,
+   "8": 0.5263333333333333,
+   "9": 0.7643333333333333,
+   "10": 0.896,
+   "11": 0.9426666666666667,
+   "12": 0.9666666666666667,
+   "13": 0.9756666666666667,
+   "14": 0.9816666666666667,
+   "15": 0.9816666666666667,
+   "16": 0.9823333333333333
+  },
+  "reasons": {
+   "win": 2947,
+   "died": 50,
+   "timeout": 3
+  },
+  "nek_first_mean": 6.492345163535143,
+  "nek_casts": 0.958,
+  "removed_per_game": {}
+ },
+ "pol_goldfish_wheel_in_hand": {
+  "win": 0.9833333333333333,
+  "mean_turn": 8.147118644067797,
+  "median_turn": 8.0,
+  "by": {
+   "4": 0.0003333333333333333,
+   "5": 0.012666666666666666,
+   "6": 0.10066666666666667,
+   "7": 0.36466666666666664,
+   "8": 0.6533333333333333,
+   "9": 0.822,
+   "10": 0.91,
+   "11": 0.9463333333333334,
+   "12": 0.9696666666666667,
+   "13": 0.9773333333333334,
+   "14": 0.9823333333333333,
+   "15": 0.9826666666666667,
+   "16": 0.9833333333333333
+  },
+  "reasons": {
+   "win": 2950,
+   "died": 47,
+   "timeout": 3
+  },
+  "nek_first_mean": 5.42228935884525,
+  "nek_casts": 0.993,
+  "removed_per_game": {}
+ },
+ "pol_goldfish_same_turn": {
+  "win": 0.9813333333333333,
+  "mean_turn": 8.71195652173913,
+  "median_turn": 9.0,
+  "by": {
+   "4": 0.0,
+   "5": 0.007,
+   "6": 0.04833333333333333,
+   "7": 0.16933333333333334,
+   "8": 0.471,
+   "9": 0.737,
+   "10": 0.8823333333333333,
+   "11": 0.9366666666666666,
+   "12": 0.965,
+   "13": 0.9746666666666667,
+   "14": 0.98,
+   "15": 0.9806666666666667,
+   "16": 0.9813333333333333
+  },
+  "reasons": {
+   "win": 2944,
+   "died": 53,
+   "timeout": 3
+  },
+  "nek_first_mean": 6.945830363506771,
+  "nek_casts": 0.9353333333333333,
+  "removed_per_game": {}
+ },
+ "pol_goldfish_turn5": {
+  "win": 0.985,
+  "mean_turn": 8.109983079526227,
+  "median_turn": 8,
+  "by": {
+   "4": 0.0,
+   "5": 0.004,
+   "6": 0.06533333333333333,
+   "7": 0.3486666666666667,
+   "8": 0.6816666666666666,
+   "9": 0.8593333333333333,
+   "10": 0.9293333333333333,
+   "11": 0.9596666666666667,
+   "12": 0.9746666666666667,
+   "13": 0.98,
+   "14": 0.9843333333333333,
+   "15": 0.9846666666666667,
+   "16": 0.985
+  },
+  "reasons": {
+   "win": 2955,
+   "died": 42,
+   "timeout": 3
+  },
+  "nek_first_mean": 5.395986622073578,
+  "nek_casts": 0.9966666666666667,
+  "removed_per_game": {}
+ },
+ "wm_goldfish_3": {
+  "n": 3000,
+  "win": 0.9863333333333333,
+  "mean_turn": 7.875295708009463,
+  "median_turn": 8,
+  "by": {
+   "4": 0.0,
+   "5": 0.016666666666666666,
+   "6": 0.12433333333333334,
+   "7": 0.43633333333333335,
+   "8": 0.7286666666666667,
+   "9": 0.878,
+   "10": 0.9376666666666666,
+   "11": 0.963,
+   "12": 0.9763333333333334,
+   "13": 0.981,
+   "14": 0.9856666666666667,
+   "15": 0.986,
+   "16": 0.9863333333333333
+  },
+  "reasons": {
+   "win": 2959,
+   "died": 38,
+   "timeout": 3
+  }
+ },
+ "wm_goldfish_6": {
+  "n": 3000,
+  "win": 0.9863333333333333,
+  "mean_turn": 7.87360594795539,
+  "median_turn": 8,
+  "by": {
+   "4": 0.0,
+   "5": 0.016666666666666666,
+   "6": 0.12433333333333334,
+   "7": 0.43733333333333335,
+   "8": 0.7293333333333333,
+   "9": 0.877,
+   "10": 0.9376666666666666,
+   "11": 0.9626666666666667,
+   "12": 0.9766666666666667,
+   "13": 0.9816666666666667,
+   "14": 0.986,
+   "15": 0.986,
+   "16": 0.9863333333333333
+  },
+  "reasons": {
+   "win": 2959,
+   "died": 38,
+   "timeout": 3
+  }
+ },
+ "wm_goldfish_9": {
+  "n": 3000,
+  "win": 0.9863333333333333,
+  "mean_turn": 7.872254139912132,
+  "median_turn": 8,
+  "by": {
+   "4": 0.0,
+   "5": 0.016666666666666666,
+   "6": 0.124,
+   "7": 0.437,
+   "8": 0.7306666666666667,
+   "9": 0.878,
+   "10": 0.9376666666666666,
+   "11": 0.9623333333333334,
+   "12": 0.9766666666666667,
+   "13": 0.9816666666666667,
+   "14": 0.986,
+   "15": 0.986,
+   "16": 0.9863333333333333
+  },
+  "reasons": {
+   "win": 2959,
+   "died": 38,
+   "timeout": 3
+  }
+ },
+ "wm_goldfish_15": {
+  "n": 3000,
+  "win": 0.9863333333333333,
+  "mean_turn": 7.877661372085164,
+  "median_turn": 8,
+  "by": {
+   "4": 0.0,
+   "5": 0.016666666666666666,
+   "6": 0.12266666666666666,
+   "7": 0.434,
+   "8": 0.7303333333333333,
+   "9": 0.8783333333333333,
+   "10": 0.9373333333333334,
+   "11": 0.9616666666666667,
+   "12": 0.9766666666666667,
+   "13": 0.9816666666666667,
+   "14": 0.986,
+   "15": 0.986,
+   "16": 0.9863333333333333
+  },
+  "reasons": {
+   "win": 2959,
+   "died": 38,
+   "timeout": 3
+  }
+ },
+ "wm_goldfish_25": {
+  "n": 3000,
+  "win": 0.9863333333333333,
+  "mean_turn": 7.98715782358905,
+  "median_turn": 8,
+  "by": {
+   "4": 0.0,
+   "5": 0.01633333333333333,
+   "6": 0.116,
+   "7": 0.4073333333333333,
+   "8": 0.6966666666666667,
+   "9": 0.8586666666666667,
+   "10": 0.926,
+   "11": 0.957,
+   "12": 0.973,
+   "13": 0.9806666666666667,
+   "14": 0.9856666666666667,
+   "15": 0.986,
+   "16": 0.9863333333333333
+  },
+  "reasons": {
+   "win": 2959,
+   "died": 38,
+   "timeout": 3
+  }
+ },
+ "pol_archenemy_asap": {
+  "win": 0.6263333333333333,
+  "mean_turn": 9.28259712613092,
+  "median_turn": 9,
+  "by": {
+   "4": 0.0,
+   "5": 0.0033333333333333335,
+   "6": 0.028666666666666667,
+   "7": 0.124,
+   "8": 0.26166666666666666,
+   "9": 0.38266666666666665,
+   "10": 0.468,
+   "11": 0.5323333333333333,
+   "12": 0.5703333333333334,
+   "13": 0.5996666666666667,
+   "14": 0.613,
+   "15": 0.6236666666666667,
+   "16": 0.6263333333333333
+  },
+  "reasons": {
+   "opponent_won": 940,
+   "win": 1879,
+   "died": 151,
+   "timeout": 30
+  },
+  "nek_first_mean": 5.05892547660312,
+  "nek_casts": 1.9013333333333333,
+  "removed_per_game": {
+   "Nekusar, the Mindrazer": 0.7576666666666667,
+   "Scrawling Crawler": 0.07,
+   "Sheoldred, the Apocalypse": 0.07,
+   "Kederekt Parasite": 0.06433333333333334,
+   "Razorkin Needlehead": 0.06366666666666666,
+   "Stormfist Crusader": 0.06133333333333333,
+   "Kuja, Genome Sorcerer": 0.061,
+   "Nightscape Familiar": 0.06066666666666667,
+   "Ghyrson Starn, Kelermorph": 0.058,
+   "Harmonic Prodigy": 0.055,
+   "Kess, Dissident Mage": 0.054,
+   "Jace's Archivist": 0.05366666666666667,
+   "Fate Unraveler": 0.047,
+   "Magus of the Wheel": 0.04466666666666667,
+   "Bloodchief Ascension": 0.04033333333333333,
+   "Psychosis Crawler": 0.03966666666666667,
+   "Sol Ring": 0.03933333333333333,
+   "Teferi's Puzzle Box": 0.029,
+   "Underworld Dreams": 0.02666666666666667,
+   "Phyrexian Tyranny": 0.026333333333333334,
+   "Liliana's Caress": 0.025666666666666667,
+   "Waste Not": 0.024666666666666667,
+   "Megrim": 0.023666666666666666,
+   "Spiteful Visions": 0.022,
+   "Propaganda": 0.01633333333333333,
+   "Fevered Visions": 0.011,
+   "Forced Fruition": 0.011
+  }
+ },
+ "pol_archenemy_protected": {
+  "win": 0.609,
+  "mean_turn": 9.616310892172962,
+  "median_turn": 9,
+  "by": {
+   "4": 0.0,
+   "5": 0.002,
+   "6": 0.015,
+   "7": 0.07366666666666667,
+   "8": 0.19933333333333333,
+   "9": 0.32166666666666666,
+   "10": 0.43233333333333335,
+   "11": 0.505,
+   "12": 0.5553333333333333,
+   "13": 0.5826666666666667,
+   "14": 0.596,
+   "15": 0.6046666666666667,
+   "16": 0.609
+  },
+  "reasons": {
+   "win": 1827,
+   "opponent_won": 978,
+   "died": 167,
+   "timeout": 28
+  },
+  "nek_first_mean": 6.749281609195402,
+  "nek_casts": 1.583,
+  "removed_per_game": {
+   "Nekusar, the Mindrazer": 0.5243333333333333,
+   "Razorkin Needlehead": 0.076,
+   "Sheoldred, the Apocalypse": 0.07566666666666666,
+   "Scrawling Crawler": 0.07233333333333333,
+   "Kuja, Genome Sorcerer": 0.07066666666666667,
+   "Nightscape Familiar": 0.06733333333333333,
+   "Kederekt Parasite": 0.067,
+   "Stormfist Crusader": 0.06266666666666666,
+   "Harmonic Prodigy": 0.06166666666666667,
+   "Ghyrson Starn, Kelermorph": 0.06133333333333333,
+   "Jace's Archivist": 0.057666666666666665,
+   "Fate Unraveler": 0.05733333333333333,
+   "Kess, Dissident Mage": 0.056,
+   "Psychosis Crawler": 0.055,
+   "Magus of the Wheel": 0.04633333333333333,
+   "Bloodchief Ascension": 0.04,
+   "Teferi's Puzzle Box": 0.03666666666666667,
+   "Sol Ring": 0.036,
+   "Phyrexian Tyranny": 0.030333333333333334,
+   "Liliana's Caress": 0.029333333333333333,
+   "Waste Not": 0.027,
+   "Spiteful Visions": 0.025666666666666667,
+   "Megrim": 0.024333333333333332,
+   "Underworld Dreams": 0.023,
+   "Forced Fruition": 0.019333333333333334,
+   "Propaganda": 0.016666666666666666,
+   "Fevered Visions": 0.012333333333333333
+  }
+ },
+ "pol_archenemy_wheel_in_hand": {
+  "win": 0.6193333333333333,
+  "mean_turn": 9.438105489773951,
+  "median_turn": 9.0,
+  "by": {
+   "4": 0.0,
+   "5": 0.0026666666666666666,
+   "6": 0.023,
+   "7": 0.105,
+   "8": 0.24066666666666667,
+   "9": 0.3546666666666667,
+   "10": 0.44666666666666666,
+   "11": 0.5193333333333333,
+   "12": 0.561,
+   "13": 0.5906666666666667,
+   "14": 0.6046666666666667,
+   "15": 0.6156666666666667,
+   "16": 0.6193333333333333
+  },
+  "reasons": {
+   "opponent_won": 963,
+   "win": 1858,
+   "died": 151,
+   "timeout": 28
+  },
+  "nek_first_mean": 5.70233530846985,
+  "nek_casts": 1.7933333333333332,
+  "removed_per_game": {
+   "Nekusar, the Mindrazer": 0.681,
+   "Sheoldred, the Apocalypse": 0.07166666666666667,
+   "Scrawling Crawler": 0.069,
+   "Razorkin Needlehead": 0.06733333333333333,
+   "Kuja, Genome Sorcerer": 0.06633333333333333,
+   "Kederekt Parasite": 0.06466666666666666,
+   "Stormfist Crusader": 0.064,
+   "Nightscape Familiar": 0.063,
+   "Ghyrson Starn, Kelermorph": 0.060333333333333336,
+   "Jace's Archivist": 0.056,
+   "Harmonic Prodigy": 0.05466666666666667,
+   "Fate Unraveler": 0.05266666666666667,
+   "Kess, Dissident Mage": 0.052,
+   "Magus of the Wheel": 0.04533333333333334,
+   "Psychosis Crawler": 0.043333333333333335,
+   "Bloodchief Ascension": 0.04,
+   "Sol Ring": 0.03666666666666667,
+   "Teferi's Puzzle Box": 0.030666666666666665,
+   "Phyrexian Tyranny": 0.028333333333333332,
+   "Waste Not": 0.027666666666666666,
+   "Underworld Dreams": 0.027666666666666666,
+   "Liliana's Caress": 0.027333333333333334,
+   "Megrim": 0.025,
+   "Spiteful Visions": 0.022333333333333334,
+   "Propaganda": 0.018333333333333333,
+   "Forced Fruition": 0.014333333333333333,
+   "Fevered Visions": 0.012
+  }
+ },
+ "pol_archenemy_same_turn": {
+  "win": 0.6076666666666667,
+  "mean_turn": 9.763027975863961,
+  "median_turn": 9,
+  "by": {
+   "4": 0.0,
+   "5": 0.0013333333333333333,
+   "6": 0.013,
+   "7": 0.054,
+   "8": 0.16933333333333334,
+   "9": 0.30433333333333334,
+   "10": 0.41933333333333334,
+   "11": 0.49966666666666665,
+   "12": 0.5513333333333333,
+   "13": 0.581,
+   "14": 0.594,
+   "15": 0.6026666666666667,
+   "16": 0.6076666666666667
+  },
+  "reasons": {
+   "win": 1823,
+   "opponent_won": 989,
+   "died": 164,
+   "timeout": 24
+  },
+  "nek_first_mean": 7.117775354416576,
+  "nek_casts": 1.541,
+  "removed_per_game": {
+   "Nekusar, the Mindrazer": 0.4826666666666667,
+   "Razorkin Needlehead": 0.07633333333333334,
+   "Kuja, Genome Sorcerer": 0.07633333333333334,
+   "Sheoldred, the Apocalypse": 0.076,
+   "Scrawling Crawler": 0.073,
+   "Nightscape Familiar": 0.06966666666666667,
+   "Stormfist Crusader": 0.06633333333333333,
+   "Kederekt Parasite": 0.06333333333333334,
+   "Harmonic Prodigy": 0.06133333333333333,
+   "Jace's Archivist": 0.06133333333333333,
+   "Psychosis Crawler": 0.06066666666666667,
+   "Ghyrson Starn, Kelermorph": 0.060333333333333336,
+   "Fate Unraveler": 0.058333333333333334,
+   "Kess, Dissident Mage": 0.057666666666666665,
+   "Magus of the Wheel": 0.048,
+   "Bloodchief Ascension": 0.04,
+   "Sol Ring": 0.033666666666666664,
+   "Teferi's Puzzle Box": 0.033,
+   "Phyrexian Tyranny": 0.03166666666666667,
+   "Waste Not": 0.028666666666666667,
+   "Liliana's Caress": 0.027666666666666666,
+   "Spiteful Visions": 0.025666666666666667,
+   "Underworld Dreams": 0.024666666666666667,
+   "Megrim": 0.024333333333333332,
+   "Forced Fruition": 0.021333333333333333,
+   "Propaganda": 0.017333333333333333,
+   "Fevered Visions": 0.012666666666666666
+  }
+ },
+ "pol_archenemy_turn5": {
+  "win": 0.629,
+  "mean_turn": 9.44568097509274,
+  "median_turn": 9,
+  "by": {
+   "4": 0.0,
+   "5": 0.001,
+   "6": 0.015666666666666666,
+   "7": 0.09933333333333333,
+   "8": 0.24466666666666667,
+   "9": 0.35833333333333334,
+   "10": 0.459,
+   "11": 0.5296666666666666,
+   "12": 0.5736666666666667,
+   "13": 0.5983333333333334,
+   "14": 0.6163333333333333,
+   "15": 0.6266666666666667,
+   "16": 0.629
+  },
+  "reasons": {
+   "win": 1887,
+   "opponent_won": 925,
+   "died": 154,
+   "timeout": 34
+  },
+  "nek_first_mean": 5.620354289683918,
+  "nek_casts": 1.8513333333333333,
+  "removed_per_game": {
+   "Nekusar, the Mindrazer": 0.732,
+   "Razorkin Needlehead": 0.07,
+   "Sheoldred, the Apocalypse": 0.068,
+   "Scrawling Crawler": 0.06766666666666667,
+   "Kederekt Parasite": 0.06633333333333333,
+   "Ghyrson Starn, Kelermorph": 0.062,
+   "Kess, Dissident Mage": 0.062,
+   "Nightscape Familiar": 0.062,
+   "Stormfist Crusader": 0.061,
+   "Kuja, Genome Sorcerer": 0.05733333333333333,
+   "Harmonic Prodigy": 0.05633333333333333,
+   "Jace's Archivist": 0.05466666666666667,
+   "Fate Unraveler": 0.05,
+   "Psychosis Crawler": 0.046,
+   "Bloodchief Ascension": 0.04466666666666667,
+   "Magus of the Wheel": 0.043,
+   "Sol Ring": 0.03666666666666667,
+   "Phyrexian Tyranny": 0.03,
+   "Liliana's Caress": 0.029666666666666668,
+   "Teferi's Puzzle Box": 0.028333333333333332,
+   "Underworld Dreams": 0.028,
+   "Waste Not": 0.027,
+   "Spiteful Visions": 0.025666666666666667,
+   "Megrim": 0.024666666666666667,
+   "Propaganda": 0.018333333333333333,
+   "Forced Fruition": 0.016,
+   "Fevered Visions": 0.012333333333333333
+  }
+ },
+ "wm_archenemy_3": {
+  "n": 3000,
+  "win": 0.623,
+  "mean_turn": 9.268592830390583,
+  "median_turn": 9,
+  "by": {
+   "4": 0.0,
+   "5": 0.0033333333333333335,
+   "6": 0.028666666666666667,
+   "7": 0.12333333333333334,
+   "8": 0.26066666666666666,
+   "9": 0.38266666666666665,
+   "10": 0.4683333333333333,
+   "11": 0.5316666666666666,
+   "12": 0.5696666666666667,
+   "13": 0.5956666666666667,
+   "14": 0.6096666666666667,
+   "15": 0.62,
+   "16": 0.623
+  },
+  "reasons": {
+   "opponent_won": 944,
+   "win": 1869,
+   "died": 155,
+   "timeout": 32
+  }
+ },
+ "wm_archenemy_6": {
+  "n": 3000,
+  "win": 0.6233333333333333,
+  "mean_turn": 9.271657754010695,
+  "median_turn": 9.0,
+  "by": {
+   "4": 0.0,
+   "5": 0.0033333333333333335,
+   "6": 0.028666666666666667,
+   "7": 0.12433333333333334,
+   "8": 0.261,
+   "9": 0.38233333333333336,
+   "10": 0.469,
+   "11": 0.5316666666666666,
+   "12": 0.568,
+   "13": 0.596,
+   "14": 0.6096666666666667,
+   "15": 0.62,
+   "16": 0.6233333333333333
+  },
+  "reasons": {
+   "opponent_won": 945,
+   "win": 1870,
+   "died": 151,
+   "timeout": 34
+  }
+ },
+ "wm_archenemy_9": {
+  "n": 3000,
+  "win": 0.6263333333333333,
+  "mean_turn": 9.28259712613092,
+  "median_turn": 9,
+  "by": {
+   "4": 0.0,
+   "5": 0.0033333333333333335,
+   "6": 0.028666666666666667,
+   "7": 0.124,
+   "8": 0.26166666666666666,
+   "9": 0.38266666666666665,
+   "10": 0.468,
+   "11": 0.5323333333333333,
+   "12": 0.5703333333333334,
+   "13": 0.5996666666666667,
+   "14": 0.613,
+   "15": 0.6236666666666667,
+   "16": 0.6263333333333333
+  },
+  "reasons": {
+   "opponent_won": 940,
+   "win": 1879,
+   "died": 151,
+   "timeout": 30
+  }
+ },
+ "wm_archenemy_15": {
+  "n": 3000,
+  "win": 0.6193333333333333,
+  "mean_turn": 9.269644779332616,
+  "median_turn": 9.0,
+  "by": {
+   "4": 0.0,
+   "5": 0.003,
+   "6": 0.028666666666666667,
+   "7": 0.12366666666666666,
+   "8": 0.25933333333333336,
+   "9": 0.38,
+   "10": 0.466,
+   "11": 0.5276666666666666,
+   "12": 0.565,
+   "13": 0.592,
+   "14": 0.607,
+   "15": 0.616,
+   "16": 0.6193333333333333
+  },
+  "reasons": {
+   "opponent_won": 959,
+   "win": 1858,
+   "died": 150,
+   "timeout": 33
+  }
+ },
+ "wm_archenemy_25": {
+  "n": 3000,
+  "win": 0.597,
+  "mean_turn": 9.360134003350083,
+  "median_turn": 9,
+  "by": {
+   "4": 0.0,
+   "5": 0.0026666666666666666,
+   "6": 0.027666666666666666,
+   "7": 0.11333333333333333,
+   "8": 0.24333333333333335,
+   "9": 0.3566666666666667,
+   "10": 0.44066666666666665,
+   "11": 0.5033333333333333,
+   "12": 0.5383333333333333,
+   "13": 0.5656666666666667,
+   "14": 0.5806666666666667,
+   "15": 0.5916666666666667,
+   "16": 0.597
+  },
+  "reasons": {
+   "opponent_won": 1019,
+   "win": 1791,
+   "died": 139,
+   "timeout": 51
+  }
+ },
+ "hold_True": {
+  "n": 3000,
+  "win": 0.6263333333333333,
+  "mean_turn": 9.28259712613092,
+  "median_turn": 9,
+  "by": {
+   "4": 0.0,
+   "5": 0.0033333333333333335,
+   "6": 0.028666666666666667,
+   "7": 0.124,
+   "8": 0.26166666666666666,
+   "9": 0.38266666666666665,
+   "10": 0.468,
+   "11": 0.5323333333333333,
+   "12": 0.5703333333333334,
+   "13": 0.5996666666666667,
+   "14": 0.613,
+   "15": 0.6236666666666667,
+   "16": 0.6263333333333333
+  },
+  "reasons": {
+   "opponent_won": 940,
+   "win": 1879,
+   "died": 151,
+   "timeout": 30
+  }
+ },
+ "hold_False": {
+  "n": 3000,
+  "win": 0.624,
+  "mean_turn": 9.208867521367521,
+  "median_turn": 9.0,
+  "by": {
+   "4": 0.0,
+   "5": 0.004666666666666667,
+   "6": 0.032,
+   "7": 0.12933333333333333,
+   "8": 0.266,
+   "9": 0.385,
+   "10": 0.476,
+   "11": 0.536,
+   "12": 0.5753333333333334,
+   "13": 0.5996666666666667,
+   "14": 0.613,
+   "15": 0.6206666666666667,
+   "16": 0.624
+  },
+  "reasons": {
+   "win": 1872,
+   "opponent_won": 953,
+   "died": 150,
+   "timeout": 25
+  }
+ }
+}
