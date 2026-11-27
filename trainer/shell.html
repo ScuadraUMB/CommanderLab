@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nekusar Trainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE game: a practice table with a coach, calm and exact
+   IDEA a Grixis playmat with a chess-style analysis board beside it
+   PICTURE the table itself: three opponents across the top, your board, your hand as card tiles
+   COLOUR deep plum felt, gold for gold cards and focus, blue/black-violet/red card frames, grade colours from chess analysis
+   TYPE Cinzel for names and headings, Source Sans 3 for everything else
+   LAYOUT laptop: table left, coach and log right; phone: opponents, status, hand, actions, coach, board, log */
+:root{color-scheme:dark;--bg:#120d18;--felt:#1b1324;--panel:#221a2e;--edge:#3a2d4a;--ink:#f1ebf7;--mut:#b3a6c4;--gold:#e0b04a;--u:#3b82d6;--b:#7b5aa6;--r:#d6463a;--c:#8f8a96;--land:#8a6a44;
+--best:#5fbf5a;--exc:#3fae9a;--good:#7aa6d8;--inac:#e2c043;--mist:#e8873a;--blun:#e04848}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 30% 0%,#2a1d38 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px max(2.5vw,16px);border-bottom:1px solid var(--edge);background:#160f1e}
+header h1{font:700 26px/1.05 Cinzel,serif;margin:0;letter-spacing:.01em;margin-right:auto}
+header h1 span{color:var(--gold)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select{font:inherit;font-size:16px;background:var(--panel);color:var(--ink);border:1px solid var(--edge);border-radius:8px;padding:8px 10px;min-height:44px}
+label.tg{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--mut)}
+label.tg input{width:20px;height:20px;accent-color:var(--gold)}
+.primary{background:var(--gold);color:#1a1206;border:0;border-radius:8px;padding:10px 16px;font-weight:700;min-height:44px}
+.ghost,.bar button,.btns button{background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:10px 14px;min-height:44px}
+.bar .primary{background:var(--gold);border:0}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);gap:16px;padding:16px max(2.5vw,16px) 28px;max-width:1500px;margin:0 auto}
+.table{display:flex;flex-direction:column;gap:12px}
+.side{display:flex;flex-direction:column;gap:12px}
+.opps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opp{background:var(--felt);border:1px solid var(--edge);border-radius:10px;padding:10px 12px}
+.opp.dead{opacity:.45}
+.oh{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;color:var(--mut)}
+.oh b{font:700 28px/1 Cinzel,serif;color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+.opp .bar{display:block;height:6px;background:#0d0912;border-radius:4px;margin:8px 0 6px;overflow:hidden}
+.opp .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--r),#f06a4f)}
+.om{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--mut)}
+.status{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;font-size:15px;color:var(--mut)}
+.status b{font:700 20px Cinzel,serif;color:var(--ink)}
+.pool{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:var(--felt);border:1px solid var(--edge);border-radius:10px;padding:8px 12px;min-height:46px}
+.lbl{color:var(--mut);font-size:14px}
+.mu{display:inline-flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
+.felt{background:var(--felt);border:1px solid var(--edge);border-radius:12px;padding:12px}
+.zone+.zone{margin-top:10px}
+.zone h4,.hl{margin:0 0 6px;font:600 14px "Source Sans 3",sans-serif;color:var(--mut)}
+.row,.hand{display:flex;flex-wrap:wrap;gap:8px}
+.lands{display:flex;flex-wrap:wrap;gap:6px}
+.lchip{background:#2a2118;border:1px solid #5a4630;border-radius:6px;padding:4px 8px;font-size:14px;min-height:32px}
+.tok{margin:0;font-size:15px}
+.lchip{display:inline-flex;align-items:center;gap:6px;min-height:40px}
+.lchip .lc{display:inline-flex;gap:2px}
+.lchip.tapped{opacity:.45;transform:rotate(-2deg);text-decoration:line-through}
+.lchip.on,.card.on{box-shadow:0 0 0 3px var(--gold)}
+.stackbox{border-color:var(--gold)}
+.stack{margin:0;padding-left:22px;font:600 16px "Source Sans 3",sans-serif}
+.stack li:first-child{color:var(--gold)}
+.flash{margin:0;background:rgba(224,72,72,.15);border:1px solid var(--blun);border-radius:8px;padding:8px 12px}
+.card{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:132px;min-height:96px;padding:8px 9px;border-radius:9px;border:2px solid var(--c);background:linear-gradient(160deg,#2b2433,#1d1824);text-align:left;gap:4px;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.card .nm{font:700 14px/1.15 Cinzel,serif}
+.card .cost{display:flex;gap:2px;flex-wrap:wrap}
+.card .ty{font-size:13px;color:var(--mut)}
+.card.blue{border-color:var(--u);background:linear-gradient(160deg,#1b3350,#16202f)}
+.card.black{border-color:var(--b);background:linear-gradient(160deg,#2c2140,#1a1424)}
+.card.red{border-color:var(--r);background:linear-gradient(160deg,#4a1f1b,#251312)}
+.card.gold{border-color:var(--gold);background:linear-gradient(160deg,#43351a,#221a10)}
+.card.art{border-color:#9a96a3;background:linear-gradient(160deg,#34323a,#1f1e24)}
+.card.land{border-color:var(--land);background:linear-gradient(160deg,#3a2c1d,#1f1912)}
+.card.ok{box-shadow:0 0 0 2px rgba(224,176,74,.55),0 2px 0 rgba(0,0,0,.35)}
+.card.on{transform:translateY(-4px);box-shadow:0 0 0 3px var(--gold)}
+.card.sick::after{content:"summoning sick";position:absolute;right:6px;bottom:6px;font-size:11px;color:var(--mut)}
+.card.tapped{opacity:.6}
+.hand{min-height:104px}
+.ask{flex-basis:100%;margin:0;color:var(--gold);font-weight:600}
+.p{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 3px;border-radius:10px;font:700 12px/1 "Source Sans 3",sans-serif;font-style:normal;color:#fff;vertical-align:-3px}
+.p-u{background:var(--u)}.p-b{background:#3c2b52;box-shadow:inset 0 0 0 1px #9d84c4}.p-r{background:var(--r)}.p-c{background:#6d6875}.p-h{background:linear-gradient(135deg,#3c2b52 50%,var(--r) 50%)}.p-m{background:linear-gradient(135deg,var(--u),#3c2b52,var(--r))}.p-x{background:#6d6875}
+.detail{min-height:120px}
+.dt{border-left:4px solid var(--c);padding-left:12px}
+.dt.blue{border-color:var(--u)}.dt.black{border-color:var(--b)}.dt.red{border-color:var(--r)}.dt.gold{border-color:var(--gold)}.dt.land{border-color:var(--land)}
+.dn{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.dn b{font:700 18px Cinzel,serif}
+.dty{color:var(--mut);font-size:14px}
+.dt p{margin:6px 0 10px}
+.act{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--gold);border-radius:8px;padding:9px 12px;margin-top:6px;min-height:44px}
+.act small{display:block;color:var(--mut);font-size:13px}
+.muted{color:var(--mut)}
+.small{font-size:13px}
+.link{background:none;border:0;color:var(--gold);text-decoration:underline;padding:0 4px;min-height:auto}
+.acc{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.acc>div:first-child{display:flex;flex-direction:column}
+.acc span{color:var(--mut);font-size:14px}
+.acc b{font:700 44px/1 Cinzel,serif}
+.tally{display:flex;flex-wrap:wrap;gap:6px}
+.gr{display:inline-flex;align-items:center;gap:4px;border-radius:6px;padding:2px 7px;font-weight:700;font-size:13px;color:#120d18}
+.gr em{font-style:normal;font-weight:600}
+.gr.best{background:var(--best)}.gr.exc{background:var(--exc)}.gr.good{background:var(--good)}.gr.inac{background:var(--inac)}.gr.mist{background:var(--mist)}.gr.blun{background:var(--blun)}
+.gr.big{font-size:18px;padding:4px 10px}
+.gr.zero{opacity:.35}
+.last{margin-top:12px;border-top:1px solid var(--edge);padding-top:10px}
+.lg{display:flex;justify-content:space-between;align-items:center}
+.when{color:var(--mut);font-size:14px}
+.last p{margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{color:var(--mut);font-weight:600;text-align:left;border-bottom:1px solid var(--edge);padding:4px 6px}
+td{padding:5px 6px;border-bottom:1px solid #2b2238;vertical-align:top}
+.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.me td{background:rgba(224,176,74,.12)}
+.busy span{color:var(--gold);font-weight:600}
+.pbar{height:6px;background:#0d0912;border-radius:4px;overflow:hidden;margin-top:6px}
+.pbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .15s}
+.hint{margin-top:10px;background:rgba(224,176,74,.12);border:1px solid var(--gold);border-radius:8px;padding:8px 10px}
+.log{list-style:none;margin:0;padding:0;max-height:340px;overflow:auto;font-size:14px}
+.log li{padding:5px 0;border-bottom:1px solid #2b2238}
+.log li.turn{color:var(--gold)}.log li.opp{color:#e9a0a0}.log li.win{color:var(--best);font-weight:700}.log li.loss{color:var(--blun);font-weight:700}
+#overlay{position:fixed;inset:0;background:rgba(8,5,12,.78);display:grid;place-items:center;padding:16px;z-index:10}
+#overlay[hidden]{display:none}
+.over{background:var(--panel);border:1px solid var(--gold);border-radius:14px;padding:20px;max-width:760px;width:100%;max-height:90vh;overflow:auto}
+.over h2{font:700 32px/1.1 Cinzel,serif;margin:0 0 6px}
+.scroll{overflow-x:auto}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+details.help{color:var(--mut);font-size:14px}
+details.help summary{cursor:pointer;min-height:32px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.side{order:2}}
+@media(max-width:600px){.opps{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.opp{padding:8px}.oh{flex-direction:column;align-items:flex-start;gap:2px}.oh b{font-size:22px}.om{font-size:13px}.card{width:calc(50% - 4px);min-height:84px}header h1{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.card.on{transform:none}.pbar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Nekusar <span>Trainer</span></h1>
+  <div class="ctl">
+    <select id="mode" aria-label="Opponents"><option value="goldfish">Goldfish (no interaction)</option><option value="archenemy">Archenemy table</option></select>
+    <select id="deck" aria-label="Deck list"><option value="four">4-swap list</option><option value="original">Original list</option></select>
+    <label class="tg"><input type="checkbox" id="ana" checked> Grade my moves</label>
+    <label class="tg"><input type="checkbox" id="auto"> Auto-tap</label>
+    <label class="tg"><input type="checkbox" id="hold"> Hold priority</label>
+    <button class="primary" id="newg">New game</button>
+  </div>
+</header>
+<main>
+  <section class="table" aria-label="Table">
+    <div class="opps" id="opps"></div>
+    <div class="status" id="status"></div>
+    <div class="pool" id="pool"></div>
+    <div class="felt stackbox" id="stack" hidden></div>
+    <p class="flash" id="flash" hidden></p>
+    <div class="felt"><h4 class="hl" id="handlbl">Hand</h4><div class="hand" id="hand"></div></div>
+    <div class="bar" id="bar"></div>
+    <div class="felt detail" id="detail"></div>
+    <div class="felt" id="board"></div>
+  </section>
+  <aside class="side" aria-label="Coach">
+    <div class="felt" id="coach"></div>
+    <div class="felt"><h4 class="hl">Game log</h4><ul class="log" id="log"></ul></div>
+    <details class="help"><summary>How grading works</summary>
+      <p>At every choice, each legal option is played to the end of the game a few hundred times by the same AI that ran the deck simulations. Your library is reshuffled for every playout, so the coach never knows your next draw. Every option sees the same set of futures, so differences come from the choice, not luck.</p>
+      <p>Goldfish mode scores the average turn you kill all three opponents (unfinished games count as turn 17). Archenemy mode scores your chance to win, with opponents aiming removal, counters and attacks at you based on the salt of what you've cast.</p>
+      <p>Grades come from how much worse your move did than the best one, after allowing for sampling noise: Best, Excellent, Good, Inaccuracy, Mistake or Blunder. Accuracy averages your moves the way a chess analysis does.</p>
+      <p>Tap lands and mana rocks yourself: the mana floats until you spend it or end your turn. A Signet needs {1} of floating mana. With auto-tap on, any shortfall is tapped for you. Tapping isn't graded directly, but tapping the wrong colors shows up in the grade of your next move.</p>
+      <p>With hold priority on, your spells wait on the stack so you can respond with instants or abilities (Twincast, Galvanic Iteration, Vision Skeins, Wheel and Deal, Dark Ritual, Jace's Archivist, Magus of the Wheel, Mikokoro). Letting things resolve is graded like any other choice.</p>
+      <p>Held counterspells and Deflecting Swat fire automatically when something important is targeted. "Best" means best for this AI's follow-up play, so an unusual line it would never take can be graded harshly.</p>
+    </details>
+  </aside>
+</main>
+<div id="overlay" hidden></div>
+<script>/*DATA*/</script>
+<script>/*ENGINE*/</script>
+<script>/*HUMAN*/</script>
+<script>/*TEXT*/</script>
+<script>/*UI*/</script>
+</body>
+</html>

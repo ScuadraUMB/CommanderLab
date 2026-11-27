@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nekusar Trainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE game: a practice table with a coach, calm and exact
+   IDEA a Grixis playmat with a chess-style analysis board beside it
+   PICTURE the table itself: three opponents across the top, your board, your hand as card tiles
+   COLOUR deep plum felt, gold for gold cards and focus, blue/black-violet/red card frames, grade colours from chess analysis
+   TYPE Cinzel for names and headings, Source Sans 3 for everything else
+   LAYOUT laptop: table left, coach and log right; phone: opponents, status, hand, actions, coach, board, log */
+:root{color-scheme:dark;--bg:#120d18;--felt:#1b1324;--panel:#221a2e;--edge:#3a2d4a;--ink:#f1ebf7;--mut:#b3a6c4;--gold:#e0b04a;--u:#3b82d6;--b:#7b5aa6;--r:#d6463a;--c:#8f8a96;--land:#8a6a44;
+--best:#5fbf5a;--exc:#3fae9a;--good:#7aa6d8;--inac:#e2c043;--mist:#e8873a;--blun:#e04848}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 30% 0%,#2a1d38 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px max(2.5vw,16px);border-bottom:1px solid var(--edge);background:#160f1e}
+header h1{font:700 26px/1.05 Cinzel,serif;margin:0;letter-spacing:.01em;margin-right:auto}
+header h1 span{color:var(--gold)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select{font:inherit;font-size:16px;background:var(--panel);color:var(--ink);border:1px solid var(--edge);border-radius:8px;padding:8px 10px;min-height:44px}
+label.tg{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--mut)}
+label.tg input{width:20px;height:20px;accent-color:var(--gold)}
+.primary{background:var(--gold);color:#1a1206;border:0;border-radius:8px;padding:10px 16px;font-weight:700;min-height:44px}
+.ghost,.bar button,.btns button{background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:10px 14px;min-height:44px}
+.bar .primary{background:var(--gold);border:0}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);gap:16px;padding:16px max(2.5vw,16px) 28px;max-width:1500px;margin:0 auto}
+.table{display:flex;flex-direction:column;gap:12px}
+.side{display:flex;flex-direction:column;gap:12px}
+.opps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opp{background:var(--felt);border:1px solid var(--edge);border-radius:10px;padding:10px 12px}
+.opp.dead{opacity:.45}
+.oh{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;color:var(--mut)}
+.oh b{font:700 28px/1 Cinzel,serif;color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+.opp .bar{display:block;height:6px;background:#0d0912;border-radius:4px;margin:8px 0 6px;overflow:hidden}
+.opp .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--r),#f06a4f)}
+.om{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--mut)}
+.status{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;font-size:15px;color:var(--mut)}
+.status b{font:700 20px Cinzel,serif;color:var(--ink)}
+.pool{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:var(--felt);border:1px solid var(--edge);border-radius:10px;padding:8px 12px;min-height:46px}
+.lbl{color:var(--mut);font-size:14px}
+.mu{display:inline-flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
+.felt{background:var(--felt);border:1px solid var(--edge);border-radius:12px;padding:12px}
+.zone+.zone{margin-top:10px}
+.zone h4,.hl{margin:0 0 6px;font:600 14px "Source Sans 3",sans-serif;color:var(--mut)}
+.row,.hand{display:flex;flex-wrap:wrap;gap:8px}
+.lands{display:flex;flex-wrap:wrap;gap:6px}
+.lchip{background:#2a2118;border:1px solid #5a4630;border-radius:6px;padding:4px 8px;font-size:14px;min-height:32px}
+.tok{margin:0;font-size:15px}
+.lchip{display:inline-flex;align-items:center;gap:6px;min-height:40px}
+.lchip .lc{display:inline-flex;gap:2px}
+.lchip.tapped{opacity:.45;transform:rotate(-2deg);text-decoration:line-through}
+.lchip.on,.card.on{box-shadow:0 0 0 3px var(--gold)}
+.stackbox{border-color:var(--gold)}
+.stack{margin:0;padding-left:22px;font:600 16px "Source Sans 3",sans-serif}
+.stack li:first-child{color:var(--gold)}
+.flash{margin:0;background:rgba(224,72,72,.15);border:1px solid var(--blun);border-radius:8px;padding:8px 12px}
+.card{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:132px;min-height:96px;padding:8px 9px;border-radius:9px;border:2px solid var(--c);background:linear-gradient(160deg,#2b2433,#1d1824);text-align:left;gap:4px;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.card .nm{font:700 14px/1.15 Cinzel,serif}
+.card .cost{display:flex;gap:2px;flex-wrap:wrap}
+.card .ty{font-size:13px;color:var(--mut)}
+.card.blue{border-color:var(--u);background:linear-gradient(160deg,#1b3350,#16202f)}
+.card.black{border-color:var(--b);background:linear-gradient(160deg,#2c2140,#1a1424)}
+.card.red{border-color:var(--r);background:linear-gradient(160deg,#4a1f1b,#251312)}
+.card.gold{border-color:var(--gold);background:linear-gradient(160deg,#43351a,#221a10)}
+.card.art{border-color:#9a96a3;background:linear-gradient(160deg,#34323a,#1f1e24)}
+.card.land{border-color:var(--land);background:linear-gradient(160deg,#3a2c1d,#1f1912)}
+.card.ok{box-shadow:0 0 0 2px rgba(224,176,74,.55),0 2px 0 rgba(0,0,0,.35)}
+.card.on{transform:translateY(-4px);box-shadow:0 0 0 3px var(--gold)}
+.card.sick::after{content:"summoning sick";position:absolute;right:6px;bottom:6px;font-size:11px;color:var(--mut)}
+.card.tapped{opacity:.6}
+.hand{min-height:104px}
+.ask{flex-basis:100%;margin:0;color:var(--gold);font-weight:600}
+.p{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 3px;border-radius:10px;font:700 12px/1 "Source Sans 3",sans-serif;font-style:normal;color:#fff;vertical-align:-3px}
+.p-u{background:var(--u)}.p-b{background:#3c2b52;box-shadow:inset 0 0 0 1px #9d84c4}.p-r{background:var(--r)}.p-c{background:#6d6875}.p-h{background:linear-gradient(135deg,#3c2b52 50%,var(--r) 50%)}.p-m{background:linear-gradient(135deg,var(--u),#3c2b52,var(--r))}.p-x{background:#6d6875}
+.detail{min-height:120px}
+.dt{border-left:4px solid var(--c);padding-left:12px}
+.dt.blue{border-color:var(--u)}.dt.black{border-color:var(--b)}.dt.red{border-color:var(--r)}.dt.gold{border-color:var(--gold)}.dt.land{border-color:var(--land)}
+.dn{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.dn b{font:700 18px Cinzel,serif}
+.dty{color:var(--mut);font-size:14px}
+.dt p{margin:6px 0 10px}
+.act{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--gold);border-radius:8px;padding:9px 12px;margin-top:6px;min-height:44px}
+.act small{display:block;color:var(--mut);font-size:13px}
+.muted{color:var(--mut)}
+.small{font-size:13px}
+.link{background:none;border:0;color:var(--gold);text-decoration:underline;padding:0 4px;min-height:auto}
+.acc{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.acc>div:first-child{display:flex;flex-direction:column}
+.acc span{color:var(--mut);font-size:14px}
+.acc b{font:700 44px/1 Cinzel,serif}
+.tally{display:flex;flex-wrap:wrap;gap:6px}
+.gr{display:inline-flex;align-items:center;gap:4px;border-radius:6px;padding:2px 7px;font-weight:700;font-size:13px;color:#120d18}
+.gr em{font-style:normal;font-weight:600}
+.gr.best{background:var(--best)}.gr.exc{background:var(--exc)}.gr.good{background:var(--good)}.gr.inac{background:var(--inac)}.gr.mist{background:var(--mist)}.gr.blun{background:var(--blun)}
+.gr.big{font-size:18px;padding:4px 10px}
+.gr.zero{opacity:.35}
+.last{margin-top:12px;border-top:1px solid var(--edge);padding-top:10px}
+.lg{display:flex;justify-content:space-between;align-items:center}
+.when{color:var(--mut);font-size:14px}
+.last p{margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{color:var(--mut);font-weight:600;text-align:left;border-bottom:1px solid var(--edge);padding:4px 6px}
+td{padding:5px 6px;border-bottom:1px solid #2b2238;vertical-align:top}
+.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.me td{background:rgba(224,176,74,.12)}
+.busy span{color:var(--gold);font-weight:600}
+.pbar{height:6px;background:#0d0912;border-radius:4px;overflow:hidden;margin-top:6px}
+.pbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .15s}
+.hint{margin-top:10px;background:rgba(224,176,74,.12);border:1px solid var(--gold);border-radius:8px;padding:8px 10px}
+.log{list-style:none;margin:0;padding:0;max-height:340px;overflow:auto;font-size:14px}
+.log li{padding:5px 0;border-bottom:1px solid #2b2238}
+.log li.turn{color:var(--gold)}.log li.opp{color:#e9a0a0}.log li.win{color:var(--best);font-weight:700}.log li.loss{color:var(--blun);font-weight:700}
+#overlay{position:fixed;inset:0;background:rgba(8,5,12,.78);display:grid;place-items:center;padding:16px;z-index:10}
+#overlay[hidden]{display:none}
+.over{background:var(--panel);border:1px solid var(--gold);border-radius:14px;padding:20px;max-width:760px;width:100%;max-height:90vh;overflow:auto}
+.over h2{font:700 32px/1.1 Cinzel,serif;margin:0 0 6px}
+.scroll{overflow-x:auto}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+details.help{color:var(--mut);font-size:14px}
+details.help summary{cursor:pointer;min-height:32px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.side{order:2}}
+@media(max-width:600px){.opps{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.opp{padding:8px}.oh{flex-direction:column;align-items:flex-start;gap:2px}.oh b{font-size:22px}.om{font-size:13px}.card{width:calc(50% - 4px);min-height:84px}header h1{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.card.on{transform:none}.pbar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Nekusar <span>Trainer</span></h1>
+  <div class="ctl">
+    <select id="mode" aria-label="Opponents"><option value="goldfish">Goldfish (no interaction)</option><option value="archenemy">Archenemy table</option></select>
+    <select id="deck" aria-label="Deck list"><option value="four">4-swap list</option><option value="original">Original list</option></select>
+    <label class="tg"><input type="checkbox" id="ana" checked> Grade my moves</label>
+    <label class="tg"><input type="checkbox" id="auto"> Auto-tap</label>
+    <label class="tg"><input type="checkbox" id="hold"> Hold priority</label>
+    <button class="primary" id="newg">New game</button>
+  </div>
+</header>
+<main>
+  <section class="table" aria-label="Table">
+    <div class="opps" id="opps"></div>
+    <div class="status" id="status"></div>
+    <div class="pool" id="pool"></div>
+    <div class="felt stackbox" id="stack" hidden></div>
+    <p class="flash" id="flash" hidden></p>
+    <div class="felt"><h4 class="hl" id="handlbl">Hand</h4><div class="hand" id="hand"></div></div>
+    <div class="bar" id="bar"></div>
+    <div class="felt detail" id="detail"></div>
+    <div class="felt" id="board"></div>
+  </section>
+  <aside class="side" aria-label="Coach">
+    <div class="felt" id="coach"></div>
+    <div class="felt"><h4 class="hl">Game log</h4><ul class="log" id="log"></ul></div>
+    <details class="help"><summary>How grading works</summary>
+      <p>At every choice, each legal option is played to the end of the game a few hundred times by the same AI that ran the deck simulations. Your library is reshuffled for every playout, so the coach never knows your next draw. Every option sees the same set of futures, so differences come from the choice, not luck.</p>
+      <p>Goldfish mode scores the average turn you kill all three opponents (unfinished games count as turn 17). Archenemy mode scores your chance to win, with opponents aiming removal, counters and attacks at you based on the salt of what you've cast.</p>
+      <p>Grades come from how much worse your move did than the best one, after allowing for sampling noise: Best, Excellent, Good, Inaccuracy, Mistake or Blunder. Accuracy averages your moves the way a chess analysis does.</p>
+      <p>Tap lands and mana rocks yourself: the mana floats until you spend it or end your turn. A Signet needs {1} of floating mana. With auto-tap on, any shortfall is tapped for you. Tapping isn't graded directly, but tapping the wrong colors shows up in the grade of your next move.</p>
+      <p>With hold priority on, your spells wait on the stack so you can respond with instants or abilities (Twincast, Galvanic Iteration, Vision Skeins, Wheel and Deal, Dark Ritual, Jace's Archivist, Magus of the Wheel, Mikokoro). Letting things resolve is graded like any other choice.</p>
+      <p>Held counterspells and Deflecting Swat fire automatically when something important is targeted. "Best" means best for this AI's follow-up play, so an unusual line it would never take can be graded harshly.</p>
+    </details>
+  </aside>
+</main>
+<div id="overlay" hidden></div>
+<script>const DATA = {"CARDS": {"Nekusar, the Mindrazer": {"g": 2, "pips": ["U", "B", "R"], "t": "C", "salt": 1.4233, "threat": 10, "role": "commander", "red": true, "blue": true, "wiz": true}, "Sol Ring": {"g": 1, "pips": [], "t": "A", "salt": 1.5939, "threat": 2, "role": "rock", "red": false, "blue": false, "mana": ["C", "C"]}, "Arcane Signet": {"g": 2, "pips": [], "t": "A", "salt": 0.4, "threat": 1, "role": "rock", "red": false, "blue": false, "mana": ["UBR"]}, "Fellwar Stone": {"g": 2, "pips": [], "t": "A", "salt": 0.0, "threat": 1, "role": "rock", "red": false, "blue": false, "mana": ["UBR"]}, "Thought Vessel": {"g": 2, "pips": [], "t": "A", "salt": 0.0, "threat": 1, "role": "rock", "red": false, "blue": false, "mana": ["C"], "nomax": true}, "Dimir Signet": {"g": 2, "pips": [], "t": "A", "salt": 0.0, "threat": 1, "role": "rock", "red": false, "blue": false, "mana": ["UB"]}, "Izzet Signet": {"g": 2, "pips": [], "t": "A", "salt": 0.3529, "threat": 1, "role": "rock", "red": false, "blue": false, "mana": ["UR"]}, "Rakdos Signet": {"g": 2, "pips": [], "t": "A", "salt": 0.0, "threat": 1, "role": "rock", "red": false, "blue": false, "mana": ["BR"]}, "Talisman of Creativity": {"g": 2, "pips": [], "t": "A", "salt": 0.0, "threat": 1, "role": "rock", "red": false, "blue": false, "mana": ["UR"]}, "Talisman of Dominance": {"g": 2, "pips": [], "t": "A", "salt": 0.0, "threat": 1, "role": "rock", "red": false, "blue": false, "mana": ["UB"]}, "Talisman of Indulgence": {"g": 2, "pips": [], "t": "A", "salt": 0.0, "threat": 1, "role": "rock", "red": false, "blue": false, "mana": ["BR"]}, "Dark Ritual": {"g": 0, "pips": ["B"], "t": "I", "salt": 0.6474, "threat": 0, "role": "ritual", "red": false, "blue": false}, "Arcane Denial": {"g": 1, "pips": ["U"], "t": "I", "salt": 0.4638, "threat": 0, "role": "counter", "red": false, "blue": true}, "Counterspell": {"g": 0, "pips": ["U", "U"], "t": "I", "salt": 0.9565, "threat": 0, "role": "counter", "red": false, "blue": true}, "Negate": {"g": 1, "pips": ["U"], "t": "I", "salt": 0.4211, "threat": 0, "role": "counter", "red": false, "blue": true}, "Drown in the Loch": {"g": 0, "pips": ["U", "B"], "t": "I", "salt": 0.301, "threat": 0, "role": "counter", "red": false, "blue": true}, "Bedevil": {"g": 0, "pips": ["B", "B", "R"], "t": "I", "salt": 0.1616, "threat": 0, "role": "removal", "red": true, "blue": false}, "Chaos Warp": {"g": 2, "pips": ["R"], "t": "I", "salt": 0.3564, "threat": 0, "role": "removal", "red": true, "blue": false}, "Terminate": {"g": 0, "pips": ["B", "R"], "t": "I", "salt": 0.201, "threat": 0, "role": "removal", "red": true, "blue": false}, "Infernal Grasp": {"g": 1, "pips": ["B"], "t": "I", "salt": 0.1981, "threat": 0, "role": "removal", "red": false, "blue": false}, "Feed the Swarm": {"g": 1, "pips": ["B"], "t": "S", "salt": 0.186, "threat": 0, "role": "removal", "red": false, "blue": false}, "Cyclonic Rift": {"g": 1, "pips": ["U"], "t": "I", "salt": 2.35, "threat": 0, "role": "rift", "red": false, "blue": true}, "Damnation": {"g": 2, "pips": ["B", "B"], "t": "S", "salt": 0.6577, "threat": 0, "role": "wipe", "red": false, "blue": false}, "Toxic Deluge": {"g": 2, "pips": ["B"], "t": "S", "salt": 0.813, "threat": 0, "role": "wipe", "red": false, "blue": false}, "Blasphemous Act": {"g": 8, "pips": ["R"], "t": "S", "salt": 0.6681, "threat": 0, "role": "wipe", "red": true, "blue": false, "act": true}, "Windfall": {"g": 2, "pips": ["U"], "t": "S", "salt": 0.8863, "threat": 0, "role": "wheel", "red": false, "blue": true, "wk": "greatest"}, "Whispering Madness": {"g": 2, "pips": ["U", "B"], "t": "S", "salt": 0.4681, "threat": 0, "role": "wheel", "red": false, "blue": true, "wk": "greatest"}, "Dark Deal": {"g": 2, "pips": ["B"], "t": "S", "salt": 0.7192, "threat": 0, "role": "wheel", "red": false, "blue": false, "wk": "minus1"}, "Winds of Change": {"g": 0, "pips": ["R"], "t": "S", "salt": 0.8444, "threat": 0, "role": "wheel", "red": true, "blue": false, "wk": "shuffle_same"}, "Reforge the Soul": {"g": 3, "pips": ["R", "R"], "t": "S", "salt": 0.48, "threat": 0, "role": "wheel", "red": true, "blue": false, "wk": "discard7", "miracle": [1, ["R"]]}, "Echo of Eons": {"g": 4, "pips": ["U", "U"], "t": "S", "salt": 0.7641, "threat": 0, "role": "wheel", "red": false, "blue": true, "wk": "shuffle7", "fb": [2, ["U"]]}, "Time Spiral": {"g": 4, "pips": ["U", "U"], "t": "S", "salt": 1.0603, "threat": 0, "role": "wheel", "red": false, "blue": true, "wk": "timespiral"}, "Wheel and Deal": {"g": 3, "pips": ["U"], "t": "I", "salt": 0.8824, "threat": 0, "role": "wheel", "red": false, "blue": true, "wk": "wnd"}, "Khorvath's Fury": {"g": 4, "pips": ["R"], "t": "S", "salt": 0.625, "threat": 0, "role": "wheel", "red": true, "blue": false, "wk": "khorvath"}, "Incendiary Command": {"g": 3, "pips": ["R", "R"], "t": "S", "salt": 0.125, "threat": 0, "role": "wheel", "red": true, "blue": false, "wk": "incendiary"}, "Twincast": {"g": 0, "pips": ["U", "U"], "t": "I", "salt": 0.375, "threat": 0, "role": "copy", "red": false, "blue": true}, "Galvanic Iteration": {"g": 0, "pips": ["U", "R"], "t": "I", "salt": 0.3838, "threat": 0, "role": "galvanic", "red": true, "blue": true, "fb": [1, ["U", "R"]]}, "Underworld Dreams": {"g": 0, "pips": ["B", "B", "B"], "t": "E", "salt": 0.6604, "threat": 6, "role": "engine", "red": false, "blue": false}, "Spiteful Visions": {"g": 2, "pips": ["BR", "BR"], "t": "E", "salt": 0.5806, "threat": 6, "role": "engine", "red": true, "blue": false}, "Megrim": {"g": 2, "pips": ["B"], "t": "E", "salt": 0.4925, "threat": 4, "role": "engine", "red": false, "blue": false}, "Liliana's Caress": {"g": 1, "pips": ["B"], "t": "E", "salt": 0.5867, "threat": 3, "role": "engine", "red": false, "blue": false}, "Phyrexian Tyranny": {"g": 0, "pips": ["U", "B", "R"], "t": "E", "salt": 1.1053, "threat": 5, "role": "engine", "red": true, "blue": true}, "Fevered Visions": {"g": 1, "pips": ["U", "R"], "t": "E", "salt": 0.2222, "threat": 3, "role": "engine", "red": true, "blue": true}, "Waste Not": {"g": 1, "pips": ["B"], "t": "E", "salt": 0.8628, "threat": 3, "role": "engine", "red": false, "blue": false}, "Bloodchief Ascension": {"g": 0, "pips": ["B"], "t": "E", "salt": 1.0494, "threat": 2, "role": "engine", "red": false, "blue": false}, "Forced Fruition": {"g": 4, "pips": ["U"], "t": "E", "salt": 0.9254, "threat": 8, "role": "engine", "red": false, "blue": true}, "Propaganda": {"g": 2, "pips": ["U"], "t": "E", "salt": 1.2705, "threat": 2, "role": "engine", "red": false, "blue": true}, "Sigil of Sleep": {"g": 0, "pips": ["U"], "t": "E", "salt": 0.7407, "threat": 0, "role": "removal_weak", "red": false, "blue": true}, "Teferi's Puzzle Box": {"g": 4, "pips": [], "t": "A", "salt": 1.3355, "threat": 6, "role": "engine", "red": false, "blue": false}, "Psychosis Crawler": {"g": 5, "pips": [], "t": "C", "salt": 0.589, "threat": 6, "role": "engine", "red": false, "blue": false}, "Scrawling Crawler": {"g": 3, "pips": [], "t": "C", "salt": 0.7038, "threat": 4, "role": "engine", "red": false, "blue": false}, "Sheoldred, the Apocalypse": {"g": 2, "pips": ["B", "B"], "t": "C", "salt": 2.28, "threat": 8, "role": "engine", "red": false, "blue": false}, "Fate Unraveler": {"g": 3, "pips": ["B"], "t": "C", "salt": 0.5632, "threat": 4, "role": "engine", "red": false, "blue": false}, "Razorkin Needlehead": {"g": 0, "pips": ["R", "R"], "t": "C", "salt": 0.6333, "threat": 4, "role": "engine", "red": true, "blue": false}, "Kederekt Parasite": {"g": 0, "pips": ["B"], "t": "C", "salt": 0.3967, "threat": 3, "role": "engine", "red": false, "blue": false}, "Stormfist Crusader": {"g": 0, "pips": ["B", "R"], "t": "C", "salt": 0.1681, "threat": 3, "role": "engine", "red": true, "blue": false}, "Ghyrson Starn, Kelermorph": {"g": 1, "pips": ["U", "R"], "t": "C", "salt": 1.0612, "threat": 7, "role": "engine", "red": true, "blue": true, "ward": true}, "Harmonic Prodigy": {"g": 1, "pips": ["R"], "t": "C", "salt": 0.5248, "threat": 5, "role": "engine", "red": true, "blue": false, "wiz": true}, "Kuja, Genome Sorcerer": {"g": 2, "pips": ["B", "R"], "t": "C", "salt": 0.6772, "threat": 5, "role": "engine", "red": true, "blue": false, "wiz": true}, "Kess, Dissident Mage": {"g": 1, "pips": ["U", "B", "R"], "t": "C", "salt": 0.4444, "threat": 5, "role": "engine", "red": true, "blue": true, "wiz": true}, "Jace's Archivist": {"g": 1, "pips": ["U", "U"], "t": "C", "salt": 0.6497, "threat": 6, "role": "engine", "red": false, "blue": true, "wiz": true}, "Magus of the Wheel": {"g": 2, "pips": ["R"], "t": "C", "salt": 0.5263, "threat": 5, "role": "engine", "red": true, "blue": false, "wiz": true}, "Nightscape Familiar": {"g": 1, "pips": ["B"], "t": "C", "salt": 0.1193, "threat": 2, "role": "engine", "red": false, "blue": false}, "Lightning Greaves": {"g": 2, "pips": [], "t": "A", "salt": 0.5296, "threat": 1, "role": "equip", "red": false, "blue": false}, "Swiftfoot Boots": {"g": 2, "pips": [], "t": "A", "salt": 0.3733, "threat": 1, "role": "equip", "red": false, "blue": false}, "Ob Nixilis, the Hate-Twisted": {"g": 3, "pips": ["B"], "t": "P", "salt": 0.3902, "threat": 7, "role": "engine", "red": false, "blue": false}, "Library of Leng": {"g": 1, "pips": [], "t": "A", "salt": 0.5094, "threat": 0, "role": "engine", "red": false, "blue": false, "nomax": true}, "The Locust God": {"g": 4, "pips": ["U", "R"], "t": "C", "salt": 0.5648, "threat": 6, "role": "engine", "red": true, "blue": true}, "Whirlpool Warrior": {"g": 2, "pips": ["U"], "t": "C", "salt": 0.5882, "threat": 3, "role": "engine", "red": false, "blue": true}, "BLANK": {"g": 0, "pips": [], "t": "X", "salt": 0.0, "threat": 0, "role": "blank", "red": false, "blue": false}, "Wheel of Fortune": {"g": 2, "pips": ["R"], "t": "S", "salt": 1.2816, "threat": 0, "role": "wheel", "red": true, "blue": false, "wk": "discard7"}, "Timetwister": {"g": 2, "pips": ["U"], "t": "S", "salt": 1.5771, "threat": 0, "role": "wheel", "red": false, "blue": true, "wk": "shuffle7"}, "Day's Undoing": {"g": 2, "pips": ["U"], "t": "S", "salt": 0.3158, "threat": 0, "role": "wheel", "red": false, "blue": true, "wk": "daysundo"}, "Burning Inquiry": {"g": 0, "pips": ["R"], "t": "S", "salt": 0.7841, "threat": 0, "role": "wheel", "red": true, "blue": false, "wk": "inquiry"}, "Vision Skeins": {"g": 1, "pips": ["U"], "t": "I", "salt": 0.0444, "threat": 0, "role": "wheel", "red": false, "blue": true, "wk": "skeins"}, "Kami of the Crescent Moon": {"g": 0, "pips": ["U", "U"], "t": "C", "salt": 0.2634, "threat": 4, "role": "engine", "red": false, "blue": true}, "Bloodletter of Aclazotz": {"g": 1, "pips": ["B", "B", "B"], "t": "C", "salt": 1.2295, "threat": 7, "role": "engine", "red": false, "blue": false}, "Deflecting Swat": {"g": 2, "pips": ["R"], "t": "I", "salt": 1.7264, "threat": 0, "role": "protect", "red": true, "blue": false}, "Mind Stone": {"g": 2, "pips": [], "t": "A", "salt": 0.0, "threat": 1, "role": "rock", "red": false, "blue": false, "mana": ["C"]}, "Molten Psyche": {"g": 1, "pips": ["R", "R"], "t": "S", "salt": 0.40625, "threat": 0, "role": "wheel", "red": true, "blue": false, "wk": "psyche"}, "Orcish Bowmasters": {"g": 1, "pips": ["B"], "t": "C", "salt": 2.09, "threat": 6, "role": "engine", "red": false, "blue": false, "gc": true}}, "LANDS": {"Blackcleave Cliffs": ["BR", "fast", ""], "Blood Crypt": ["BR", "shock", "SM"], "Bloodstained Mire": ["BR", "fetch", "SM"], "Bojuka Bog": ["B", "tapped", ""], "Choked Estuary": ["UB", "reveal:IS", ""], "Command Tower": ["UBR", "u", ""], "Darkslick Shores": ["UB", "fast", ""], "Dragonskull Summit": ["BR", "check:SM", ""], "Drowned Catacomb": ["UB", "check:IS", ""], "Exotic Orchard": ["UBR", "u", ""], "Fiery Islet": ["UR", "u", ""], "Frostboil Snarl": ["UR", "reveal:IM", ""], "Hidden Lair": ["UB", "lair", ""], "Island": ["U", "u", "I"], "Luxury Suite": ["BR", "u", ""], "Mikokoro, Center of the Sea": ["C", "u", ""], "Morphic Pool": ["UB", "u", ""], "Mountain": ["R", "u", "M"], "Polluted Delta": ["UB", "fetch", "IS"], "Scalding Tarn": ["UR", "fetch", "IM"], "Scorched Geyser": ["UR", "basics2", "IM"], "Shivan Reef": ["UR", "u", ""], "Smoldering Marsh": ["BR", "basics2", "SM"], "Spirebluff Canal": ["UR", "fast", ""], "Steam Vents": ["UR", "shock", "IM"], "Sulfur Falls": ["UR", "check:IM", ""], "Sulfurous Springs": ["BR", "u", ""], "Sunken Hollow": ["UB", "basics2", "IS"], "Swamp": ["B", "u", "S"], "Training Center": ["UR", "u", ""], "Underground River": ["UB", "u", ""], "Watery Grave": ["UB", "shock", "IS"], "Wastes": ["C", "u", ""]}, "BASICS": ["Island", "Mountain", "Swamp", "Wastes"], "BASE": {"mode": "goldfish", "nek_policy": "asap", "wheel_min": 9, "hold_up": true, "max_rounds": 16, "p_removal": 0.3, "p_wipe": 0.04, "p_counter": 0.06, "salt_rate": 0.65, "hazard_start": 6}, "DECKS": {"four": ["Arcane Denial", "Arcane Signet", "Bedevil", "Blackcleave Cliffs", "Blasphemous Act", "Blood Crypt", "Bloodchief Ascension", "Bloodstained Mire", "Bojuka Bog", "Chaos Warp", "Choked Estuary", "Command Tower", "Counterspell", "Cyclonic Rift", "Damnation", "Dark Deal", "Dark Ritual", "Darkslick Shores", "Dimir Signet", "Dragonskull Summit", "Drown in the Loch", "Drowned Catacomb", "Echo of Eons", "Exotic Orchard", "Fate Unraveler", "Feed the Swarm", "Fellwar Stone", "Fevered Visions", "Fiery Islet", "Forced Fruition", "Frostboil Snarl", "Galvanic Iteration", "Ghyrson Starn, Kelermorph", "Harmonic Prodigy", "Hidden Lair", "Infernal Grasp", "Island", "Island", "Izzet Signet", "Jace's Archivist", "Kederekt Parasite", "Ob Nixilis, the Hate-Twisted", "Khorvath's Fury", "Kuja, Genome Sorcerer", "Lightning Greaves", "Liliana's Caress", "Luxury Suite", "Magus of the Wheel", "Megrim", "Mikokoro, Center of the Sea", "Morphic Pool", "Mountain", "Mountain", "Negate", "Nightscape Familiar", "Day's Undoing", "Polluted Delta", "Propaganda", "Swamp", "Rakdos Signet", "Razorkin Needlehead", "Reforge the Soul", "Scalding Tarn", "Scorched Geyser", "Scrawling Crawler", "Sheoldred, the Apocalypse", "Shivan Reef", "Sigil of Sleep", "Smoldering Marsh", "Sol Ring", "Spirebluff Canal", "Spiteful Visions", "Steam Vents", "Stormfist Crusader", "Sulfur Falls", "Sulfurous Springs", "Sunken Hollow", "Swamp", "Swamp", "Swamp", "Swiftfoot Boots", "Talisman of Creativity", "Talisman of Dominance", "Talisman of Indulgence", "Teferi's Puzzle Box", "Terminate", "Thought Vessel", "Time Spiral", "Toxic Deluge", "Training Center", "Burning Inquiry", "Underground River", "Underworld Dreams", "Waste Not", "Watery Grave", "Wheel and Deal", "Whispering Madness", "Windfall", "Winds of Change"], "original": ["Arcane Denial", "Arcane Signet", "Bedevil", "Blackcleave Cliffs", "Blasphemous Act", "Blood Crypt", "Bloodchief Ascension", "Bloodstained Mire", "Bojuka Bog", "Chaos Warp", "Choked Estuary", "Command Tower", "Counterspell", "Cyclonic Rift", "Damnation", "Dark Deal", "Dark Ritual", "Darkslick Shores", "Dimir Signet", "Dragonskull Summit", "Drown in the Loch", "Drowned Catacomb", "Echo of Eons", "Exotic Orchard", "Fate Unraveler", "Feed the Swarm", "Fellwar Stone", "Fevered Visions", "Fiery Islet", "Forced Fruition", "Frostboil Snarl", "Galvanic Iteration", "Ghyrson Starn, Kelermorph", "Harmonic Prodigy", "Hidden Lair", "Infernal Grasp", "Island", "Island", "Izzet Signet", "Jace's Archivist", "Kederekt Parasite", "Kess, Dissident Mage", "Khorvath's Fury", "Kuja, Genome Sorcerer", "Lightning Greaves", "Liliana's Caress", "Luxury Suite", "Magus of the Wheel", "Megrim", "Mikokoro, Center of the Sea", "Morphic Pool", "Mountain", "Mountain", "Negate", "Nightscape Familiar", "Phyrexian Tyranny", "Polluted Delta", "Propaganda", "Psychosis Crawler", "Rakdos Signet", "Razorkin Needlehead", "Reforge the Soul", "Scalding Tarn", "Scorched Geyser", "Scrawling Crawler", "Sheoldred, the Apocalypse", "Shivan Reef", "Sigil of Sleep", "Smoldering Marsh", "Sol Ring", "Spirebluff Canal", "Spiteful Visions", "Steam Vents", "Stormfist Crusader", "Sulfur Falls", "Sulfurous Springs", "Sunken Hollow", "Swamp", "Swamp", "Swamp", "Swiftfoot Boots", "Talisman of Creativity", "Talisman of Dominance", "Talisman of Indulgence", "Teferi's Puzzle Box", "Terminate", "Thought Vessel", "Time Spiral", "Toxic Deluge", "Training Center", "Twincast", "Underground River", "Underworld Dreams", "Waste Not", "Watery Grave", "Wheel and Deal", "Whispering Madness", "Windfall", "Winds of Change"]}, "CMD": "Nekusar, the Mindrazer"};
+</script>
+<script>// Nekusar trainer engine: a JavaScript port of sim.py, split into turn steps so a
+// person can make the main-phase decisions while the AI plays everything else.
+const CARDS = DATA.CARDS, LANDS = DATA.LANDS, BASICS = new Set(DATA.BASICS);
+const NEK = 'Nekusar, the Mindrazer';
+const WIZ = new Set(Object.keys(CARDS).filter((n) => CARDS[n].wiz));
+const isLand = (c) => Object.prototype.hasOwnProperty.call(LANDS, c);
+const cost0 = (c) => CARDS[c].g + CARDS[c].pips.length;
+
+class Win extends Error {}
+class Lose extends Error { constructor(r) { super(r); this.reason = r; } }
+
+// small, clonable PRNG (mulberry32)
+class RNG {
+  constructor(seed) { this.s = (seed >>> 0) || 1; }
+  random() {
+    let t = (this.s = (this.s + 0x6D2B79F5) >>> 0);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  randrange(n) { return Math.floor(this.random() * n); }
+  choice(a) { return a[this.randrange(a.length)]; }
+  shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = this.randrange(i + 1); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  clone() { const r = new RNG(1); r.s = this.s; return r; }
+}
+
+function removeOne(arr, x) { const i = arr.indexOf(x); if (i >= 0) { arr.splice(i, 1); return true; } return false; }
+function uniq(arr) { return [...new Set(arr)]; }
+
+const BASE = Object.assign({}, DATA.BASE);
+
+class Game {
+  constructor(deck, P, seed, opts = {}) {
+    this.P = Object.assign({}, BASE, P);
+    this.mode = this.P.mode;
+    this.rng = new RNG(seed);
+    this.eval = false;
+    this.autoRitual = true;
+    this.lib = this.rng.shuffle(deck.slice());
+    this.hand = []; this.gy = [];
+    this.lands = []; this.perms = [];
+    this.tokens = 0; this.trance = false; this.locusts = 0;
+    this.nek_casts = 0; this.life = 40;
+    this.opp_life = [40, 40, 40]; this.opp_hand = [7, 7, 7];
+    this.opp_lands = [0, 0, 0]; this.opp_power = [0, 0, 0];
+    this.lost_turn = [0, 0, 0]; this.drawn_turn = [0, 0, 0];
+    this.round = 0; this.seat = this.rng.randrange(4); this.s = 0;
+    this.my_active = false; this.pool = []; this.land_units_total = 0;
+    this.A = 0; this.bloodchief = 0;
+    this.first_draw_done = true; this.miracle_ready = false; this.kess_used = false;
+    this.turn_over = false; this.land_played = false; this.mik_used = false;
+    this.copy_pending = 0; this.actions_this_turn = 0;
+    this.open_mana = 0; this.nek_first = null; this.my_draws = 0;
+    this.manual = false; this.stack = []; this.sid = 0;
+    this.dmg = {}; this.casts = {}; this.removed = {}; this.saves = {};
+    this.events = null;           // set to [] to collect a readable log
+    this.phase = 'mull';           // mull -> main -> over
+    this.result = null;
+    this.mulls = 0;
+    if (opts.mull === 'ai') this.aiMulligan();
+  }
+
+  // ------------------------------------------------------------ cloning
+  clone(evalMode = true) {
+    const g = Object.create(Game.prototype);
+    Object.assign(g, this);
+    for (const k of ['lib', 'hand', 'gy', 'pool', 'opp_life', 'opp_hand', 'opp_lands', 'opp_power', 'lost_turn', 'drawn_turn'])
+      g[k] = this[k].slice();
+    g.pool = this.pool.map((u) => u.slice());
+    g.lands = this.lands.map((x) => Object.assign({}, x));
+    g.stack = this.stack.map((x) => Object.assign({}, x));
+    g.perms = this.perms.map((x) => Object.assign({}, x));
+    g.dmg = Object.assign({}, this.dmg); g.casts = Object.assign({}, this.casts);
+    g.removed = Object.assign({}, this.removed); g.saves = Object.assign({}, this.saves);
+    g.rng = this.rng.clone();
+    g.eval = evalMode;
+    g.events = null;
+    return g;
+  }
+  // a playout copy: hidden information (library order, future randomness) is re-rolled
+  rollout(seed) {
+    const g = this.clone(false);
+    g.rng = new RNG(seed * 2654435761 + 12345);
+    g.rng.shuffle(g.lib);
+    g.autoRitual = true;
+    return g;
+  }
+
+  inc(map, k, v = 1) { map[k] = (map[k] || 0) + v; }
+  log(msg) { if (this.events) this.events.push(msg); }
+
+  // ------------------------------------------------------------ mulligan
+  drawOpening() { this.hand = []; for (let i = 0; i < 7; i++) this.hand.push(this.lib.pop()); }
+  aiMulligan() {
+    let attempt;
+    for (attempt = 0; attempt < 3; attempt++) {
+      this.drawOpening();
+      const nl = this.hand.filter(isLand).length;
+      if ((nl >= 2 && nl <= 5) || attempt === 2) break;
+      this.lib.push(...this.hand); this.hand = []; this.rng.shuffle(this.lib);
+    }
+    if (attempt === 2) {
+      let worst = null, wv = -9;
+      for (const c of this.hand) { const v = isLand(c) ? -1 : cost0(c); if (v > wv) { wv = v; worst = c; } }
+      removeOne(this.hand, worst); this.lib.unshift(worst);
+    }
+    this.mulls = attempt;
+  }
+  // human mulligan: shuffle back, draw 7; the 2nd+ mulligan needs cards put on the bottom
+  humanMulligan() {
+    this.lib.push(...this.hand); this.hand = []; this.rng.shuffle(this.lib);
+    this.drawOpening(); this.mulls += 1;
+    return Math.max(0, this.mulls - 1); // cards to bottom (first mulligan is free)
+  }
+  bottom(card) { removeOne(this.hand, card); this.lib.unshift(card); }
+
+  // ------------------------------------------------------------ basics
+  has(n) { for (const p of this.perms) if (p.n === n) return true; return false; }
+  living() { const L = []; for (let i = 0; i < 3; i++) if (this.opp_life[i] > 0) L.push(i); return L; }
+  checkWin() { if (this.opp_life.every((l) => l <= 0)) throw new Win(); }
+  hit(i, amt, src) {
+    if (amt <= 0 || this.opp_life[i] <= 0) return;
+    const extra = (this.my_active && this.has('Bloodletter of Aclazotz')) ? amt : 0;
+    const d = Math.min(amt, this.opp_life[i]);
+    const d2 = Math.min(amt + extra, this.opp_life[i]) - d;
+    this.opp_life[i] -= amt + extra; this.lost_turn[i] += amt + extra;
+    this.inc(this.dmg, src, d);
+    if (d2) this.inc(this.dmg, 'Bloodletter of Aclazotz', d2);
+    if (this.opp_life[i] <= 0) this.checkWin();
+  }
+  loseLife(a) { this.life -= a; if (this.life <= 0 && !this.eval) throw new Lose('died'); }
+  wizardCount() { let n = this.tokens; for (const p of this.perms) if (WIZ.has(p.n)) n++; return n; }
+  redPerm() { return this.perms.some((p) => CARDS[p.n].red); }
+  ping(i, src, wizard = false) {
+    const d = (wizard && this.trance) ? 2 : 1;
+    this.hit(i, d, src);
+    if (d === 1 && this.has('Ghyrson Starn, Kelermorph')) this.hit(i, 2, 'Ghyrson Starn, Kelermorph');
+  }
+  perDrawEst(i) {
+    const one = this.has('Ghyrson Starn, Kelermorph') ? 3 : 1;
+    let v = 0;
+    if (this.has(NEK)) v += (this.has('Harmonic Prodigy') ? 2 : 1) * (this.trance ? 2 : one);
+    for (const n of ['Underworld Dreams', 'Spiteful Visions', 'Fate Unraveler', 'Razorkin Needlehead']) if (this.has(n)) v += one;
+    if (this.has('Kederekt Parasite') && this.redPerm()) v += one;
+    if (this.has('Sheoldred, the Apocalypse')) v += 2;
+    if (this.has('Scrawling Crawler')) v += 1;
+    if (this.has('Ob Nixilis, the Hate-Twisted')) v += 2;
+    if (this.has('Phyrexian Tyranny')) v += 1.5;
+    return v;
+  }
+
+  // ------------------------------------------------------------ drawing
+  oppDraw(i, n, payCap = 0, exempt = 0) {
+    if (n <= 0 || this.opp_life[i] <= 0) return;
+    this.opp_hand[i] += n; this.drawn_turn[i] += n;
+    const nek = this.has(NEK), trig = this.has('Harmonic Prodigy') ? 2 : 1;
+    const pingers = ['Underworld Dreams', 'Spiteful Visions', 'Fate Unraveler', 'Razorkin Needlehead'].filter((s) => this.has(s));
+    if (this.has('Kederekt Parasite') && this.redPerm()) pingers.push('Kederekt Parasite');
+    const sheol = this.has('Sheoldred, the Apocalypse'), scrawl = this.has('Scrawling Crawler');
+    const ob = this.has('Ob Nixilis, the Hate-Twisted'), tyr = this.has('Phyrexian Tyranny'), bow = this.has('Orcish Bowmasters');
+    if (!(nek || pingers.length || sheol || scrawl || ob || tyr || bow)) return;
+    for (let k = 0; k < n; k++) {
+      if (this.opp_life[i] <= 0) return;
+      if (nek) for (let t = 0; t < trig; t++) this.ping(i, NEK, true);
+      for (const s of pingers) this.ping(i, s);
+      if (bow && k >= exempt) this.ping(i, 'Orcish Bowmasters');
+      if (sheol) this.hit(i, 2, 'Sheoldred, the Apocalypse');
+      if (scrawl) this.hit(i, 1, 'Scrawling Crawler');
+      if (ob) this.hit(i, 2, 'Ob Nixilis, the Hate-Twisted');
+      if (tyr) { if (payCap > 0) payCap--; else this.hit(i, 2, 'Phyrexian Tyranny'); }
+    }
+  }
+  drawMe(n) {
+    for (let k = 0; k < n; k++) {
+      if (!this.lib.length) { if (this.eval) return; throw new Lose('decked'); }
+      const c = this.lib.pop(); this.hand.push(c); this.my_draws++;
+      if (this.my_active && !this.first_draw_done) {
+        this.first_draw_done = true;
+        if (c === 'Reforge the Soul') this.miracle_ready = true;
+      }
+      if (this.has('Psychosis Crawler')) for (const i of this.living()) this.ping(i, 'Psychosis Crawler');
+      if (this.has('Spiteful Visions')) this.loseLife(1);
+      if (this.has('Sheoldred, the Apocalypse')) this.life += 2;
+      if (this.has('Phyrexian Tyranny')) {
+        if (this.my_active && this.life <= 8 && this.pool.length >= 2) this.pool = this.pool.slice(2);
+        else this.loseLife(2);
+      }
+      if (this.has('The Locust God')) this.locusts++;
+    }
+  }
+  oppDiscard(i, n) {
+    if (n <= 0 || this.opp_life[i] <= 0) return;
+    this.opp_hand[i] -= n;
+    const meg = this.has('Megrim'), car = this.has("Liliana's Caress");
+    const blood = this.bloodchief >= 3 && this.has('Bloodchief Ascension'), waste = this.has('Waste Not');
+    for (let k = 0; k < n; k++) {
+      if (this.opp_life[i] <= 0) return;
+      if (meg) this.hit(i, 2, 'Megrim');
+      if (car) this.hit(i, 2, "Liliana's Caress");
+      if (blood) { this.hit(i, 2, 'Bloodchief Ascension'); this.life += 2; }
+      if (waste) {
+        const r = this.rng.random();
+        if (r < 0.38) { if (this.my_active) this.pool.push(['B', 'X'], ['B', 'X']); }
+        else if (r >= 0.68) this.drawMe(1);
+      }
+    }
+  }
+  oppToGy(i, n) {
+    if (this.bloodchief >= 3 && this.has('Bloodchief Ascension'))
+      for (let k = 0; k < n; k++) { this.hit(i, 2, 'Bloodchief Ascension'); this.life += 2; }
+  }
+
+  // ------------------------------------------------------------ mana
+  landColors(L) {
+    const cols = LANDS[L.n][0];
+    if (L.n === 'Hidden Lair' && !(this.lands.some((x) => BASICS.has(x.n)) || L.entered === this.round)) return 'C';
+    return cols;
+  }
+  costOf(name, alt) {
+    const d = CARDS[name];
+    let g = alt ? alt[0] : d.g; const pips = alt ? alt[1] : d.pips;
+    if (name === NEK && !alt) g += 2 * this.nek_casts;
+    if (d.act && !alt) g = Math.max(0, 8 - this.creatureCount());
+    if (this.has('Nightscape Familiar') && (d.red || d.blue) && 'CAEISP'.includes(d.t)) g = Math.max(0, g - 1);
+    return [g, pips];
+  }
+  creatureCount() {
+    let mine = this.tokens; for (const p of this.perms) if (CARDS[p.n].t === 'C') mine++;
+    return mine + this.opp_power.reduce((a, p) => a + Math.floor(p / 2), 0);
+  }
+  static solve(pool, g, pips, reserve = 0) {
+    const avail = pool.slice();
+    const sup = (p) => avail.filter((u) => [...p].some((c) => u[0].includes(c))).length;
+    const order = pips.slice().sort((a, b) => sup(a) - sup(b));
+    for (const pip of order) {
+      let best = -1;
+      for (let k = 0; k < avail.length; k++) {
+        const u = avail[k];
+        if (u[0] !== 'C' && [...pip].some((c) => u[0].includes(c)) && (best < 0 || u[0].length < avail[best][0].length)) best = k;
+      }
+      if (best < 0) return null;
+      avail.splice(best, 1);
+    }
+    if (avail.length - reserve < g) return null;
+    avail.sort((a, b) => ((a[0] !== 'C') - (b[0] !== 'C')) || (a[0].length - b[0].length));
+    return avail.slice(g);
+  }
+  canPay(g, pips, reserve = 0) { return Game.solve(this.pool, g, pips, reserve) !== null; }
+  pay(g, pips, reserve = 0) { const r = Game.solve(this.pool, g, pips, reserve); if (r === null) return false; this.pool = r; return true; }
+  kessOk(n) { return this.my_active && !this.kess_used && this.gy.includes(n) && this.has('Kess, Dissident Mage'); }
+  kessTake(n) { removeOne(this.gy, n); this.kess_used = true; this.inc(this.casts, 'Kess flashback: ' + n); }
+  ritualHelp(g, pips, reserve = 0) {
+    if (this.pay(g, pips, reserve)) return true;
+    if (!this.autoRitual) return false;
+    for (const src of ['hand', 'kess']) {
+      if (src === 'hand' && !this.hand.includes('Dark Ritual')) continue;
+      if (src === 'kess' && !this.kessOk('Dark Ritual')) continue;
+      let trial = Game.solve(this.pool, 0, ['B']);
+      if (trial === null) continue;
+      trial = trial.concat([['B', 'X'], ['B', 'X'], ['B', 'X']]);
+      if (Game.solve(trial, g, pips, reserve) === null) continue;
+      if (src === 'hand') { removeOne(this.hand, 'Dark Ritual'); this.gy.push('Dark Ritual'); } else this.kessTake('Dark Ritual');
+      this.inc(this.casts, 'Dark Ritual'); this.A += CARDS['Dark Ritual'].salt; this.onNoncreatureCast();
+      this.pool = trial;
+      return this.pay(g, pips, reserve);
+    }
+    return false;
+  }
+
+  // ------------------------------------------------------------ archenemy
+  pMe() {
+    const k = this.living().length; if (!k) return 0;
+    if (this.mode === 'flat') return 1 / k;
+    const S = this.P.salt_rate * this.round + 0.5;
+    return this.A > 0 ? this.A / (this.A + (k - 1) * S) : 0.05;
+  }
+  aggroMult() { return this.pMe() * this.living().length; }
+
+  // ------------------------------------------------------------ threats
+  threat(n) {
+    let t = CARDS[n].threat;
+    if (n === 'Harmonic Prodigy' && !this.has(NEK)) t = 2;
+    if (n === 'Kederekt Parasite' && !this.redPerm()) t = 1;
+    if (n === 'Bloodchief Ascension' && this.bloodchief >= 3) t = 6;
+    if (n === 'Kuja, Genome Sorcerer' && this.trance) t = 8;
+    return t;
+  }
+  protectedSet() {
+    const neq = this.perms.filter((p) => CARDS[p.n].role === 'equip').length;
+    if (!neq) return new Set();
+    const cr = this.perms.filter((p) => CARDS[p.n].t === 'C').map((p) => p.n).sort((a, b) => this.threat(b) - this.threat(a));
+    return new Set(cr.slice(0, neq));
+  }
+  haste() { return this.perms.some((p) => CARDS[p.n].role === 'equip'); }
+  removePerm(n) {
+    const k = this.perms.findIndex((p) => p.n === n);
+    if (k >= 0) this.perms.splice(k, 1);
+    if (n === NEK) return;
+    if (n === 'Kuja, Genome Sorcerer') this.trance = false;
+    this.gy.push(n);
+  }
+  wipeCreatures() {
+    for (const p of this.perms.slice()) if (CARDS[p.n].t === 'C') this.removePerm(p.n);
+    this.tokens = 0; this.trance = false; this.locusts = 0;
+  }
+
+  // ------------------------------------------------------------ casting
+  keySpell(n) { const d = CARDS[n]; return d.role === 'commander' || d.role === 'wheel' || d.threat >= 5; }
+  held(roles) { return this.hand.filter((c) => CARDS[c] && roles.includes(CARDS[c].role)); }
+  reserve() {
+    if (!this.P.hold_up || this.mode === 'goldfish') return 0;
+    if (!(this.has(NEK) || this.perms.reduce((a, p) => a + this.threat(p.n), 0) >= 12)) return 0;
+    const hc = this.held(['counter']); if (!hc.length) return 0;
+    return Math.min(...hc.map(cost0));
+  }
+  onNoncreatureCast() {
+    if (!this.tokens) return;
+    const trig = this.has('Harmonic Prodigy') ? 2 : 1;
+    for (const i of this.living()) for (let k = 0; k < this.tokens * trig; k++) this.ping(i, 'Kuja, Genome Sorcerer', true);
+  }
+  oppCounters(n) {
+    if (this.eval || this.mode === 'goldfish' || this.round < 3 || !this.keySpell(n)) return false;
+    const m = this.aggroMult();
+    for (const i of this.living()) {
+      if (this.rng.random() < this.P.p_counter * m) {
+        for (const c of this.held(['counter'])) {
+          if (this.pay(CARDS[c].g, CARDS[c].pips)) {
+            removeOne(this.hand, c); this.gy.push(c); this.inc(this.casts, c); this.A += CARDS[c].salt;
+            this.log(`An opponent tried to counter ${n}; you countered back with ${c}.`);
+            return false;
+          }
+        }
+        for (const c of uniq(this.gy).filter((x) => CARDS[x] && CARDS[x].role === 'counter')) {
+          if (this.kessOk(c) && this.pay(CARDS[c].g, CARDS[c].pips)) {
+            this.kessTake(c); this.inc(this.casts, c); this.A += CARDS[c].salt;
+            this.log(`An opponent tried to counter ${n}; Kess recast ${c} to counter back.`);
+            return false;
+          }
+        }
+        this.log(`Opponent ${i + 1} countered ${n}.`);
+        return true;
+      }
+    }
+    return false;
+  }
+  consumeCopy(n) {
+    const d = CARDS[n];
+    if (this.copy_pending > 0 && (d.t === 'I' || d.t === 'S')) { this.copy_pending--; return 1; }
+    return 0;
+  }
+  cast(n, zone = 'hand', alt = null, reserve = 0) {
+    const [g, pips] = this.costOf(n, alt);
+    if (!this.ritualHelp(g, pips, reserve)) return false;
+    if (zone === 'hand') removeOne(this.hand, n); else if (zone === 'gy') removeOne(this.gy, n);
+    this.inc(this.casts, n); this.A += CARDS[n].salt;
+    const d = CARDS[n];
+    if (d.t !== 'C') this.onNoncreatureCast();
+    const copies = this.consumeCopy(n);
+    if (this.oppCounters(n)) {
+      if (n === NEK) this.nek_casts++; else if (zone !== 'gy') this.gy.push(n);
+      return true;
+    }
+    for (let k = 0; k < copies; k++) this.resolveCopy(n);
+    this.resolve(n, zone);
+    return true;
+  }
+  resolveCopy(n) {
+    const r = CARDS[n].role;
+    if (r === 'removal') this.killOppThreat();
+    if (r === 'ritual') this.pool.push(['B', 'X'], ['B', 'X'], ['B', 'X']);
+  }
+  resolve(n, zone) {
+    const d = CARDS[n], r = d.role;
+    if (n === NEK) { this.nek_casts++; if (this.nek_first === null) this.nek_first = this.round; }
+    if ('CAEP'.includes(d.t)) {
+      this.perms.push({ n, sick: true });
+      if (n === 'Orcish Bowmasters') { const L = this.living(); if (L.length) this.ping(L.reduce((a, b) => this.opp_life[b] < this.opp_life[a] ? b : a), 'Orcish Bowmasters'); }
+      if (r === 'rock' && !this.manual) for (const m of d.mana) this.pool.push([m, 'A']);
+      if (n === 'Whirlpool Warrior') this.doWheel('me_shuffle');
+      return;
+    }
+    let exile = zone === 'gy';
+    if (r === 'wheel') {
+      this.doWheel(d.wk);
+      if (n === 'Time Spiral') { this.untapLands(6); exile = true; }
+    } else if (r === 'removal') this.killOppThreat();
+    else if (r === 'wipe') {
+      if (n === 'Toxic Deluge') this.loseLife(4);
+      this.opp_power = [0, 0, 0]; this.wipeCreatures();
+    } else if (r === 'ritual') this.pool.push(['B', 'X'], ['B', 'X'], ['B', 'X']);
+    if (!exile) this.gy.push(n);
+  }
+  untapLands(k) {
+    if (this.manual) { let n = k; for (const L of this.lands) if (L.tapped && n > 0) { L.tapped = false; n--; } return; }
+    const used = this.land_units_total - this.pool.filter((u) => u[1] === 'L').length;
+    const cols = this.lands.map((L) => this.landColors(L)).sort((a, b) => b.length - a.length);
+    for (const c of cols.slice(0, Math.min(k, used))) this.pool.push([c, 'L']);
+  }
+  killOppThreat() {
+    const L = this.living(); if (!L.length) return;
+    const i = L.reduce((a, b) => this.opp_power[b] > this.opp_power[a] ? b : a);
+    this.opp_power[i] = Math.max(0, this.opp_power[i] - 4);
+  }
+
+  // ------------------------------------------------------------ wheels
+  doWheel(kind) {
+    const L = this.living();
+    const cap = (i) => (this.opp_lands[i] >= 4 ? 1 : 0);
+    if (['greatest', 'minus1', 'discard7', 'incendiary'].includes(kind)) {
+      const myN = this.hand.length; this.gy.push(...this.hand); this.hand = [];
+      const ns = {}; for (const i of L) ns[i] = this.opp_hand[i];
+      for (const i of L) this.oppDiscard(i, ns[i]);
+      if (kind === 'greatest') {
+        const N = Math.max(myN, ...L.map((i) => ns[i]));
+        this.drawMe(N); for (const i of L) this.oppDraw(i, N, cap(i));
+      } else if (kind === 'minus1') {
+        this.drawMe(Math.max(0, myN - 1)); for (const i of L) this.oppDraw(i, Math.max(0, ns[i] - 1), cap(i));
+      } else if (kind === 'discard7') {
+        this.drawMe(7); for (const i of L) this.oppDraw(i, 7, cap(i));
+      } else {
+        this.drawMe(myN); for (const i of L) this.oppDraw(i, ns[i], cap(i));
+        const L2 = this.living();
+        if (L2.length) this.hit(L2.reduce((a, b) => this.opp_life[b] < this.opp_life[a] ? b : a), 4, 'Incendiary Command');
+      }
+    } else if (kind === 'shuffle_same' || kind === 'me_shuffle') {
+      const myN = this.hand.length; this.lib.push(...this.hand); this.hand = []; this.rng.shuffle(this.lib);
+      this.drawMe(myN);
+      if (kind === 'shuffle_same') for (const i of L) { const h = this.opp_hand[i]; this.opp_hand[i] = 0; this.oppDraw(i, h, cap(i)); }
+    } else if (kind === 'shuffle7' || kind === 'timespiral') {
+      this.lib.push(...this.hand, ...this.gy); this.hand = []; this.gy = []; this.rng.shuffle(this.lib);
+      this.drawMe(7);
+      for (const i of L) { this.opp_hand[i] = 0; this.oppDraw(i, 7, cap(i)); }
+    } else if (kind === 'psyche') {
+      const metal = this.perms.filter((p) => CARDS[p.n].t === 'A').length >= 3;
+      const myN = this.hand.length; this.lib.push(...this.hand); this.hand = []; this.rng.shuffle(this.lib);
+      this.drawMe(myN);
+      for (const i of L) {
+        const h = this.opp_hand[i]; this.opp_hand[i] = 0; this.oppDraw(i, h, cap(i));
+        if (metal) this.hit(i, this.drawn_turn[i], 'Molten Psyche');
+      }
+    } else if (kind === 'daysundo') {
+      this.doWheel('shuffle7'); this.turn_over = true;
+    } else if (kind === 'inquiry') {
+      this.drawMe(3);
+      for (let k = 0; k < Math.min(3, this.hand.length); k++) this.gy.push(this.hand.splice(this.rng.randrange(this.hand.length), 1)[0]);
+      for (const i of L) { this.oppDraw(i, 3, cap(i)); this.oppDiscard(i, Math.min(3, this.opp_hand[i])); }
+    } else if (kind === 'skeins') {
+      this.drawMe(2); for (const i of L) this.oppDraw(i, 2, cap(i));
+    } else if (kind === 'wnd') {
+      for (const i of L) { this.oppDiscard(i, this.opp_hand[i]); this.oppDraw(i, 7, cap(i)); }
+      this.drawMe(1);
+    } else if (kind === 'khorvath') {
+      const myN = this.hand.length; this.gy.push(...this.hand); this.hand = [];
+      this.drawMe(myN + 1);
+      const discVal = 2 * ((this.has('Megrim') ? 1 : 0) + (this.has("Liliana's Caress") ? 1 : 0) + ((this.bloodchief >= 3 && this.has('Bloodchief Ascension')) ? 1 : 0));
+      for (const i of L) {
+        const h = this.opp_hand[i];
+        const friend = (h + 1) * this.perDrawEst(i) + h * discVal;
+        if (friend > h) { this.oppDiscard(i, h); this.oppDraw(i, h + 1, cap(i)); }
+        else this.hit(i, h, "Khorvath's Fury");
+      }
+    }
+  }
+  riftOverload() { for (const i of this.living()) { this.opp_hand[i] += 2 + Math.floor(this.opp_power[i] / 2); this.opp_power[i] = 0; } }
+
+  wheelActions() {
+    const base = [];
+    for (const c of uniq(this.hand).sort()) if (CARDS[c] && CARDS[c].role === 'wheel') base.push(['hand', c]);
+    if (this.gy.includes('Echo of Eons')) base.push(['fb', 'Echo of Eons']);
+    if (this.has('Kess, Dissident Mage') && !this.kess_used)
+      for (const c of uniq(this.gy).sort()) if (CARDS[c] && CARDS[c].role === 'wheel' && c !== 'Echo of Eons') base.push(['kess', c]);
+    for (const n of ["Jace's Archivist", 'Magus of the Wheel'])
+      if (this.perms.some((p) => p.n === n && (!p.sick || this.haste()))) base.push(['act', n]);
+    if (!base.length) return [];
+    const extras = [null];
+    if (this.hand.includes('Twincast')) extras.push('twincast');
+    if (this.hand.includes('Galvanic Iteration')) extras.push('galvanic_hand');
+    if (this.gy.includes('Galvanic Iteration')) extras.push('galvanic_fb');
+    if (this.hand.includes('Cyclonic Rift')) extras.push('rift');
+    const acts = [];
+    for (const b of base) for (const e of extras) { if (e && b[0] === 'act' && e !== 'rift') continue; acts.push([b, e]); }
+    return acts;
+  }
+  runAction(act, reserve = 0) {
+    const [[zone, n], ex] = act;
+    if (ex === 'rift') {
+      if (!this.ritualHelp(6, ['U'], reserve)) return false;
+      removeOne(this.hand, 'Cyclonic Rift'); this.gy.push('Cyclonic Rift');
+      this.inc(this.casts, 'Cyclonic Rift'); this.A += CARDS['Cyclonic Rift'].salt; this.onNoncreatureCast();
+      this.riftOverload();
+    }
+    let copies = 0;
+    if (ex === 'galvanic_hand' || ex === 'galvanic_fb') {
+      const z = ex === 'galvanic_hand' ? 'hand' : 'gy';
+      const [g, p] = this.costOf('Galvanic Iteration', z === 'hand' ? null : CARDS['Galvanic Iteration'].fb);
+      if (!this.ritualHelp(g, p, reserve)) return false;
+      removeOne(z === 'hand' ? this.hand : this.gy, 'Galvanic Iteration');
+      if (z === 'hand') this.gy.push('Galvanic Iteration');
+      this.inc(this.casts, 'Galvanic Iteration'); this.A += CARDS['Galvanic Iteration'].salt; this.onNoncreatureCast();
+      copies = 1;
+    }
+    if (zone === 'act') {
+      if (n === "Jace's Archivist") {
+        if (!this.pay(0, ['U'], reserve) || !this.has(n)) return false;
+        const p = this.perms.find((q) => q.n === n); if (p) p.tapped = true;
+        this.doWheel('greatest');
+      } else {
+        if (!this.pay(1, ['R'], reserve)) return false;
+        this.removePerm('Magus of the Wheel'); this.doWheel('discard7');
+      }
+      this.inc(this.casts, n + ' (activation)');
+      return true;
+    }
+    const d = CARDS[n];
+    const [g, p] = zone === 'fb' ? this.costOf(n, d.fb) : this.costOf(n);
+    if (ex === 'twincast') {
+      const [tg, tp] = this.costOf('Twincast');
+      if (Game.solve(this.pool, g + tg, p.concat(tp), reserve) === null && !(this.autoRitual && this.hand.includes('Dark Ritual'))) return false;
+    }
+    if (!this.ritualHelp(g, p, reserve)) return false;
+    if (zone === 'hand') removeOne(this.hand, n);
+    else { removeOne(this.gy, n); if (zone === 'kess') { this.kess_used = true; this.inc(this.casts, 'Kess flashback: ' + n); } }
+    this.inc(this.casts, n); this.A += d.salt; this.onNoncreatureCast();
+    copies += this.consumeCopy(n);
+    if (ex === 'twincast' && this.hand.includes('Twincast')) {
+      const [tg, tp] = this.costOf('Twincast');
+      if (this.ritualHelp(tg, tp, reserve)) {
+        removeOne(this.hand, 'Twincast'); this.gy.push('Twincast');
+        this.inc(this.casts, 'Twincast'); this.A += CARDS['Twincast'].salt; this.onNoncreatureCast();
+        copies++;
+      }
+    }
+    if (this.oppCounters(n)) { if (zone === 'hand') this.gy.push(n); return true; }
+    for (let k = 0; k < copies; k++) this.doWheel(d.wk !== 'timespiral' ? d.wk : 'shuffle7');
+    this.resolve(n, (zone === 'fb' || zone === 'kess') ? 'gy' : 'hand_done');
+    return true;
+  }
+  evaluate(act, reserve = 0) {
+    const c = this.clone(true);
+    const before = this.opp_life.reduce((a, l) => a + Math.max(0, l), 0);
+    const h0 = this.hand.length;
+    let ok;
+    try { ok = c.runAction(act, reserve); }
+    catch (e) {
+      if (e instanceof Win) return { ok: true, lethal: true, dmg: before, gain: 0, mana: this.pool.length - c.pool.length };
+      if (e instanceof Lose) return { ok: false };
+      throw e;
+    }
+    if (!ok) return { ok: false };
+    const after = c.opp_life.reduce((a, l) => a + Math.max(0, l), 0);
+    return { ok: true, lethal: false, dmg: before - after, gain: c.hand.length - h0, mana: this.pool.length - c.pool.length, selfdmg: this.life - c.life };
+  }
+
+  // ------------------------------------------------------------ lands
+  landUntapped(n) {
+    const rule = LANDS[n][1];
+    const types = this.lands.map((L) => LANDS[L.n][2]).join('');
+    const nb = this.lands.filter((L) => BASICS.has(L.n)).length;
+    if (rule === 'u' || rule === 'lair') return true;
+    if (rule === 'tapped') return false;
+    if (rule === 'fast') return this.lands.length <= 2;
+    if (rule.startsWith('check:')) return [...rule.slice(6)].some((t) => types.includes(t));
+    if (rule.startsWith('reveal:')) { const want = rule.slice(7); return this.hand.some((c) => isLand(c) && c !== n && [...want].some((t) => LANDS[c][2].includes(t))); }
+    if (rule === 'basics2') return nb >= 2;
+    return true;
+  }
+  aiPickLand() {
+    const lands = this.hand.filter(isLand); if (!lands.length) return null;
+    let need = false; const size = this.pool.length;
+    for (const c of this.hand) if (CARDS[c] && !['counter', 'removal', 'blank'].includes(CARDS[c].role)) { const [g, p] = this.costOf(c); if (g + p.length === size + 1) need = true; }
+    const score = (n) => {
+      const un = this.landUntapped(n), cols = LANDS[n][0];
+      let s = (cols !== 'C' ? cols.length : 0) + 2 * [...'UBR'].filter((col) => cols.includes(col) && !this.pool.some((u) => u[0].includes(col))).length;
+      s += un ? (need ? 10 : 0) : (need ? 0 : 5);
+      if (n === 'Mikokoro, Center of the Sea') s -= 1;
+      return s;
+    };
+    let best = lands[0]; for (const n of lands) if (score(n) > score(best)) best = n;
+    return best;
+  }
+  playLandNamed(n) {
+    removeOne(this.hand, n);
+    let un = this.landUntapped(n);
+    const rule = LANDS[n][1];
+    if (rule === 'shock') { if (this.round <= 8) this.loseLife(2); else un = false; }
+    if (rule === 'fetch') this.loseLife(1);
+    const L = { n, entered: this.round }; this.lands.push(L);
+    if (this.manual) L.tapped = !un;
+    else if (un) { this.pool.push([this.landColors(L), 'L']); this.land_units_total++; }
+    this.land_played = true;
+    return un;
+  }
+
+  // ------------------------------------------------------------ AI policy
+  nekCastable() { if (this.has(NEK)) return false; const [a, p] = this.costOf(NEK); return this.canPay(a, p); }
+  nekOk() {
+    const pol = this.P.nek_policy;
+    if (pol === 'asap' || this.round >= 7) return true;
+    return true;
+  }
+  enginePrio(n) {
+    const d = CARDS[n]; let t = this.threat(n);
+    if (n === 'Propaganda') t = this.mode !== 'goldfish' ? 3 : 0.5;
+    if (n === 'Nightscape Familiar') t = 3.5;
+    if (n === 'Harmonic Prodigy') t = (this.has(NEK) || this.has('Kuja, Genome Sorcerer')) ? 6 : 2;
+    if (n === 'Forced Fruition') t = this.perDrawEst(0) >= 2 ? 8 : 3;
+    const selfhurt = ["Teferi's Puzzle Box", 'Phyrexian Tyranny', 'Spiteful Visions'];
+    if (selfhurt.includes(n)) {
+      if (this.life <= 12) return -1;
+      if (n === "Teferi's Puzzle Box" && (this.has('Phyrexian Tyranny') || this.has('Spiteful Visions'))) t = 1;
+      if (n !== "Teferi's Puzzle Box" && this.has("Teferi's Puzzle Box")) t = Math.min(t, 2);
+    }
+    return t - 0.3 * (d.g + d.pips.length);
+  }
+  aiMain() {
+    if (this.miracle_ready && this.hand.includes('Reforge the Soul') && this.actions_this_turn === 0) {
+      const r = this.evaluateMiracle();
+      if (r && (r.lethal || r.dmg >= 0.6 * this.P.wheel_min || this.hand.length <= 3)) this.castMiracle();
+    }
+    this.miracle_ready = false;
+    if (!this.land_played && !this.turn_over) { const n = this.aiPickLand(); if (n) this.playLandNamed(n); }
+    for (let it = 0; it < 40; it++) {
+      if (this.turn_over) break;
+      const res = this.reserve();
+      let did = false;
+      const rocks = this.hand.filter((c) => CARDS[c] && CARDS[c].role === 'rock').sort((a, b) => ((a !== 'Sol Ring') - (b !== 'Sol Ring')) || (CARDS[a].g - CARDS[b].g));
+      for (const c of rocks) {
+        const [g, p] = this.costOf(c);
+        if (!this.canPay(g, p)) continue;
+        if (this.nekCastable() && c !== 'Sol Ring') {
+          const [gn, pn] = this.costOf(NEK);
+          let sim = Game.solve(this.pool, g, p).concat(CARDS[c].mana.map((m) => [m, 'A']));
+          if (Game.solve(sim, gn, pn) === null) continue;
+        }
+        this.cast(c); did = true; break;
+      }
+      if (did) continue;
+      if (!this.has(NEK) && this.nekOk()) {
+        const [g, p] = this.costOf(NEK);
+        if ((this.canPay(g, p) || this.hand.includes('Dark Ritual')) && this.cast(NEK, 'cmd')) continue;
+      }
+      if (this.perms.some((q) => CARDS[q.n].t === 'C' && this.threat(q.n) >= 5) ||
+          this.hand.some((c) => CARDS[c] && CARDS[c].role === 'engine' && CARDS[c].t === 'C' && CARDS[c].threat >= 6)) {
+        const eqs = this.hand.filter((c) => CARDS[c] && CARDS[c].role === 'equip');
+        if (eqs.length && this.perms.filter((q) => CARDS[q.n].role === 'equip').length < 2) {
+          const [g, p] = this.costOf(eqs[0]);
+          if (this.canPay(g, p, res)) { this.cast(eqs[0], 'hand', null, res); continue; }
+        }
+      }
+      const engines = uniq(this.hand.filter((c) => CARDS[c] && CARDS[c].role === 'engine')).sort((a, b) => this.enginePrio(b) - this.enginePrio(a));
+      for (const c of engines) {
+        if (this.has(c) || this.enginePrio(c) <= 0) continue;
+        const [g, p] = this.costOf(c);
+        if (this.canPay(g, p, res)) { this.cast(c, 'hand', null, res); did = true; break; }
+      }
+      if (did) continue;
+      if (this.tryWheels(res)) continue;
+      if (this.mode !== 'goldfish' && this.useRemoval(res)) continue;
+      break;
+    }
+    this.endMain(this.reserve());
+  }
+  tryWheels(res) {
+    const acts = this.wheelActions(); if (!acts.length) return false;
+    let best = null, bestv = -1e9, bestr = null, lethal = null;
+    for (const a of acts) {
+      const r = this.evaluate(a, 0);
+      if (!r.ok) continue;
+      if (r.lethal) { if (!lethal || r.mana < lethal[1]) lethal = [a, r.mana]; continue; }
+      const r2 = res === 0 ? r : this.evaluate(a, res);
+      if (!r2.ok) continue;
+      const v = r.dmg + 0.4 * r.gain - 0.15 * r.mana - 0.5 * Math.max(0, (r.selfdmg || 0) - 6);
+      if (a[1]) { const plain = this.evaluate([a[0], null], res); if (plain.ok && r.dmg - plain.dmg < 6) continue; }
+      if (v > bestv) { best = a; bestv = v; bestr = r; }
+    }
+    if (lethal) { this.runAction(lethal[0], 0); return true; }
+    if (!best) return false;
+    const castableOther = this.hand.filter((c) => CARDS[c] && ['engine', 'rock', 'commander'].includes(CARDS[c].role) && this.canPay(...this.costOf(c))).length;
+    if (bestr.dmg >= this.P.wheel_min || (castableOther === 0 && this.hand.length <= 2 && bestr.gain >= 3)) {
+      if (this.life - (bestr.selfdmg || 0) <= 3) return false;
+      return this.runAction(best, res);
+    }
+    return false;
+  }
+  useRemoval(res) {
+    const L = this.living(); if (!L.length) return false;
+    const pw = L.reduce((a, i) => a + this.opp_power[i], 0), mx = Math.max(...L.map((i) => this.opp_power[i]));
+    const mine = this.perms.filter((p) => CARDS[p.n].t === 'C').reduce((a, p) => a + this.threat(p.n), 0);
+    if (pw >= 18 || (this.life <= 15 && pw >= 10)) {
+      if (mine <= 6 || this.life <= 12)
+        for (const c of this.held(['wipe'])) { const [g, p] = this.costOf(c); if (this.canPay(g, p, res)) return this.cast(c, 'hand', null, res); }
+    }
+    if (mx >= 7 || (this.life <= 20 && mx >= 4)) {
+      for (const c of uniq(this.gy).filter((x) => CARDS[x] && CARDS[x].role === 'removal')) {
+        const [g, p] = this.costOf(c);
+        if (this.kessOk(c) && this.canPay(g, p, res) && !this.held(['removal']).length) {
+          this.pay(g, p, res); this.kessTake(c); this.inc(this.casts, c); this.A += CARDS[c].salt;
+          this.onNoncreatureCast(); this.killOppThreat(); return true;
+        }
+      }
+      for (const c of this.held(['removal', 'removal_weak']).sort((a, b) => (CARDS[a].t === 'I') - (CARDS[b].t === 'I'))) {
+        const [g, p] = this.costOf(c);
+        if (this.canPay(g, p, res)) {
+          if (CARDS[c].role === 'removal_weak') {
+            if (this.cast(c, 'hand', null, res)) { const i = L.reduce((a, b) => this.opp_power[b] > this.opp_power[a] ? b : a); this.opp_power[i] = Math.max(0, this.opp_power[i] - 2); return true; }
+            return false;
+          }
+          return this.cast(c, 'hand', null, res);
+        }
+      }
+    }
+    return false;
+  }
+  mikokoroReady() { return !this.mik_used && this.lands.some((L) => L.n === 'Mikokoro, Center of the Sea') && this.pool.length >= 3; }
+  activateMikokoro() {
+    this.pool = this.pool.slice(3); this.mik_used = true;
+    this.inc(this.casts, 'Mikokoro (activation)');
+    for (const i of this.living()) this.oppDraw(i, 1, 0);
+    this.drawMe(1);
+  }
+  endMain(res) {
+    if (this.mikokoroReady() && this.pool.length - res >= 3 && (this.perDrawEst(0) >= 1 || this.has('Psychosis Crawler'))) this.activateMikokoro();
+  }
+  evaluateMiracle() {
+    const c = this.clone(true);
+    const before = this.opp_life.reduce((a, l) => a + Math.max(0, l), 0);
+    let ok;
+    try { ok = c.castMiracle(); }
+    catch (e) { if (e instanceof Win) return { lethal: true, dmg: before }; if (e instanceof Lose) return null; throw e; }
+    if (!ok) return null;
+    return { lethal: false, dmg: before - c.opp_life.reduce((a, l) => a + Math.max(0, l), 0) };
+  }
+  castMiracle() {
+    if (!this.pay(1, ['R'])) return false;
+    removeOne(this.hand, 'Reforge the Soul');
+    this.inc(this.casts, 'Reforge the Soul'); this.inc(this.casts, 'Reforge (miracle)');
+    this.A += CARDS['Reforge the Soul'].salt; this.onNoncreatureCast();
+    this.miracle_ready = false;
+    const copies = this.consumeCopy('Reforge the Soul');
+    if (this.oppCounters('Reforge the Soul')) { this.gy.push('Reforge the Soul'); return true; }
+    for (let k = 0; k <= copies; k++) this.doWheel('discard7');
+    this.gy.push('Reforge the Soul');
+    return true;
+  }
+
+  // ------------------------------------------------------------ turn structure
+  endStepMe() {
+    if (this.has('Fevered Visions') && !this.turn_over) this.drawMe(1);
+    if (this.has('Kuja, Genome Sorcerer') && !this.trance && !this.turn_over) {
+      this.tokens += this.has('Harmonic Prodigy') ? 2 : 1;
+      if (this.wizardCount() >= 4) this.trance = true;
+    }
+    if (this.locusts) { const L = this.living(); for (let k = 0; k < this.locusts; k++) if (L.length) this.hit(L[k % L.length], 1, 'The Locust God'); }
+    this.bloodchiefCheck();
+    if (!this.perms.some((p) => CARDS[p.n] && CARDS[p.n].nomax)) {
+      const ex = this.hand.length - 7;
+      if (ex > 0) {
+        const key = (c) => [isLand(c) ? 0 : 1, CARDS[c] ? -cost0(c) : 0];
+        this.hand.sort((a, b) => { const ka = key(a), kb = key(b); return (ka[0] - kb[0]) || (ka[1] - kb[1]); });
+        this.gy.push(...this.hand.slice(0, ex)); this.hand = this.hand.slice(ex);
+        this.log(`You discarded ${ex} card${ex > 1 ? 's' : ''} down to 7.`);
+      }
+    }
+    this.open_mana = this.pool.length + (this.manual ? this.availUnits().length : 0);
+    if (this.manual) this.pool = [];
+  }
+  bloodchiefCheck() { if (this.has('Bloodchief Ascension') && this.lost_turn.some((x) => x >= 2)) this.bloodchief++; }
+  beginMyTurn() {
+    this.my_active = true; this.lost_turn = [0, 0, 0]; this.drawn_turn = [0, 0, 0];
+    for (const p of this.perms) { p.sick = false; p.tapped = false; }
+    this.pool = this.lands.map((L) => [this.landColors(L), 'L']);
+    this.land_units_total = this.pool.length;
+    for (const p of this.perms) { const m = CARDS[p.n].mana; if (m) for (const x of m) this.pool.push([x, 'A']); }
+    if (this.manual) { for (const L of this.lands) L.tapped = false; this.pool = []; this.stack = []; }
+    this.first_draw_done = false; this.turn_over = false; this.miracle_ready = false;
+    this.kess_used = false; this.land_played = false; this.mik_used = false;
+    this.copy_pending = 0; this.actions_this_turn = 0;
+    if (this.has('Stormfist Crusader')) {
+      this.drawMe(1); this.loseLife(1);
+      for (const i of this.living()) { this.oppDraw(i, 1, this.opp_lands[i] >= 4 ? 1 : 0); this.hit(i, 1, 'Stormfist Crusader'); }
+    }
+    if (this.has('Scrawling Crawler')) this.drawMe(1);
+    if (this.has("Teferi's Puzzle Box")) { const n = this.hand.length; this.lib = this.hand.concat(this.lib); this.hand = []; this.drawMe(n); }
+    let n = (this.round === 1 && this.seat === 0) ? 0 : 1;
+    if (this.has(NEK)) n += this.has('Harmonic Prodigy') ? 2 : 1;
+    if (this.has('Spiteful Visions')) n++;
+    if (this.has('Kami of the Crescent Moon')) n++;
+    this.drawMe(n);
+  }
+  removalOnMe(who) {
+    const r = this.rng.random();
+    const kind = r < 0.55 ? 'C' : (r < 0.70 ? 'AE' : 'any');
+    const prot = this.protectedSet();
+    const cands = this.perms.filter((p) => !prot.has(p.n) && !(kind === 'C' && CARDS[p.n].t !== 'C') && !(kind === 'AE' && !'AE'.includes(CARDS[p.n].t))).map((p) => p.n);
+    if (!cands.length) return;
+    const tgt = cands.reduce((a, b) => this.threat(b) > this.threat(a) ? b : a);
+    if (this.threat(tgt) < 2) return;
+    if (CARDS[tgt].ward && this.rng.random() < 0.5) { this.log(`Opponent ${who + 1} tried to remove ${tgt}, but ward stopped it.`); return; }
+    if (this.threat(tgt) >= 5 && this.hand.includes('Deflecting Swat')) {
+      const free = this.has(NEK);
+      if (free || this.open_mana >= 3) {
+        if (!free) this.open_mana -= 3;
+        removeOne(this.hand, 'Deflecting Swat'); this.gy.push('Deflecting Swat');
+        this.inc(this.casts, 'Deflecting Swat'); this.A += CARDS['Deflecting Swat'].salt; this.inc(this.saves, 'Deflecting Swat');
+        this.log(`Opponent ${who + 1} targeted ${tgt}; you redirected it with Deflecting Swat.`);
+        return;
+      }
+    }
+    if (this.threat(tgt) >= 5) {
+      for (const c of this.held(['counter'])) {
+        const d = CARDS[c];
+        if (this.open_mana >= d.g + d.pips.length) {
+          this.open_mana -= d.g + d.pips.length;
+          removeOne(this.hand, c); this.gy.push(c); this.inc(this.casts, c); this.A += d.salt; this.inc(this.saves, c);
+          this.log(`Opponent ${who + 1} tried to remove ${tgt}; you countered with ${c}.`);
+          return;
+        }
+      }
+    }
+    this.inc(this.removed, tgt);
+    this.log(`Opponent ${who + 1} removed your ${tgt}${tgt === NEK ? ' (back to the command zone)' : ''}.`);
+    this.removePerm(tgt);
+  }
+  oppSeat(i) { return [0, 1, 2, 3].filter((s) => s !== this.seat)[i]; }
+  oppTurn(i) {
+    if (this.opp_life[i] <= 0) return;
+    this.lost_turn = [0, 0, 0]; this.drawn_turn = [0, 0, 0];
+    this.opp_lands[i] = Math.min(12, this.opp_lands[i] + (this.rng.random() < 0.85 ? 1 : 0));
+    const cap = Math.floor(this.opp_lands[i] / 3);
+    if (this.has('Scrawling Crawler')) this.oppDraw(i, 1, cap);
+    if (this.has("Teferi's Puzzle Box")) { const h = this.opp_hand[i]; this.opp_hand[i] = 0; this.oppDraw(i, h, cap); }
+    let n = (this.round === 1 && this.oppSeat(i) === 0) ? 0 : 1;
+    const ex = n;
+    if (this.has(NEK)) n += this.has('Harmonic Prodigy') ? 2 : 1;
+    if (this.has('Spiteful Visions')) n++;
+    if (this.has('Kami of the Crescent Moon')) n++;
+    this.oppDraw(i, n, cap, ex);
+    if (this.opp_life[i] <= 0) return;
+    if (this.opp_hand[i] > 0) this.opp_hand[i]--;
+    const h = this.opp_hand[i];
+    let spells = Math.min(h, 1 + (h >= 5 ? 1 : 0) + (h >= 8 ? 1 : 0), Math.max(1, Math.floor(this.opp_lands[i] / 2)));
+    if (this.has('Forced Fruition')) spells = Math.min(spells, this.rng.random() < 0.6 ? 1 : 0);
+    for (let k = 0; k < spells; k++) {
+      this.opp_hand[i]--;
+      if (this.rng.random() < 0.4) this.oppToGy(i, 1);
+      if (this.has('Forced Fruition')) this.oppDraw(i, 7, 0);
+      if (this.opp_life[i] <= 0) return;
+    }
+    if (this.mode !== 'goldfish' && this.round >= 2) {
+      const pme = this.pMe();
+      if (this.rng.random() < this.P.p_removal && this.rng.random() < pme) this.removalOnMe(i);
+      if (this.round >= 4 && this.rng.random() < this.P.p_wipe * (0.5 + 0.5 * this.aggroMult())) {
+        const cr = this.perms.filter((p) => CARDS[p.n].t === 'C').map((p) => p.n);
+        for (const c of cr) this.inc(this.removed, c);
+        if (cr.length) this.log(`Opponent ${i + 1} cast a board wipe: you lost ${cr.join(', ')}.`);
+        else this.log(`Opponent ${i + 1} cast a board wipe.`);
+        this.wipeCreatures(); this.opp_power = [0, 0, 0];
+      }
+      if (this.round >= 3 && this.rng.random() < pme) {
+        let d = Math.floor(this.opp_power[i] * 0.6);
+        if (this.has('Propaganda')) d = Math.floor(d / 2);
+        if (d > 0) this.log(`Opponent ${i + 1} attacked you for ${d}.`);
+        this.loseLife(d);
+      }
+      if (this.round >= 2) this.opp_power[i] += this.rng.choice([0, 1, 1, 2, 2, 3]);
+    }
+    if (this.has('Fevered Visions')) { this.oppDraw(i, 1, 0); if (this.opp_hand[i] >= 4) this.hit(i, 2, 'Fevered Visions'); }
+    this.bloodchiefCheck();
+    const exc = this.opp_hand[i] - 7;
+    if (exc > 0) this.oppDiscard(i, exc);
+  }
+  hazard() {
+    if (this.mode === 'goldfish' || this.round < this.P.hazard_start) return;
+    const k = this.living().length;
+    const p = Math.min(0.35, 0.05 + 0.03 * (this.round - this.P.hazard_start)) * k / 3;
+    if (this.rng.random() < p) {
+      for (const c of this.held(['counter'])) {
+        const d = CARDS[c];
+        if (this.open_mana >= d.g + d.pips.length && this.rng.random() < 0.6) {
+          removeOne(this.hand, c); this.gy.push(c); this.inc(this.saves, c); this.open_mana -= d.g + d.pips.length;
+          this.log(`Another player went for the win; you stopped it with ${c}.`);
+          return;
+        }
+      }
+      for (const c of this.held(['removal', 'rift'])) {
+        const d = CARDS[c];
+        if (d.t === 'I' && this.open_mana >= d.g + d.pips.length && this.rng.random() < 0.3) {
+          removeOne(this.hand, c); this.gy.push(c); this.inc(this.saves, c); this.open_mana -= d.g + d.pips.length;
+          this.log(`Another player went for the win; you stopped it with ${c}.`);
+          return;
+        }
+      }
+      throw new Lose('opponent_won');
+    }
+  }
+
+  // ------------------------------------------------------------ driver
+  finish(e) {
+    if (e instanceof Win) this.result = { win: true, turn: this.round, reason: 'win' };
+    else if (e instanceof Lose) this.result = { win: false, turn: this.round, reason: e.reason };
+    else throw e;
+    this.phase = 'over'; this.my_active = false;
+  }
+  start() { this.round = 1; this.s = 0; this.phase = 'run'; this.advance(); }
+  nextSeat() {
+    this.s++;
+    if (this.s === 4) {
+      this.hazard(); this.s = 0; this.round++;
+      if (this.round > this.P.max_rounds) throw new Lose('timeout');
+    }
+  }
+  // run opponents' turns until it is your main phase (or the game ends)
+  advance() {
+    try {
+      for (;;) {
+        if (this.s === this.seat) { this.beginMyTurn(); this.phase = 'main'; return; }
+        this.oppTurn(this.oppIdx(this.s));
+        this.nextSeat();
+      }
+    } catch (e) { this.finish(e); }
+  }
+  oppIdx(s) { return [0, 1, 2, 3].filter((x) => x !== this.seat).indexOf(s); }
+  endMyTurn() {
+    try { this.endStepMe(); this.my_active = false; this.nextSeat(); }
+    catch (e) { this.finish(e); return; }
+    this.advance();
+  }
+  // AI plays the rest of the game from the current point
+  playOut() {
+    if (this.phase === 'main' && (this.manual || this.stack.length)) {
+      try { this.toAI(); } catch (e) { this.finish(e); return this.result; }
+    }
+    if (this.phase === 'mull') { this.start(); }
+    else if (this.phase === 'run') { this.advance(); }
+    let guard = 0;
+    while (this.phase === 'main' && guard++ < 40) {
+      try { this.aiMain(); } catch (e) { this.finish(e); break; }
+      this.endMyTurn();
+    }
+    return this.result || { win: false, turn: this.P.max_rounds, reason: 'timeout' };
+  }
+}
+
+</script>
+<script>// ---------------------------------------------------------------- your mana and the stack
+// In a human game (g.manual) g.pool is your floating mana. Lands and rocks are tapped by you,
+// or by auto-tap. Spells go on g.stack; playouts hand everything to the AI with toAI().
+const SIGNETS = new Set(['Dimir Signet', 'Izzet Signet', 'Rakdos Signet']);
+
+Game.prototype.availUnits = function () {
+  const u = [];
+  for (const L of this.lands) if (!L.tapped) u.push([this.landColors(L), 'L']);
+  for (const p of this.perms) { const m = CARDS[p.n].mana; if (m && !p.tapped) for (const x of m) u.push([x, 'A']); }
+  return u;
+};
+// what a source can add when you tap it: a list of choices, each a list of mana symbols
+Game.prototype.tapChoices = function (src) {
+  if (src.land) {
+    const cols = this.landColors(src.land);
+    return cols === 'C' ? [['C']] : [...cols].map((c) => [c]);
+  }
+  const n = src.perm.n, m = CARDS[n].mana;
+  if (n === 'Sol Ring') return [['C', 'C']];
+  if (SIGNETS.has(n)) { const [a, b] = m[0]; return [[a, a], [a, b], [b, b]]; }
+  if (m[0] === 'C') return [['C']];
+  return [...m[0]].map((c) => [c]);
+};
+Game.prototype.tapLand = function (idx, colors) {
+  const L = this.lands[idx]; if (!L || L.tapped) return false;
+  L.tapped = true; for (const c of colors) this.pool.push([c, 'L']);
+  return true;
+};
+Game.prototype.tapRock = function (pidx, colors) {
+  const p = this.perms[pidx]; if (!p || p.tapped || !CARDS[p.n].mana) return false;
+  if (SIGNETS.has(p.n)) {               // signets need {1} to activate
+    if (!this.pool.length) return false;
+    let k = this.pool.findIndex((u) => u[0] === 'C'); if (k < 0) k = 0;
+    this.pool.splice(k, 1);
+  }
+  p.tapped = true; for (const c of colors) this.pool.push([c, 'A']);
+  return true;
+};
+// tap the fewest, least flexible sources that cover a cost (floating mana is used first)
+Game.prototype.autoTap = function (gen, pips) {
+  if (Game.solve(this.pool, gen, pips) !== null) return true;
+  const ent = this.pool.map((u) => ({ u, src: null }));
+  this.lands.forEach((L) => { if (!L.tapped) ent.push({ u: [this.landColors(L), 'L'], src: { land: L } }); });
+  this.perms.forEach((p) => { const m = CARDS[p.n].mana; if (m && !p.tapped) for (const x of m) ent.push({ u: [x, 'A'], src: { perm: p } }); });
+  const avail = ent.slice(), used = [];
+  const fits = (e, pip) => e.u[0] !== 'C' && [...pip].some((c) => e.u[0].includes(c));
+  const order = pips.slice().sort((a, b) => avail.filter((e) => fits(e, a)).length - avail.filter((e) => fits(e, b)).length);
+  for (const pip of order) {
+    let best = null;
+    for (const e of avail) if (fits(e, pip) && (!best || (e.src ? 1 : 0) - (best.src ? 1 : 0) < 0 || ((!!e.src === !!best.src) && e.u[0].length < best.u[0].length))) best = e;
+    if (!best) return false;
+    avail.splice(avail.indexOf(best), 1); used.push(best);
+  }
+  avail.sort((a, b) => ((a.src ? 1 : 0) - (b.src ? 1 : 0)) || ((a.u[0] !== 'C') - (b.u[0] !== 'C')) || (a.u[0].length - b.u[0].length));
+  if (avail.length < gen) return false;
+  used.push(...avail.slice(0, gen));
+  const done = new Set();
+  for (const e of used) {
+    if (!e.src) continue;
+    const key = e.src.land || e.src.perm;
+    if (done.has(key)) continue; done.add(key);
+    if (e.src.land) { e.src.land.tapped = true; this.pool.push([this.landColors(e.src.land), 'L']); }
+    else { e.src.perm.tapped = true; for (const x of CARDS[e.src.perm.n].mana) this.pool.push([x, 'A']); }
+  }
+  return Game.solve(this.pool, gen, pips) !== null;
+};
+Game.prototype.payH = function (gen, pips) {
+  if (this.pay(gen, pips)) return true;
+  if (!this.autoTap(gen, pips)) return false;
+  return this.pay(gen, pips);
+};
+Game.prototype.canAfford = function (gen, pips) { return Game.solve(this.pool.concat(this.availUnits()), gen, pips) !== null; };
+Game.prototype.toAI = function () {
+  this.resolveAll();
+  if (this.manual) {
+    this.pool = this.pool.concat(this.availUnits());
+    this.land_units_total = this.pool.filter((u) => u[1] === 'L').length;
+    this.manual = false;
+  }
+};
+
+// ---- the stack
+Game.prototype.castH = function (n, zone, alt) {
+  const d = CARDS[n];
+  const [gen, p] = zone === 'fb' ? this.costOf(n, d.fb) : this.costOf(n, alt);
+  if (!this.payH(gen, p)) return false;
+  if (zone === 'hand') removeOne(this.hand, n);
+  else if (zone === 'fb' || zone === 'kess') { removeOne(this.gy, n); if (zone === 'kess') { this.kess_used = true; this.inc(this.casts, 'Kess flashback: ' + n); } }
+  this.inc(this.casts, n); this.A += d.salt;
+  if (d.t !== 'C') this.onNoncreatureCast();
+  if (this.oppCounters(n)) {
+    if (n === NEK) this.nek_casts++; else if (zone === 'hand') this.gy.push(n);
+    return true;
+  }
+  const id = ++this.sid;
+  this.stack.push({ id, kind: 'spell', n, zone, overload: alt && n === 'Cyclonic Rift' });
+  if ((d.t === 'I' || d.t === 'S') && this.copy_pending > 0) {
+    this.copy_pending--; this.stack.push({ id: ++this.sid, kind: 'copy', n, of: id });
+    this.log(`Galvanic Iteration copied ${n}.`);
+  }
+  return true;
+};
+Game.prototype.twincastH = function (targetId) {
+  const [gen, p] = this.costOf('Twincast');
+  if (!this.payH(gen, p)) return false;
+  removeOne(this.hand, 'Twincast');
+  this.inc(this.casts, 'Twincast'); this.A += CARDS['Twincast'].salt; this.onNoncreatureCast();
+  if (this.oppCounters('Twincast')) { this.gy.push('Twincast'); return true; }
+  this.stack.push({ id: ++this.sid, kind: 'spell', n: 'Twincast', zone: 'hand', target: targetId });
+  return true;
+};
+Game.prototype.activateH = function (n) {
+  if (n === "Jace's Archivist") {
+    const pm = this.perms.find((q) => q.n === n);
+    if (!pm || !this.payH(0, ['U'])) return false;
+    pm.tapped = true;
+  } else if (n === 'Magus of the Wheel') {
+    if (!this.payH(1, ['R'])) return false;
+    this.removePerm('Magus of the Wheel');
+  } else if (n === 'Mikokoro, Center of the Sea') {
+    const L = this.lands.find((x) => x.n === n && !x.tapped);
+    if (!L) return false;
+    L.tapped = true;
+    if (!this.payH(2, [])) { L.tapped = false; return false; }
+    this.mik_used = true;
+  }
+  this.inc(this.casts, n + ' (activation)');
+  this.stack.push({ id: ++this.sid, kind: 'ability', n });
+  return true;
+};
+Game.prototype.resolveTop = function () {
+  const it = this.stack.pop(); if (!it) return;
+  if (it.kind === 'ability') {
+    if (it.n === "Jace's Archivist") this.doWheel('greatest');
+    else if (it.n === 'Magus of the Wheel') this.doWheel('discard7');
+    else { for (const i of this.living()) this.oppDraw(i, 1, 0); this.drawMe(1); }
+  } else if (it.kind === 'copy') {
+    const d = CARDS[it.n];
+    if (d.role === 'wheel') this.doWheel(d.wk === 'timespiral' ? 'shuffle7' : d.wk);
+    else if (d.role === 'ritual') this.pool.push(['B', 'X'], ['B', 'X'], ['B', 'X']);
+    else if (d.role === 'removal') this.killOppThreat();
+    else if (it.n === 'Cyclonic Rift') this.riftOverload();
+  } else {
+    const n = it.n, d = CARDS[n], ex = it.zone === 'fb' || it.zone === 'kess';
+    if (n === 'Twincast') {
+      const t = this.stack.find((x) => x.id === it.target);
+      if (t) this.stack.push({ id: ++this.sid, kind: 'copy', n: t.n, of: t.id });
+      this.gy.push(n);
+    } else if (n === 'Galvanic Iteration') { this.copy_pending++; if (!ex) this.gy.push(n); }
+    else if (n === 'Cyclonic Rift') { if (it.overload) this.riftOverload(); else this.killOppThreat(); this.gy.push(n); }
+    else this.resolve(n, ex ? 'gy' : (it.zone === 'cmd' ? 'cmd' : 'hand_done'));
+  }
+  if (this.turn_over) this.stack = [];   // Day's Undoing exiles everything left on the stack
+};
+Game.prototype.resolveAll = function () { let k = 0; while (this.stack.length && k++ < 30) this.resolveTop(); };
+
+// ---------------------------------------------------------------- your options
+// Every option you can take right now: {key, label, card, kind, run(g)}.
+// Costs are paid from floating mana; if that is short, auto-tap covers it (playouts always auto-tap).
+function legalActions(g, opt = {}) {
+  const acts = [];
+  if (g.phase !== 'main') return acts;
+  const hold = !!opt.hold;
+  const stackOn = g.stack.length > 0;
+  const after = (x) => { if (!hold) x.resolveAll(); };
+  const add = (key, label, card, kind, run, note, cost) => acts.push({ key, label, card, kind, run, note, cost });
+  const aff = (c, p) => g.canAfford(c, p);
+  const fmt = (c, p) => (c ? `{${c}}` : '') + p.map((x) => x.length > 1 ? `{${x[0]}/${x[1]}}` : `{${x}}`).join('');
+  const instant = (n) => CARDS[n] && CARDS[n].t === 'I';
+  if (g.turn_over) { add('pass', 'End turn', null, 'pass', () => {}); return acts; }
+  // miracle (first thing you do in the turn)
+  if (!stackOn && g.miracle_ready && g.actions_this_turn === 0 && g.hand.includes('Reforge the Soul') && aff(1, ['R']))
+    add('miracle', 'Cast Reforge the Soul for its miracle cost {1}{R}', 'Reforge the Soul', 'cast', (x) => { x.castH('Reforge the Soul', 'hand', [1, ['R']]); x.inc(x.casts, 'Reforge (miracle)'); after(x); }, null, [1, ['R']]);
+  if (!stackOn && !g.land_played) {
+    for (const n of uniq(g.hand.filter(isLand))) {
+      const un = g.landUntapped(n), r = LANDS[n][1];
+      let note = un ? 'enters untapped' : 'enters tapped';
+      if (r === 'shock' && g.round <= 8) note = 'enters untapped, you pay 2 life';
+      if (r === 'fetch') note = 'fetches a dual, you pay 1 life';
+      add('land:' + n, `Play ${n}`, n, 'land', (x) => x.playLandNamed(n), note);
+    }
+  }
+  if (!stackOn && !g.has(NEK)) { const [c, p] = g.costOf(NEK); if (aff(c, p)) add('nek', `Cast ${NEK} from the command zone`, NEK, 'cast', (x) => { x.castH(NEK, 'cmd'); after(x); }, null, [c, p]); }
+  for (const n of uniq(g.hand)) {
+    if (isLand(n) || !CARDS[n]) continue;
+    const d = CARDS[n], r = d.role;
+    if (['counter', 'protect', 'blank'].includes(r)) continue;
+    if (stackOn && !instant(n)) continue;
+    if (r === 'copy') {
+      for (const t of g.stack) if (t.kind === 'spell' && ['I', 'S'].includes(CARDS[t.n].t) && t.n !== 'Twincast' && aff(...g.costOf('Twincast')))
+        add('tw:' + t.id, `Cast Twincast copying ${t.n}`, n, 'cast', (x) => { x.twincastH(t.id); after(x); }, null, g.costOf('Twincast'));
+      continue;
+    }
+    if (r === 'rift') {
+      if (aff(6, ['U'])) add('rift', 'Overload Cyclonic Rift: bounce all their nonland permanents to hand', n, 'cast', (x) => { x.castH(n, 'hand', [6, ['U']]); after(x); }, null, [6, ['U']]);
+      continue;
+    }
+    if (g.has(n) && 'CAEP'.includes(d.t)) continue;
+    const [c, p] = g.costOf(n);
+    if (!aff(c, p)) continue;
+    let label = `Cast ${n}`;
+    if (r === 'galvanic') label = 'Cast Galvanic Iteration (copies your next instant or sorcery this turn)';
+    if (r === 'ritual') label = 'Cast Dark Ritual (add {B}{B}{B})';
+    add('c:' + n, label, n, 'cast', (x) => { x.castH(n, 'hand'); after(x); }, null, [c, p]);
+  }
+  // flashback and Kess
+  if (!stackOn && g.gy.includes('Echo of Eons')) { const [c, p] = g.costOf('Echo of Eons', CARDS['Echo of Eons'].fb); if (aff(c, p)) add('fb:echo', 'Flash back Echo of Eons {2}{U}', 'Echo of Eons', 'cast', (x) => { x.castH('Echo of Eons', 'fb'); after(x); }, null, [c, p]); }
+  if (g.gy.includes('Galvanic Iteration')) { const [c, p] = g.costOf('Galvanic Iteration', CARDS['Galvanic Iteration'].fb); if (aff(c, p)) add('fb:galv', 'Flash back Galvanic Iteration {1}{U}{R}', 'Galvanic Iteration', 'cast', (x) => { x.castH('Galvanic Iteration', 'fb'); after(x); }, null, [c, p]); }
+  if (g.has('Kess, Dissident Mage') && !g.kess_used) {
+    for (const n of uniq(g.gy)) {
+      const d = CARDS[n]; if (!d || !(d.t === 'I' || d.t === 'S')) continue;
+      if (['counter', 'protect', 'copy', 'rift'].includes(d.role) || n === 'Echo of Eons') continue;
+      if (stackOn && d.t !== 'I') continue;
+      const [c, p] = g.costOf(n); if (!aff(c, p)) continue;
+      add('k:' + n, `Kess: recast ${n} from your graveyard`, n, 'cast', (x) => { x.castH(n, 'kess'); after(x); }, null, [c, p]);
+    }
+  }
+  // activated abilities (instant speed)
+  for (const n of ["Jace's Archivist", 'Magus of the Wheel']) {
+    const pm = g.perms.find((p) => p.n === n);
+    if (!pm || pm.tapped || (pm.sick && !g.haste())) continue;
+    if (n === "Jace's Archivist" && aff(0, ['U'])) add('a:arch', "Activate Jace's Archivist {U}: everyone discards and draws", n, 'activate', (x) => { x.activateH(n); after(x); }, null, [0, ['U']]);
+    if (n === 'Magus of the Wheel' && aff(1, ['R'])) add('a:magus', 'Activate Magus of the Wheel {1}{R}: everyone discards and draws 7', n, 'activate', (x) => { x.activateH(n); after(x); }, null, [1, ['R']]);
+  }
+  const miko = g.lands.find((L) => L.n === 'Mikokoro, Center of the Sea' && !L.tapped);
+  if (miko && !g.mik_used) {
+    const others = g.pool.concat(g.availUnits()).length - 1;
+    if (others >= 2) add('a:miko', 'Activate Mikokoro {2}, tap: each player draws a card', 'Mikokoro, Center of the Sea', 'activate', (x) => { x.activateH('Mikokoro, Center of the Sea'); after(x); }, null, [2, []]);
+  }
+  if (stackOn) {
+    const top = g.stack[g.stack.length - 1];
+    add('resolve', `Let ${top.kind === 'copy' ? 'the copy of ' + top.n : top.n} resolve`, null, 'resolve', (x) => x.resolveTop());
+    if (g.stack.length > 1) add('resolveall', 'Let everything resolve', null, 'resolve', (x) => x.resolveAll());
+  } else add('pass', 'End turn', null, 'pass', () => {});
+  return acts;
+}
+// apply one choice (yours, or the same choice inside a playout)
+function applyAction(g, act) {
+  if (act.kind === 'pass') { g.endMyTurn(); return; }
+  try { act.run(g); g.actions_this_turn++; if (act.key !== 'miracle' && act.kind !== 'resolve') g.miracle_ready = false; }
+  catch (e) { g.finish(e); }
+}
+
+if (typeof module !== 'undefined') module.exports = { Game, legalActions, applyAction, RNG, CARDS, LANDS, NEK, isLand, Win, Lose };
+</script>
+<script>// Short rules summaries (paraphrased) and how the trainer models each card.
+const TEXT = {
+  'Nekusar, the Mindrazer': 'Each player draws an extra card in their draw step. Whenever an opponent draws a card, Nekusar deals 1 damage to them.',
+  'Sol Ring': 'Tap: add {C}{C}.',
+  'Arcane Signet': 'Tap: add one mana of any of your commander\'s colors.',
+  'Fellwar Stone': 'Tap: add one mana of a color an opponent\'s land could make (treated as U/B/R).',
+  'Thought Vessel': 'Tap: add {C}. You have no maximum hand size.',
+  'Mind Stone': 'Tap: add {C}.',
+  'Dimir Signet': 'Turns one mana into {U} or {B} (modeled as one U/B source).',
+  'Izzet Signet': 'Turns one mana into {U} or {R} (modeled as one U/R source).',
+  'Rakdos Signet': 'Turns one mana into {B} or {R} (modeled as one B/R source).',
+  'Talisman of Creativity': 'Tap: add {U} or {R}.',
+  'Talisman of Dominance': 'Tap: add {U} or {B}.',
+  'Talisman of Indulgence': 'Tap: add {B} or {R}.',
+  'Dark Ritual': 'Add {B}{B}{B}.',
+  'Arcane Denial': 'Counter target spell. Held for you: used automatically to protect a key permanent or stop another player\'s win.',
+  'Counterspell': 'Counter target spell. Held for you and used automatically when it matters.',
+  'Negate': 'Counter target noncreature spell. Held for you and used automatically.',
+  'Drown in the Loch': 'Counter a spell (or kill a creature). Held for you and used automatically.',
+  'Deflecting Swat': 'Free if you control your commander: redirect a spell or ability. Used automatically to save a key permanent.',
+  'Bedevil': 'Destroy target artifact, creature or planeswalker. Shrinks the biggest opposing board.',
+  'Chaos Warp': 'Shuffle target permanent into its owner\'s library. Shrinks the biggest opposing board.',
+  'Terminate': 'Destroy target creature. Shrinks the biggest opposing board.',
+  'Infernal Grasp': 'Destroy target creature; you lose 2 life. Shrinks the biggest opposing board.',
+  'Feed the Swarm': 'Destroy a creature or enchantment an opponent controls. Shrinks the biggest opposing board.',
+  'Sigil of Sleep': 'Aura: when the creature deals combat damage to a player, bounce one of their creatures. Weak removal here.',
+  'Cyclonic Rift': 'Overload for {6}{U}: return every nonland permanent your opponents control to their hands, so their hands are bigger before you wheel.',
+  'Damnation': 'Destroy all creatures (yours too).',
+  'Toxic Deluge': 'Pay X life: all creatures get -X/-X (modeled as a wipe for 4 life).',
+  'Blasphemous Act': 'Costs {1} less for each creature on the battlefield. Deals 13 damage to each creature.',
+  'Windfall': 'Each player discards their hand, then draws cards equal to the most cards discarded this way.',
+  'Whispering Madness': 'Each player discards their hand, then draws cards equal to the most cards discarded this way.',
+  'Dark Deal': 'Each player discards their hand, then draws that many cards minus one.',
+  'Winds of Change': 'Each player shuffles their hand into their library, then draws that many cards.',
+  'Reforge the Soul': 'Each player discards their hand, then draws seven. Miracle {1}{R}: cheap if it is the first card you draw in a turn.',
+  'Echo of Eons': 'Each player shuffles their hand and graveyard into their library, then draws seven. Flashback {2}{U}.',
+  'Time Spiral': 'Each player shuffles hand and graveyard into library and draws seven. You untap up to six lands. Exile it.',
+  'Wheel and Deal': 'Instant: any number of opponents discard their hands and draw seven. You draw a card.',
+  "Khorvath's Fury": 'For each player choose friend or foe. Friends discard their hand and draw that many plus one; foes take damage equal to their hand size. The trainer picks the better choice for each opponent.',
+  'Incendiary Command': 'Choose two: 4 damage to a player; 2 to each creature; destroy two nonbasic lands; each player discards their hand and draws that many. Modeled as 4 damage plus the wheel.',
+  'Wheel of Fortune': 'Each player discards their hand, then draws seven.',
+  'Timetwister': 'Each player shuffles hand and graveyard into library, then draws seven.',
+  "Day's Undoing": 'Each player shuffles hand and graveyard into library, then draws seven. If it is your turn, end the turn.',
+  'Burning Inquiry': 'Each player draws three cards, then discards three at random.',
+  'Vision Skeins': 'Instant: each player draws two cards.',
+  'Molten Psyche': 'Each player shuffles their hand into their library and draws that many. Metalcraft (3+ artifacts): each opponent takes damage equal to the cards they drew this turn.',
+  'Twincast': 'Copy target instant or sorcery. Offered as part of casting a wheel.',
+  'Galvanic Iteration': 'When you cast your next instant or sorcery this turn, copy it. Flashback {1}{U}{R}.',
+  'Underworld Dreams': 'Whenever an opponent draws a card, deal 1 damage to them.',
+  'Spiteful Visions': 'Each player draws an extra card in their draw step. Whenever a player draws, deal 1 damage to them (you too).',
+  'Megrim': 'Whenever an opponent discards a card, deal 2 damage to them.',
+  "Liliana's Caress": 'Whenever an opponent discards a card, they lose 2 life.',
+  'Phyrexian Tyranny': 'Whenever a player draws a card, they lose 2 life unless they pay {2}. Hits you on your own wheels.',
+  'Fevered Visions': 'At each player\'s end step, they draw a card; an opponent with 4+ cards in hand takes 2 damage.',
+  'Waste Not': 'When an opponent discards: a land gives you {B}{B}, a creature gives you a 2/2 Zombie (not modeled), anything else draws you a card.',
+  'Bloodchief Ascension': 'Gets a counter at each end step if an opponent lost 2+ life that turn. With 3+ counters, whenever a card goes to an opponent\'s graveyard they lose 2 and you gain 2.',
+  'Forced Fruition': 'Whenever an opponent casts a spell, they draw seven cards.',
+  'Propaganda': 'Creatures can\'t attack you unless their controller pays {2} each (halves the damage you take).',
+  "Teferi's Puzzle Box": 'At each player\'s draw step, they put their hand on the bottom and draw that many.',
+  'Psychosis Crawler': 'Whenever you draw a card, deal 1 damage to each opponent.',
+  'Scrawling Crawler': 'Each player draws an extra card in their upkeep. Whenever an opponent draws, they lose 1 life.',
+  'Sheoldred, the Apocalypse': 'Whenever you draw, gain 2 life. Whenever an opponent draws, they lose 2 life.',
+  'Fate Unraveler': 'Whenever an opponent draws a card, deal 1 damage to them.',
+  'Razorkin Needlehead': 'Whenever an opponent draws a card, deal 1 damage to them.',
+  'Kederekt Parasite': 'Whenever an opponent draws, if you control a red permanent, deal 1 damage to them.',
+  'Stormfist Crusader': 'At your upkeep, each player draws a card and loses 1 life.',
+  'Ghyrson Starn, Kelermorph': 'Ward 2. Whenever another source you control deals exactly 1 damage to a player, Ghyrson deals 2 more.',
+  'Harmonic Prodigy': 'Wizard triggers trigger twice: Nekusar\'s extra draw and pings happen twice.',
+  'Kuja, Genome Sorcerer': 'End step: make a Wizard token that pings each opponent when you cast a noncreature spell. With 4+ Wizards it transforms and doubles Wizard damage.',
+  'Kess, Dissident Mage': 'Once each of your turns you may cast an instant or sorcery from your graveyard (then exile it).',
+  "Jace's Archivist": '{U}, tap: each player discards their hand and draws cards equal to the most discarded.',
+  'Magus of the Wheel': '{1}{R}, tap, sacrifice: each player discards their hand and draws seven.',
+  'Nightscape Familiar': 'Your blue and red spells cost {1} less.',
+  'Lightning Greaves': 'Equipped creature has haste and shroud. Protects your best creature and lets tap abilities work right away.',
+  'Swiftfoot Boots': 'Equipped creature has haste and hexproof. Protects your best creature and lets tap abilities work right away.',
+  'Ob Nixilis, the Hate-Twisted': 'Whenever an opponent draws a card, Ob Nixilis deals 2 damage to them.',
+  'Library of Leng': 'You have no maximum hand size.',
+  'The Locust God': 'Whenever you draw a card, make a 1/1 flying, haste Insect.',
+  'Whirlpool Warrior': 'When it enters, shuffle your hand in and redraw. Sacrifice: each player does the same.',
+  'Kami of the Crescent Moon': 'Each player draws an extra card in their draw step.',
+  'Bloodletter of Aclazotz': 'During your turn, opponents lose twice as much life.',
+  'Orcish Bowmasters': 'When it enters, and whenever an opponent draws a card other than the first in their draw step, deal 1 damage.',
+  BLANK: 'Blank test card.'
+};
+const LAND_RULE = {
+  u: 'Enters untapped.', tapped: 'Enters tapped.', fast: 'Enters untapped if you control two or fewer other lands.',
+  shock: 'You may pay 2 life to have it enter untapped (the trainer pays through turn 8).',
+  fetch: 'Pay 1 life: fetch a dual land of these colors (treated as entering untapped).',
+  basics2: 'Enters untapped if you control two or more basic lands.', lair: 'Makes U or B only if you control a basic land (or it entered this turn).'
+};
+function landText(n) {
+  const [cols, rule, types] = LANDS[n];
+  const make = cols === 'C' ? '{C}' : [...cols].map((c) => '{' + c + '}').join(' or ');
+  let r = LAND_RULE[rule];
+  if (!r && rule.startsWith('check:')) r = 'Enters untapped if you control a land with a matching basic type.';
+  if (!r && rule.startsWith('reveal:')) r = 'Enters untapped if you reveal a matching land from your hand.';
+  let extra = n === 'Mikokoro, Center of the Sea' ? ' {2}, tap: each player draws a card.' : '';
+  if (n === 'Bojuka Bog') extra = ' Exiles a graveyard (not modeled).';
+  return `Land. Taps for ${make}. ${r || ''}${extra}`;
+}
+</script>
+<script>{
+// ---------------------------------------------------------------- grading
+const GRADES = [
+  { name: 'Best', cls: 'best' }, { name: 'Excellent', cls: 'exc' }, { name: 'Good', cls: 'good' },
+  { name: 'Inaccuracy', cls: 'inac' }, { name: 'Mistake', cls: 'mist' }, { name: 'Blunder', cls: 'blun' }];
+const CUT = { goldfish: [0.08, 0.2, 0.4, 0.8, 1.6], archenemy: [1.5, 3, 6, 12, 24] };
+const TAU = { goldfish: 0.7, archenemy: 10 };
+const tick = () => new Promise((r) => setTimeout(r, 0));
+
+function score(mode, results) {
+  const n = results.length;
+  if (mode === 'goldfish') {
+    const t = results.map((r) => (r.win ? r.turn : 17));
+    return { v: -t.reduce((a, b) => a + b, 0) / n, show: t.reduce((a, b) => a + b, 0) / n, raw: t.map((x) => -x) };
+  }
+  const w = results.map((r) => (r.win ? 100 : 0));
+  return { v: w.reduce((a, b) => a + b, 0) / n, show: w.reduce((a, b) => a + b, 0) / n, raw: w };
+}
+function gradeOf(mode, loss) {
+  const c = CUT[mode]; let i = 0;
+  while (i < c.length && loss > c[i]) i++;
+  return GRADES[i];
+}
+// play every option out many times on the same reshuffled futures and compare
+async function analyze(g, opts, mode, onProgress) {
+  const k = opts.length;
+  const N = Math.max(60, Math.min(220, Math.round(1500 / k)));
+  const res = opts.map(() => []);
+  const seed0 = 7919 * (S.decisions.length + 1) + 31 * g.round + S.seed;
+  let t = performance.now();
+  for (let j = 0; j < N; j++) {
+    const base = opts.base(seed0 + j);
+    for (let a = 0; a < k; a++) res[a].push(opts.play(base.clone(false), opts[a]));
+    if (performance.now() - t > 25) { onProgress((j + 1) / N); await tick(); t = performance.now(); }
+  }
+  const sc = res.map((r) => score(mode, r));
+  let best = 0; for (let a = 1; a < k; a++) if (sc[a].v > sc[best].v) best = a;
+  return opts.map((o, a) => {
+    const diffs = sc[best].raw.map((x, j) => x - sc[a].raw[j]);
+    const loss = diffs.reduce((p, q) => p + q, 0) / N;
+    const sd = Math.sqrt(diffs.reduce((p, q) => p + (q - loss) ** 2, 0) / N);
+    const se = sd / Math.sqrt(N);
+    const eff = Math.max(0, loss - se);
+    return { label: o.label, key: o.key, show: sc[a].show, loss, se, eff, grade: gradeOf(mode, eff), best: a === best, n: N };
+  });
+}
+const mainOpts = (g) => {
+  const acts = legalActions(g, { hold: S.hold });
+  acts.base = (seed) => g.rollout(seed);
+  acts.play = (c, a) => { applyAction(c, a); return c.phase === 'over' ? c.result : c.playOut(); };
+  return acts;
+};
+function worstCards(hand, k) {
+  const h = hand.slice(); const out = [];
+  for (let i = 0; i < k; i++) {
+    const nl = h.filter(isLand).length;
+    let pick;
+    if (nl > 4) pick = h.find(isLand);
+    else pick = h.filter((c) => !isLand(c)).sort((a, b) => (CARDS[b].g + CARDS[b].pips.length) - (CARDS[a].g + CARDS[a].pips.length))[0] || h[0];
+    out.push(pick); h.splice(h.indexOf(pick), 1);
+  }
+  return out;
+}
+const mullOpts = (g) => {
+  const opts = [{ key: 'keep', label: 'Keep this hand' }, { key: 'mull', label: 'Mulligan' }];
+  opts.base = (seed) => g.rollout(seed);
+  opts.play = (c, o) => {
+    if (o.key === 'mull') {
+      c.lib.push(...c.hand); c.hand = []; c.rng.shuffle(c.lib); c.drawOpening();
+      for (const x of worstCards(c.hand, c.mulls)) c.bottom(x);
+      c.mulls++;
+    }
+    return c.playOut();
+  };
+  return opts;
+};
+
+// ---------------------------------------------------------------- state
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const S = { mode: 'goldfish', deck: 'four', analysis: true, auto: false, hold: false, src: null, undo: [], flash: '', seed: 1, g: null, keys: [], decisions: [], bottomLeft: 0, sel: null, busy: false, cache: null, log: [], hint: null };
+
+function newGame(seed, keys) {
+  S.seed = seed; S.keys = []; S.decisions = []; S.bottomLeft = 0; S.sel = null; S.cache = null; S.log = []; S.hint = null;
+  S.g = new Game(DATA.DECKS[S.deck], { mode: S.mode }, seed);
+  S.g.manual = true; S.g.drawOpening(); S.undo = []; S.src = null; S.flash = '';
+  S.g.events = [];
+  addLog(`New game. You're in seat ${S.g.seat + 1} of 4${S.g.seat === 0 ? ', so you skip your first draw' : ''}.`);
+  if (keys) for (const k of keys) replayKey(k);
+  render();
+}
+function replayKey(k) {
+  const g = S.g;
+  if (k === 'keep') doKeep();
+  else if (k === 'mull') doMull();
+  else if (k.startsWith('bottom:')) doBottom(k.slice(7));
+  else if (k.startsWith('tap:')) { const [, t, i, cols] = k.split(':'); doTap(t, +i, cols.split(''), true); }
+  else { const [key, h] = k.split('|'); const a = legalActions(g, { hold: h === 'h' }).find((x) => x.key === key); if (a) doAction(a, h === 'h'); }
+}
+function doTap(t, i, cols, replay) {
+  const g = S.g;
+  if (!replay) S.undo.push({ g: g.clone(false), n: S.keys.length });
+  const ok = t === 'L' ? g.tapLand(i, cols) : g.tapRock(i, cols);
+  if (!ok) { if (!replay) { S.undo.pop(); S.flash = t === 'R' ? 'A Signet needs {1} of floating mana to activate.' : 'That land is already tapped.'; } return; }
+  g.manual = true; S.keys.push(`tap:${t}:${i}:${cols.join('')}`);
+  S.cache = null; S.hint = null; S.src = null; S.flash = '';
+}
+function undoTap() {
+  const u = S.undo.pop(); if (!u) return;
+  const ev = S.g.events; S.g = u.g; S.g.events = ev; S.keys.length = u.n; S.cache = null; S.hint = null; S.flash = '';
+}
+function addLog(msg, cls) { S.log.unshift({ msg, cls }); if (S.log.length > 80) S.log.pop(); }
+
+// ---------------------------------------------------------------- moves
+function oppSnap(g) { return { life: g.opp_life.slice(), hand: g.opp_hand.slice(), me: g.hand.length, my: g.life, draws: g.my_draws }; }
+function lifeLine(before, g) {
+  const parts = [];
+  for (let i = 0; i < 3; i++) { const d = before.life[i] - g.opp_life[i]; if (d > 0) parts.push(`opponent ${i + 1} −${d}`); }
+  return parts.length ? parts.join(', ') : 'no damage';
+}
+function flushEvents(g) { if (g.events && g.events.length) { for (const e of g.events) addLog(e, 'opp'); g.events = []; } }
+function doKeep() {
+  const g = S.g; S.keys.push('keep');
+  const before = oppSnap(g);
+  g.start(); g.events = g.events || [];
+  flushEvents(g);
+  turnStartLog(g, before);
+}
+function doMull() {
+  const g = S.g; S.keys.push('mull');
+  S.bottomLeft = g.humanMulligan();
+  addLog(S.bottomLeft ? `Mulligan ${g.mulls}: put ${S.bottomLeft} card${S.bottomLeft > 1 ? 's' : ''} on the bottom.` : 'Free mulligan: new 7.');
+}
+function doBottom(card) { S.cache = null; S.hint = null; S.g.bottom(card); S.bottomLeft--; S.keys.push('bottom:' + card); if (!S.bottomLeft) addLog('Hand set. Keep it or mulligan again.'); }
+function turnStartLog(g, before) {
+  if (g.phase === 'over') return;
+  addLog(`Turn ${g.round}: your turn. Opponents' turns since yours: ${lifeLine(before, g)}.`, 'turn');
+}
+function doAction(a, held) {
+  const g = S.g; S.keys.push(a.key + ((held === undefined ? S.hold : held) ? '|h' : ''));
+  const before = oppSnap(g);
+  const r0 = g.round;
+  g.events = [];
+  applyAction(g, a);
+  if (a.kind === 'pass') {
+    flushEvents(g);
+    if (g.phase !== 'over') turnStartLog(g, before);
+  } else {
+    const drew = g.my_draws - before.draws;
+    let line = (a.kind === 'cast' || a.kind === 'activate') && g.stack.length ? `${a.label}: on the stack` : `${a.label}: ${lifeLine(before, g)}`;
+    if (a.kind !== 'land' && drew > 0) line += `; you drew ${drew}`;
+    addLog(line + '.');
+    flushEvents(g);
+  }
+  S.sel = null; S.src = null; S.cache = null; S.hint = null; S.undo = [];
+  if (g.phase === 'over') endGame();
+}
+function endGame() {
+  const r = S.g.result;
+  addLog(r.win ? `You won on turn ${r.turn}.` : `Game over on turn ${r.turn}: ${reasonText(r.reason)}.`, r.win ? 'win' : 'loss');
+}
+const reasonText = (r) => ({ died: 'you ran out of life', opponent_won: 'another player won', decked: 'you drew from an empty library', timeout: 'no win by turn 16' }[r] || r);
+
+async function choose(kind, key) {
+  if (S.busy) return;
+  const g = S.g;
+  let opts = kind === 'mull' ? mullOpts(g) : mainOpts(g);
+  const chosen = opts.find((o) => o.key === key);
+  if (!chosen) return;
+  if (kind === 'main' && chosen.cost && !S.auto && Game.solve(g.pool, chosen.cost[0], chosen.cost[1]) === null) {
+    S.flash = `Not enough floating mana: tap for ${fmtCost(chosen.cost)} first, or turn on auto-tap.`;
+    render(); return;
+  }
+  S.flash = '';
+  if (S.analysis && opts.length > 1) {
+    let an = S.cache;
+    if (!an) { S.busy = true; render(); an = await analyze(g, opts, S.mode, progress); S.busy = false; }
+    const mine = an.find((x) => x.key === key), best = an.find((x) => x.best);
+    S.decisions.push({ turn: kind === 'mull' ? 0 : g.round, label: chosen.label, grade: mine.grade, eff: mine.eff, show: mine.show, best: best.label, bestShow: best.show, n: mine.n, table: an.slice().sort((p, q) => q.best - p.best || p.loss - q.loss).slice(0, 7) });
+  }
+  S.cache = null; S.hint = null;
+  if (kind === 'mull') { if (key === 'keep') doKeep(); else doMull(); }
+  else doAction(chosen);
+  render(); save();
+}
+async function hint() {
+  if (S.busy || !S.g || S.g.phase === 'over' || S.bottomLeft) return;
+  const g = S.g;
+  const opts = g.phase === 'mull' ? mullOpts(g) : mainOpts(g);
+  if (opts.length < 2) return;
+  S.busy = true; render();
+  S.cache = await analyze(g, opts, S.mode, progress);
+  S.busy = false;
+  S.hint = S.cache.find((x) => x.best).label;
+  render();
+}
+function fmtCost(c) { return (c[0] ? `{${c[0]}}` : '') + c[1].map((x) => (x.length > 1 ? `{${x[0]}/${x[1]}}` : `{${x}}`)).join('') || '{0}'; }
+function progress(f) { const p = $('prog'); if (p) { p.style.width = Math.round(f * 100) + '%'; } }
+
+// ---------------------------------------------------------------- rendering
+const TYPE = { C: 'Creature', A: 'Artifact', E: 'Enchantment', I: 'Instant', S: 'Sorcery', P: 'Planeswalker', X: '' };
+function cardColor(n) {
+  if (isLand(n)) return 'land';
+  const d = CARDS[n]; const cols = new Set(d.pips.join('').split('').filter((c) => 'UBR'.includes(c)));
+  if (cols.size > 1) return 'gold';
+  if (cols.size === 1) return { U: 'blue', B: 'black', R: 'red' }[[...cols][0]];
+  return 'art';
+}
+function pips(n) {
+  if (isLand(n)) return '';
+  const d = CARDS[n]; let h = '';
+  if (d.g || !d.pips.length) h += `<i class="p p-c">${d.act ? 'X' : d.g}</i>`;
+  for (const p of d.pips) h += p.length > 1 ? `<i class="p p-h">${p[0]}/${p[1]}</i>` : `<i class="p p-${p.toLowerCase()}">${p}</i>`;
+  return h;
+}
+function costPips(s) { return s.replace(/\{(\w)\}/g, (_, c) => `<i class="p p-${'UBR'.includes(c) ? c.toLowerCase() : 'c'}">${c}</i>`); }
+function tile(n, extra = '', attrs = '') {
+  const t = isLand(n) ? 'Land' : TYPE[CARDS[n].t];
+  return `<button class="card ${cardColor(n)} ${extra}" ${attrs}><span class="nm">${esc(n)}</span><span class="cost">${pips(n)}</span><span class="ty">${t}</span></button>`;
+}
+function oppHtml(g) {
+  return [0, 1, 2].map((i) => {
+    const l = g.opp_life[i], dead = l <= 0;
+    const w = Math.max(0, Math.min(100, l / 40 * 100));
+    const pw = S.mode !== 'goldfish' ? `<span>board ${g.opp_power[i]}</span>` : '';
+    return `<div class="opp ${dead ? 'dead' : ''}"><div class="oh"><span>Opponent ${i + 1}</span><b>${dead ? 'out' : l}</b></div>
+      <div class="bar"><i style="width:${w}%"></i></div><div class="om"><span>${g.opp_hand[i]} in hand</span><span>${g.opp_lands[i]} lands</span>${pw}</div></div>`;
+  }).join('');
+}
+function poolHtml(g) {
+  if (g.phase !== 'main') return '<span class="muted">—</span>';
+  const left = g.availUnits().length;
+  const tail = `<span class="lbl">${left} untapped source${left === 1 ? '' : 's'}</span>${S.undo.length ? '<button class="link" id="undot">Undo tap</button>' : ''}`;
+  if (!g.pool.length) return '<span class="muted">nothing floating</span>' + tail;
+  return poolUnits(g.pool) + tail;
+}
+function poolUnits(pool) {
+  const cnt = {};
+  for (const u of pool) cnt[u[0]] = (cnt[u[0]] || 0) + 1;
+  return Object.entries(cnt).sort((a, b) => a[0].length - b[0].length).map(([c, k]) =>
+    `<span class="mu"><i class="p ${c.length > 1 ? 'p-m' : 'p-' + c.toLowerCase()}">${c.length > 1 ? [...c].join('') : c}</i>×${k}</span>`).join('');
+}
+function stackHtml(g) {
+  if (!g.stack.length) return '';
+  return `<h4 class="hl">The stack (top first)</h4><ol class="stack">${g.stack.slice().reverse().map((it) => {
+    const nm = it.kind === 'copy' ? `Copy of ${it.n}` : it.kind === 'ability' ? `${it.n} ability` : it.n;
+    const tgt = it.target ? ` → copying ${g.stack.find((x) => x.id === it.target)?.n || 'nothing'}` : '';
+    return `<li>${esc(nm)}${esc(tgt)}</li>`; }).join('')}</ol>`;
+}
+function boardHtml(g) {
+  const lands = g.lands.map((L) => L.n);
+  const groups = [
+    ['Creatures and planeswalkers', g.perms.filter((p) => 'CP'.includes(CARDS[p.n].t))],
+    ['Enchantments', g.perms.filter((p) => CARDS[p.n].t === 'E')],
+    ['Artifacts', g.perms.filter((p) => CARDS[p.n].t === 'A')]];
+  let h = '';
+  for (const [title, list] of groups) {
+    if (!list.length) continue;
+    h += `<div class="zone"><h4>${title}</h4><div class="row">${list.map((p) => { const i = g.perms.indexOf(p); return tile(p.n, (p.sick && CARDS[p.n].t === 'C' && !g.haste() ? 'sick' : '') + (p.tapped ? ' tapped' : '') + (S.src && S.src.t === 'R' && S.src.i === i ? ' on' : ''), `data-perm="${i}"`); }).join('')}</div></div>`;
+  }
+  if (g.tokens) h += `<div class="zone"><h4>Tokens</h4><p class="tok">${g.tokens} Kuja Wizard token${g.tokens > 1 ? 's' : ''}${g.trance ? ', Trance Kuja doubles Wizard damage' : ''}</p></div>`;
+  const untapped = g.lands.filter((L) => !L.tapped).length;
+  h += `<div class="zone"><h4>Lands (${untapped} of ${lands.length} untapped) · tap one to add its mana</h4><div class="lands">${g.lands.map((L, i) => {
+    const cols = g.landColors(L);
+    return `<button class="lchip${L.tapped ? ' tapped' : ''}${S.src && S.src.t === 'L' && S.src.i === i ? ' on' : ''}" data-land="${i}" ${L.tapped ? 'aria-pressed="true"' : ''}>${esc(L.n)} <span class="lc">${cols === 'C' ? '<i class="p p-c">C</i>' : [...cols].map((c) => `<i class="p p-${c.toLowerCase()}">${c}</i>`).join('')}</span></button>`; }).join('') || '<span class="muted">none yet</span>'}</div></div>`;
+  return h;
+}
+function srcDetail(g) {
+  const s = S.src; const src = s.t === 'L' ? { land: g.lands[s.i] } : { perm: g.perms[s.i] };
+  const n = s.t === 'L' ? src.land.n : src.perm.n;
+  const tapped = s.t === 'L' ? src.land.tapped : src.perm.tapped;
+  const ch = g.tapChoices(src);
+  const sig = s.t === 'R' && /Signet$/.test(n) && n !== 'Arcane Signet';
+  return `<div class="dt ${cardColor(n)}"><div class="dn"><b>${esc(n)}</b><span>${isLand(n) ? '' : pips(n)}</span></div><p>${costPips(esc(isLand(n) ? landText(n) : (TEXT[n] || '')))}</p>
+    ${tapped ? '<p class="muted">Tapped.</p>' : ch.map((c) => `<button class="act" data-tap="${s.t}:${s.i}:${c.join('')}">Tap for ${costPips(c.map((x) => '{' + x + '}').join(''))}${sig ? '<small>pays {1} of your floating mana</small>' : ''}</button>`).join('')}</div>`;
+}
+function detailHtml(g, acts) {
+  if (S.src && g.phase === 'main') return srcDetail(g);
+  const n = S.sel;
+  if (!n) return '<p class="muted">Pick a card to see its text and what you can do with it.</p>';
+  const isL = isLand(n);
+  const text = isL ? landText(n) : (TEXT[n] || '');
+  const mine = acts.filter((a) => a.card === n);
+  const t = isL ? 'Land' : TYPE[CARDS[n].t];
+  const salt = isL ? '' : ` · salt ${CARDS[n].salt.toFixed(2)}`;
+  return `<div class="dt ${cardColor(n)}"><div class="dn"><b>${esc(n)}</b><span>${pips(n)}</span></div><div class="dty">${t}${salt}</div><p>${costPips(esc(text))}</p>
+    ${mine.length ? mine.map((a) => `<button class="act" data-act="${esc(a.key)}">${costPips(esc(a.label))}${a.note ? `<small>${esc(a.note)}</small>` : ''}</button>`).join('') : '<p class="muted">Nothing to do with this card right now.</p>'}</div>`;
+}
+function coachHtml() {
+  const d = S.decisions;
+  const acc = d.length ? d.reduce((a, x) => a + 100 * Math.exp(-x.eff / TAU[S.mode]), 0) / d.length : null;
+  const unit = S.mode === 'goldfish' ? (v) => `kill turn ${v.toFixed(2)}` : (v) => `win ${v.toFixed(0)}%`;
+  let h = `<div class="acc"><div><span>Accuracy</span><b>${acc === null ? '—' : acc.toFixed(0)}</b></div><div class="tally">${GRADES.map((G) => { const k = d.filter((x) => x.grade.name === G.name).length; return `<span class="gr ${G.cls}${k ? '' : ' zero'}">${k}<em>${G.name}</em></span>`; }).join('')}</div></div>`;
+  if (S.busy) h += `<div class="busy"><span>Playing out every option…</span><div class="pbar"><i id="prog"></i></div></div>`;
+  else if (S.hint) h += `<div class="hint">Best here: <b>${costPips(esc(S.hint))}</b></div>`;
+  const last = d[d.length - 1];
+  if (last) {
+    h += `<div class="last"><div class="lg"><span class="gr big ${last.grade.cls}">${last.grade.name}</span><span class="when">${last.turn ? 'Turn ' + last.turn : 'Mulligan'}</span></div>
+      <p>You: <b>${costPips(esc(last.label))}</b></p>
+      ${last.grade.name !== 'Best' ? `<p>Best: <b>${costPips(esc(last.best))}</b></p>` : (last.label !== last.best ? `<p class="muted small">Within sampling noise of the top option (${costPips(esc(last.best))}).</p>` : '')}
+      <table><thead><tr><th>Option</th><th class="r">${S.mode === 'goldfish' ? 'Avg kill turn' : 'Win chance'}</th></tr></thead><tbody>
+      ${last.table.map((o) => `<tr class="${o.label === last.label ? 'me' : ''}"><td>${costPips(esc(o.label))}</td><td class="r">${S.mode === 'goldfish' ? o.show.toFixed(2) : o.show.toFixed(0) + '%'}</td></tr>`).join('')}</tbody></table>
+      <p class="muted small">${last.n} playouts per option, same reshuffled futures for each. ${S.mode === 'goldfish' ? 'Unfinished games count as turn 17.' : ''}</p></div>`;
+  } else if (!S.busy) h += `<p class="muted">${S.analysis ? 'Every choice you make gets played out a few hundred times against the alternatives.' : 'Grading is off. Turn it on to rate your moves.'}</p>`;
+  return h;
+}
+function reviewHtml() {
+  const r = S.g.result, d = S.decisions;
+  const acc = d.length ? d.reduce((a, x) => a + 100 * Math.exp(-x.eff / TAU[S.mode]), 0) / d.length : null;
+  return `<div class="over"><h2>${r.win ? `You won on turn ${r.turn}` : 'Game over: ' + reasonText(r.reason)}</h2>
+    <p>${acc === null ? 'No graded moves.' : `Accuracy <b>${acc.toFixed(0)}</b> over ${d.length} graded decisions.`}</p>
+    <div class="scroll"><table class="rev"><thead><tr><th>When</th><th>Your move</th><th>Grade</th><th>Best move</th></tr></thead><tbody>
+    ${d.map((x) => `<tr><td>${x.turn ? 'T' + x.turn : 'Mull'}</td><td>${costPips(esc(x.label))}</td><td><span class="gr ${x.grade.cls}">${x.grade.name}</span></td><td>${x.grade.name === 'Best' ? '' : costPips(esc(x.best))}</td></tr>`).join('')}</tbody></table></div>
+    <div class="btns"><button id="again" class="primary">New game</button><button id="replay">Replay this deal</button></div></div>`;
+}
+function render() {
+  const g = S.g;
+  $('opps').innerHTML = oppHtml(g);
+  const nekStatus = g.has(NEK) ? 'on the battlefield' : `command zone, costs ${g.costOf(NEK)[0] + 3}`;
+  const ae = S.mode !== 'goldfish' ? ` · archenemy score ${g.A.toFixed(1)}, ${Math.round(g.pMe() * 100)}% of attention on you` : '';
+  $('status').innerHTML = `<b>${g.phase === 'mull' ? 'Opening hand' : 'Turn ' + g.round}</b><span>Life ${g.life}</span><span>Library ${g.lib.length}</span><span>Nekusar: ${nekStatus}</span>${ae ? `<span>${ae.slice(3)}</span>` : ''}`;
+  $('pool').innerHTML = `<span class="lbl">Mana</span>${poolHtml(g)}${g.phase === 'main' ? `<span class="lbl">${g.land_played ? 'Land played' : 'Land drop open'}</span>` : ''}${g.copy_pending ? '<span class="lbl">Next instant or sorcery is copied</span>' : ''}`;
+  $('board').innerHTML = boardHtml(g);
+  const acts = g.phase === 'main' ? legalActions(g, { hold: S.hold }) : [];
+  $('stack').innerHTML = stackHtml(g); $('stack').hidden = !g.stack.length;
+  $('flash').textContent = S.flash; $('flash').hidden = !S.flash;
+  const playable = new Set(acts.map((a) => a.card));
+  let hh = '';
+  if (g.phase === 'mull' && S.bottomLeft) hh = `<p class="ask">Choose ${S.bottomLeft} card${S.bottomLeft > 1 ? 's' : ''} to put on the bottom.</p>`;
+  $('handlbl').innerHTML = `Hand (${g.hand.length})` + (g.gy.length ? ` <button class="link" id="gyb">Graveyard (${g.gy.length})</button>` : '');
+  $('hand').innerHTML = hh + g.hand.slice().sort((a, b) => (isLand(b) - isLand(a)) || a.localeCompare(b)).map((n) => tile(n, (playable.has(n) ? 'ok' : '') + (S.sel === n ? ' on' : ''), `data-sel="${esc(n)}"`)).join('');
+  $('detail').innerHTML = g.phase === 'main' ? detailHtml(g, acts) : (S.sel ? detailHtml(g, []) : '<p class="muted">Pick a card to read it.</p>');
+  let bar = '';
+  if (g.phase === 'mull') {
+    if (!S.bottomLeft) bar = `<button class="primary" data-mull="keep">Keep</button><button data-mull="mull">Mulligan${g.mulls ? ` (bottom ${g.mulls})` : ' (free)'}</button>`;
+  } else if (g.phase === 'main') {
+    for (const a of acts) if (a.kind !== 'land' && a.kind !== 'pass' && a.kind !== 'resolve' && (!g.hand.includes(a.card) || a.key.startsWith('tw:'))) bar += `<button data-act="${esc(a.key)}">${costPips(esc(a.label))}</button>`;
+    for (const a of acts) if (a.kind === 'resolve') bar += `<button class="primary" data-act="${esc(a.key)}">${esc(a.label)}</button>`;
+    if (!g.stack.length) bar += `<button class="primary" data-act="pass">End turn</button>`;
+  }
+  if (g.phase !== 'over') bar += `<button class="ghost" id="hintb" ${S.busy || S.bottomLeft ? 'disabled' : ''}>Show best move</button>`;
+  $('bar').innerHTML = bar;
+  $('coach').innerHTML = coachHtml();
+  $('log').innerHTML = S.log.map((l) => `<li class="${l.cls || ''}">${costPips(esc(l.msg))}</li>`).join('');
+  $('overlay').innerHTML = g.phase === 'over' ? reviewHtml() : '';
+  $('overlay').hidden = g.phase !== 'over';
+  document.querySelectorAll('button').forEach((b) => { if (S.busy && (b.dataset.act || b.dataset.mull)) b.disabled = true; });
+}
+
+// ---------------------------------------------------------------- events
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.act) { choose('main', b.dataset.act); return; }
+  if (b.dataset.mull) { choose('mull', b.dataset.mull); return; }
+  if (b.dataset.land !== undefined && S.g.phase === 'main') {
+    const i = +b.dataset.land, L = S.g.lands[i];
+    if (!L.tapped) { const ch = S.g.tapChoices({ land: L }); if (ch.length === 1) doTap('L', i, ch[0]); else S.src = { t: 'L', i }; }
+    else S.src = { t: 'L', i };
+    S.sel = null; render(); save(); return;
+  }
+  if (b.dataset.perm !== undefined) {
+    const i = +b.dataset.perm, p = S.g.perms[i];
+    if (CARDS[p.n].mana && S.g.phase === 'main') S.src = { t: 'R', i }; else { S.src = null; S.sel = S.sel === p.n ? null : p.n; }
+    render(); return;
+  }
+  if (b.dataset.tap) { const [t, i, c] = b.dataset.tap.split(':'); doTap(t, +i, c.split('')); render(); save(); return; }
+  if (b.id === 'undot') { undoTap(); render(); save(); return; }
+  if (b.dataset.sel) {
+    S.src = null;
+    const n = b.dataset.sel;
+    if (S.g.phase === 'mull' && S.bottomLeft && b.closest('#hand')) { doBottom(n); render(); save(); return; }
+    S.sel = S.sel === n ? null : n; render(); return;
+  }
+  if (b.id === 'hintb') { hint(); return; }
+  if (b.id === 'newg' || b.id === 'again') { readSettings(); newGame(Math.floor(Math.random() * 1e9)); save(); return; }
+  if (b.id === 'replay') { readSettings(); newGame(S.seed); save(); return; }
+  if (b.id === 'gyb') { const g = S.g; addLog('Graveyard: ' + (g.gy.join(', ') || 'empty') + '.'); render(); return; }
+});
+function readSettings() { S.mode = $('mode').value; S.deck = $('deck').value; S.analysis = $('ana').checked; S.auto = $('auto').checked; S.hold = $('hold').checked; }
+['auto', 'hold'].forEach((id) => $(id).addEventListener('change', () => { S.auto = $('auto').checked; S.hold = $('hold').checked; S.cache = null; S.hint = null; render(); save(); }));
+$('ana').addEventListener('change', () => { S.analysis = $('ana').checked; render(); save(); });
+['mode', 'deck'].forEach((id) => $(id).addEventListener('change', () => { readSettings(); newGame(Math.floor(Math.random() * 1e9)); save(); }));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { S.sel = null; S.src = null; render(); } });
+
+// ---------------------------------------------------------------- persistence
+function snap() { return { seed: S.seed, mode: S.mode, deck: S.deck, analysis: S.analysis, auto: S.auto, hold: S.hold, keys: S.keys, decisions: S.decisions }; }
+function save() { try { localStorage.setItem('nekusar-trainer', JSON.stringify(snap())); } catch (e) {} }
+function start(data) {
+  let d = data && data.keys ? data : null;
+  if (!d) { try { d = JSON.parse(localStorage.getItem('nekusar-trainer') || 'null'); } catch (e) { d = null; } }
+  if (d && d.keys) {
+    S.mode = d.mode; S.deck = d.deck; S.analysis = d.analysis !== false; S.auto = !!d.auto; S.hold = !!d.hold;
+    $('mode').value = S.mode; $('deck').value = S.deck; $('ana').checked = S.analysis; $('auto').checked = S.auto; $('hold').checked = S.hold;
+    const saved = d.decisions || [];
+    newGame(d.seed, d.keys);
+    S.decisions = saved; render();
+  } else newGame(Math.floor(Math.random() * 1e9));
+}
+window.claude?.hot?.snapshot?.(() => snap());
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+window.__S = S;
+}
+</script>
+</body>
+</html>

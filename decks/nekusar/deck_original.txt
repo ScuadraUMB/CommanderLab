@@ -1,0 +1,108 @@
+// COMMANDER
+1 Nekusar, the Mindrazer (CMR) 529 *E*
+
+1 Arcane Denial (SOC) 187
+1 Arcane Signet (M3C) 283
+1 Bedevil (DMC) 144
+1 Blackcleave Cliffs (DSC) 263
+1 Blasphemous Act (SOC) 238
+1 Blood Crypt (RNA) 245
+1 Bloodchief Ascension (CMM) 139
+1 Bloodstained Mire (MH3) 216
+1 Bojuka Bog (SOC) 363
+1 Chaos Warp (SOC) 239
+1 Choked Estuary (MKC) 254
+1 Command Tower (M3C) 331
+1 Counterspell (MMQ) 69
+1 Cyclonic Rift (CMM) 84
+1 Damnation (2X2) 73
+1 Dark Deal (FRF) 66
+1 Dark Ritual (ITP) 19
+1 Darkslick Shores (OTC) 281
+1 Dimir Signet (FRC) 56
+1 Dragonskull Summit (WHO) 272
+1 Drown in the Loch (CLB) 842
+1 Drowned Catacomb (WHO) 274
+1 Echo of Eons (MH1) 46
+1 Exotic Orchard (FRC) 70
+1 Fate Unraveler (DSC) 141
+1 Feed the Swarm (TDC) 180
+1 Fellwar Stone (FRC) 57
+1 Fevered Visions (SOI) 244
+1 Fiery Islet (MH1) 238
+1 Forced Fruition (WOT) 18
+1 Frostboil Snarl (SOC) 374
+1 Galvanic Iteration (INR) 236
+1 Ghyrson Starn, Kelermorph (40K) 124
+1 Harmonic Prodigy (SOC) 123
+1 Hidden Lair (MSH) 269
+1 Infernal Grasp (SOC) 216
+1 Island (BLB) 268
+1 Island (DSK) 279
+1 Izzet Signet (FRC) 58
+1 Jace's Archivist (C15) 95
+1 Kederekt Parasite (DSC) 144
+1 Kess, Dissident Mage (NCC) 344
+1 Khorvath's Fury (BBD) 59
+1 Kuja, Genome Sorcerer (FIN) 232
+1 Lightning Greaves (SOC) 350
+1 Liliana's Caress (M11) 103
+1 Luxury Suite (CLB) 355
+1 Magus of the Wheel (CMM) 241
+1 Megrim (8ED) 143
+1 Mikokoro, Center of the Sea (DMC) 217
+1 Morphic Pool (CLB) 357
+2 Mountain (WOE) 273
+1 Negate (ZNR) 71 *F*
+1 Nightscape Familiar (DMR) 94
+1 Phyrexian Tyranny (2X2) 262
+1 Polluted Delta (MH3) 224
+1 Propaganda (FIC) 268
+1 Psychosis Crawler (BLC) 282
+1 Rakdos Signet (FRC) 60
+1 Razorkin Needlehead (DSK) 153
+1 Reforge the Soul (INR) 167
+1 Scalding Tarn (MH2) 254
+1 Scorched Geyser (SOC) 54
+1 Scrawling Crawler (FDN) 354
+1 Sheoldred, the Apocalypse (DMU) 107
+1 Shivan Reef (FRC) 83
+1 Sigil of Sleep (DDI) 25
+1 Smoldering Marsh (ECC) 168
+1 Sol Ring (M3C) 305
+1 Spirebluff Canal (OTJ) 270
+1 Spiteful Visions (DSC) 233
+1 Steam Vents (GRN) 257
+1 Stormfist Crusader (DSC) 234
+1 Sulfur Falls (FRC) 84
+1 Sulfurous Springs (FRC) 85
+1 Sunken Hollow (TMC) 76
+1 Swamp (WOE) 271
+1 Swamp (LCI) 398
+1 Swamp (MKM) 282
+1 Swiftfoot Boots (TDC) 328
+1 Talisman of Creativity (FRC) 61
+1 Talisman of Dominance (FRC) 62
+1 Talisman of Indulgence (FRC) 63
+1 Teferi's Puzzle Box (SLD) 368 *F*
+1 Terminate (2X2) 284
+1 Thought Vessel (DSC) 256
+1 Time Spiral (USG) 103
+1 Toxic Deluge (MH3) 277
+1 Training Center (CMM) 434
+1 Twincast (M10) 78
+1 Underground River (LTC) 342
+1 Underworld Dreams (THB) 121
+1 Waste Not (C16) 117
+1 Watery Grave (GRN) 259
+1 Wheel and Deal (ONS) 121
+1 Whispering Madness (C16) 229
+1 Windfall (OTC) 123
+1 Winds of Change (POR) 156
+
+// SIDEBOARD
+1 Incendiary Command (C13) 113
+1 Library of Leng (5ED) 387
+1 Ob Nixilis, the Hate-Twisted (WAR) 100
+1 The Locust God (MOC) 335
+1 Whirlpool Warrior (PCA) 29
