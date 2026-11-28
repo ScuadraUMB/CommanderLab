@@ -1,8 +1,9 @@
 // Yawgmoth, Thran Physician: card definitions and AI, ported from decks/yawgmoth/cards.py and plan.py.
 (() => {
-  const { CARDS, LANDS, card, land, PLANS, removeOne, inc, defaultBlocks } = CL;
+  const { CARDS, LANDS, card, land, PLANS, removeOne, inc, defaultBlocks, newOC } = CL;
   const Y = 'Yawgmoth, Thran Physician';
   const B = ['B'];
+  const MIK = 'Mikaeus, the Unhallowed', PIT = 'Treacherous Pit-Dweller';
 
   // ---------------------------------------------------------------- cards
   card(Y, '2BB', 'C', { pt: [2, 4], sub: ['Human', 'Cleric'], threat: 10, role: 'commander', val: 10, key: true });
@@ -116,7 +117,7 @@
   card('Village Rites', 'B', 'I', { role: 'draw', val: 2, spell: (g, o) => { const p = g.perms.find((q) => q.uid === o.sac); if (p) { g.sac(p); g.draw(2); } } });
   card('Undying Evil', 'B', 'I', { role: 'protect', val: 2, spell: (g, o) => { const p = g.perms.find((q) => q.uid === o.target); if (p && !p.tkw.includes('undying')) p.tkw.push('undying'); } });
   function bestGyCreature(g, maxMv = 99) {
-    const cs = [...new Set(g.gy)].sort().filter((c) => isCre(c) && CARDS[c].mv <= maxMv);
+    const cs = [...new Set(g.gy)].sort().filter((c) => isCre(c) && CARDS[c].mv <= maxMv && c !== PIT);
     if (!cs.length) return null;
     const v = (c) => CARDS[c].val + (CARDS[c].etb ? 1.5 : 0);
     return cs.reduce((a, b) => (v(b) > v(a) ? b : a));
@@ -127,7 +128,7 @@
   const AG = "Agadeem's Awakening // Agadeem, the Undercrypt";
   card(AG, 'XBBB', 'S', { role: 'recursion', val: 3,
     spell: (g, o) => { const x = o.x || 0, taken = new Set();
-      const cs = [...new Set(g.gy)].filter((c) => isCre(c) && CARDS[c].mv <= x).sort((a, b) => CARDS[b].val - CARDS[a].val || (a < b ? -1 : 1));
+      const cs = [...new Set(g.gy)].filter((c) => isCre(c) && CARDS[c].mv <= x && c !== PIT).sort((a, b) => CARDS[b].val - CARDS[a].val || (a < b ? -1 : 1));
       for (const c of cs) if (!taken.has(CARDS[c].mv)) { taken.add(CARDS[c].mv); g.fromGy(c); } } });
   card('Dark Ritual', 'B', 'I', { role: 'ritual', val: 1 });
   card('Sol Ring', '1', 'A', { colors: [], threat: 2, role: 'rock', val: 3, mana: 'CC' });
@@ -137,6 +138,29 @@
   card('Charcoal Diamond', '2', 'A', { kw: ['etb_tapped'], colors: [], threat: 1, role: 'rock', val: 2, mana: 'B' });
   card('Jet Medallion', '2', 'A', { colors: [], threat: 1, role: 'rock', val: 2, reduce: (g, q, d) => (d.colors.has('B') && d.g > 0 ? 1 : 0) });
   card('Lightning Greaves', '2', 'A', { colors: [], threat: 1, role: 'equip', val: 2 });
+
+  // candidates bought 28 Nov (see experiments/yawgmoth/swaps.py)
+  const nonHumanOther = (g, q, p) => p.uid !== q.uid && CARDS[p.name].types.has('C') && !g.isType(p, 'Human');
+  card(MIK, '3BB', 'C', { pt: [5, 5], sub: ['Zombie', 'Cleric'], threat: 8, role: 'engine', val: 6, key: true,
+    buff: (g, q, p) => (nonHumanOther(g, q, p) ? [1, 1] : [0, 0]), grant: (g, q, p) => (nonHumanOther(g, q, p) ? ['undying'] : []) });
+  card('Endrek Sahr, Master Breeder', '4B', 'C', { pt: [2, 2], sub: ['Human', 'Wizard'], threat: 5, role: 'fodder', val: 3,
+    on_cast: (g, q, name) => { const d = CARDS[name]; if (d && d.types.has('C') && g.perms.includes(q)) {
+      g.token('Thrull Token', d.mv); if (g.mine('Thrull Token').length >= 7 && g.perms.includes(q)) { g.sac(q); g.L('Endrek Sahr was sacrificed (seven Thrulls).'); } } } });
+  card('Thrull Token', '0', 'C', { pt: [1, 1], sub: ['Thrull'], colors: B, role: 'token', val: 0.15 });
+  card('Jadar, Ghoulcaller of Nephalia', '1B', 'C', { pt: [1, 1], sub: ['Human', 'Wizard'], threat: 3, role: 'fodder', val: 3,
+    on_my_end: (g) => { if (!g.has('Decayed Zombie Token')) g.token('Decayed Zombie Token'); } });
+  card('Decayed Zombie Token', '0', 'C', { pt: [2, 2], kw: ['cant_block', 'decayed'], sub: ['Zombie'], colors: B, role: 'token', val: 0.15 });
+  card('Myr Moonvessel', '1', 'AC', { pt: [1, 1], sub: ['Myr'], colors: [], threat: 1, role: 'fodder', val: 1.5,
+    dies: (g, q, ev) => { if (ev.perm && ev.perm.uid === q.uid) g.pool.push('C'); } });
+  card('Sightless Ghoul', '3B', 'C', { pt: [2, 2], kw: ['undying', 'cant_block'], sub: ['Zombie', 'Soldier'], threat: 2, role: 'fodder', val: 2 });
+  card(PIT, 'BB', 'C', { pt: [4, 3], kw: ['undying'], sub: ['Demon'], threat: 3, role: 'beater', val: 2.5,
+    etb: (g, p) => { if (!g.flags.from_gy || !g.living().length) return;
+      const i = g.living().reduce((a, b) => { const ka = [g.opps[a].cr.length, -g.opps[a].life], kb = [g.opps[b].cr.length, -g.opps[b].life]; return kb[0] < ka[0] || (kb[0] === ka[0] && kb[1] < ka[1]) ? b : a; });
+      const c = newOC(g.power(p), g.tough(p), {}); c.id = ++g.ocid; c.sick = false; g.leave(p); g.opps[i].cr.push(c);
+      g.L(`Treacherous Pit-Dweller went to opponent ${i + 1}.`); } });
+  card('Diabolic Tutor', '2BB', 'S', { role: 'tutor', val: 4,
+    spell: (g, o) => { const pick = o.pick || (g.plan.tutor_pick ? g.plan.tutor_pick(g) : null);
+      if (pick && g.lib.includes(pick)) { removeOne(g.lib, pick); g.hand.push(pick); g.rng.shuffle(g.lib); g.L(`Diabolic Tutor found ${pick}.`); } } });
   land('Swamp', 'B', 'u', true); land('Takenuma, Abandoned Mire', 'B'); land('Castle Locthwain', 'B', 'castle');
   land('Bojuka Bog', 'B', 'tapped'); land('Blast Zone', 'C'); land('War Room', 'C'); land('Cabal Coffers', 'C', 'u', false, { prio: -2 });
   land(AG, 'B', 'mdfc', false, { prio: -3 });
@@ -151,19 +175,21 @@
 
   // ---------------------------------------------------------------- AI
   const TOKEN_FV = { 'Eldrazi Spawn': 0.1, 'Eldrazi Scion': 0.12, 'Pest Token': 0.12, 'Insect Token': 0.12, 'Rat Token': 0.18,
-    'Human Soldier Token': 0.18, 'Snake Token': 0.22, 'Faerie Token': 0.3, 'Zombie Token': 0.35, 'Shapeshifter Token': 0.6 };
+    'Human Soldier Token': 0.18, 'Snake Token': 0.22, 'Faerie Token': 0.3, 'Zombie Token': 0.35, 'Shapeshifter Token': 0.6,
+    'Thrull Token': 0.15, 'Decayed Zombie Token': 0.12 };
+  const FV_FIXED = { [PIT]: 2.5, 'Myr Moonvessel': 0.3 };
   const RECUR_FV = { 'Reassembling Skeleton': 0.3, Bloodghast: 0.35, 'Nether Traitor': 0.25, 'Carrier Thrall': 0.45 };
   const DRAIN_EACH = ['Zulaport Cutthroat', 'Bastion of Remembrance', 'Vindictive Vampire', 'The Meathook Massacre', 'Syr Konrad, the Grim'];
   const DRAIN_ONE = ['Blood Artist', 'Falkenrath Noble'];
-  const UNDYING = ['Butcher Ghoul', 'Evernight Shade', "Geralf's Messenger"];
-  const hasUndying = (p) => (CARDS[p.name].kw.has('undying') || p.tkw.includes('undying'));
+  const UNDYING = ['Butcher Ghoul', 'Evernight Shade', "Geralf's Messenger", 'Sightless Ghoul'];
   const minBy = (arr, f) => arr.reduce((a, b) => (f(b) < f(a) ? b : a));
   const maxBy = (arr, f) => arr.reduce((a, b) => (f(b) > f(a) ? b : a));
 
   function fodderValue(g, p) {
     if (p.name === Y) return 99;
     if (p.token) { let v = TOKEN_FV[p.name] ?? 0.3; if (p.name === 'Snake Token' && g.has('Ophiomancer')) v = 0.1; return v; }
-    if (hasUndying(p) && p.plus === 0) return p.name === "Geralf's Messenger" ? 0.05 : 0.1;
+    if (p.name in FV_FIXED) return FV_FIXED[p.name];
+    if (g.hasUndying(p)) return p.name === "Geralf's Messenger" ? 0.05 : 0.1;
     if (p.name in RECUR_FV) return RECUR_FV[p.name];
     return CARDS[p.name].val;
   }
@@ -179,7 +205,7 @@
     }
     if (mine && p) {
       if (p.name === 'Kokusho, the Evening Star') v += 5 * k;
-      if (hasUndying(p) && p.plus === 0 && !p.token) {
+      if (g.hasUndying(p) && !p.token && p.name !== PIT) {
         if (p.name === "Geralf's Messenger") v += 2;
         if (g.has('Ayara, First of Locthwain') && CARDS[p.name].colors.has('B')) v += k;
       }
@@ -206,11 +232,11 @@
   }
   function chooseTarget(g, fod) {
     const mine = g.creatures().filter((p) => p !== fod && p.name !== Y);
-    for (const p of mine) if (p.plus > 0 && hasUndying(p) && !p.token) return ['me', p];
+    for (const p of mine) if (p.plus > 0 && g.kws(p).has('undying') && !p.token && p.name !== PIT) return ['me', p];
     const killable = g.oppCreatures().filter(([, c]) => g.otough(c) - c.dmg <= 1);
     const ov = ([, c]) => g.opower(c) + 2 * c.fly;
     if (killable.length) return ['opp', maxBy(killable, ov)];
-    if (drainPerDeath(g, null) > 0) for (const p of mine) if (p.plus === 0 && CARDS[p.name].kw.has('undying') && g.tough(p) === 1 && !p.token) return ['me', p];
+    if (drainPerDeath(g, null) > 0) for (const p of mine) if (p.plus === 0 && g.kws(p).has('undying') && g.tough(p) === 1 && !p.token && p.name !== PIT) return ['me', p];
     const opp = g.oppCreatures();
     if (opp.length) return ['opp', maxBy(opp, ov)];
     if (g.has('Nest of Scarabs')) {
@@ -221,7 +247,7 @@
   }
   function isFree(g, fod, tgt) {
     if (fod.token && g.has('Nest of Scarabs') && tgt) return true;
-    const und = hasUndying(fod) && fod.plus === 0 && !fod.token;
+    const und = g.hasUndying(fod) && !fod.token && fod.name !== PIT;
     return !!(und && tgt && tgt[0] === 'me' && tgt[1].plus > 0);
   }
   function lethalAvailable(g) {
@@ -290,18 +316,34 @@
   const myBoardValue = (g) => g.creatures().filter((p) => !p.token && fodderValue(g, p) > 0.5).reduce((s, p) => s + CARDS[p.name].val, 0);
   const oppPower = (g) => g.oppCreatures().reduce((s, [, c]) => s + Math.max(0, g.opower(c)), 0);
   const hasFodder = (g) => g.creatures().some((p) => p.name !== Y);
+  const loops = (g, n, mik) => { const d = CARDS[n]; if ([Y, PIT, MIK].includes(n) || !d.types.has('C')) return false;
+    return d.kw.has('undying') || (mik && !d.sub.has('Human') && !d.kw.has('changeling')); };
   function comboBonus(g, n) {
-    if (![...UNDYING, 'Pawn of Ulamog', ...DRAIN_EACH, ...DRAIN_ONE].includes(n)) return 0;
-    if (!(g.has(Y) || g.cmd_zone)) return 0;
-    let und = g.creatures().filter((p) => UNDYING.includes(p.name)).length;
+    const mik = g.has(MIK) || n === MIK;
+    const relevant = [...UNDYING, 'Pawn of Ulamog', MIK, ...DRAIN_EACH, ...DRAIN_ONE].includes(n) || (mik && loops(g, n, true));
+    if (!relevant || !(g.has(Y) || g.cmd_zone)) return 0;
+    let und = g.creatures().filter((p) => !p.token && loops(g, p.name, mik)).length;
     let pawn = g.has('Pawn of Ulamog');
     let drain = [...DRAIN_EACH, ...DRAIN_ONE].some((d) => g.has(d));
-    if (UNDYING.includes(n)) und++; else if (n === 'Pawn of Ulamog') pawn = true; else drain = true;
+    if (n === 'Pawn of Ulamog') pawn = true; else if ([...DRAIN_EACH, ...DRAIN_ONE].includes(n)) drain = true;
+    if (n !== MIK && loops(g, n, mik)) und++;
     const loop = und >= 2 || (pawn && und >= 1);
     if (loop && drain) return g.has(Y) ? 6 : 3;
+    if (n === MIK) return g.has(Y) ? 2.5 : 1.2;
     if (UNDYING.includes(n) || n === 'Pawn of Ulamog') return g.has(Y) ? 1.5 : 0.8;
     return 0;
   }
+  function tutorScores(g) {
+    const out = [];
+    for (const n of [...new Set(g.lib)].sort()) {
+      if (!CARDS[n] || n === 'BLANK' || g.isLand(n)) continue;
+      const d = CARDS[n];
+      if (['removal', 'wipe'].includes(d.role) || ['Diabolic Tutor', 'Dark Ritual', 'Undying Evil'].includes(n)) continue;
+      out.push([score(g, n) + comboBonus(g, n) * 0.5 - 0.2 * Math.max(0, d.mv - 4), n]);
+    }
+    return out.sort((a, b) => b[0] - a[0] || (a[1] < b[1] ? -1 : 1));
+  }
+  const tutorPick = (g) => { const t = tutorScores(g); return t.length ? t[0][1] : null; };
   function score(g, n) {
     const d = CARDS[n], r = d.role;
     let base = d.val - 0.15 * d.mv;
@@ -309,6 +351,7 @@
     if (r === 'removal' && !d.types.has('C')) return oppThreatTarget(g) >= 4 ? 5.5 : -1;
     if (r === 'removal') { const thr = oppThreatTarget(g); if (n === 'Shriekmaw') return thr >= 3 ? 5 : -1; return base + (thr >= 3 ? 2.5 : 0); }
     if (r === 'wipe') { if (oppPower(g) >= 14 && myBoardValue(g) <= 8) return 6; if (g.life <= 15 && oppPower(g) >= 8) return 6; return -1; }
+    if (n === 'Diabolic Tutor') return g.lib.length > 15 ? 4.5 : -1;
     if (n === "Night's Whisper") return g.hand.length <= 5 && g.life > 10 ? 4 : -1;
     if (n === 'Village Rites') { const f = chooseFodder(g); return f && fodderValue(g, f) <= 0.5 && g.hand.length <= 5 ? 4 : -1; }
     if (n === 'Animate Dead' || n === 'Necromancy') { const b = bestGyCreature(g); return b && CARDS[b].val >= 3 ? 5.5 : -1; }
@@ -507,7 +550,8 @@
     }
     return [i, att];
   }
-  function combat(g) { const [i, att] = aiAttackers(g); if (i !== null) g.myAttack(att, i); }
+  const decayedSac = (g, att) => { for (const p of att) if (CARDS[p.name].kw.has('decayed') && g.perms.includes(p)) g.sac(p); };
+  function combat(g) { const [i, att] = aiAttackers(g); if (i !== null) { g.myAttack(att, i); decayedSac(g, att); } }
   function respondRemoval(g, tgt) {
     if (CARDS[tgt.name].types.has('C') && tgt.name !== Y && outlet(g)) {
       const how = outlet(g);
@@ -544,10 +588,11 @@
     name: 'yawgmoth', cmd: Y,
     start_main_human: (g) => { if (g.has('Black Market Connections') && g.flags.bmc_done !== g.round) g.flags.bmc_pending = g.round; }, fodder_value: fodderValue, protected: isProtected, main, combat, respond_removal: respondRemoval,
     respond_wipe: respondWipe, opp_end_step: oppEndStep, blocks: (g, atk) => defaultBlocks(g, atk),
+    tutor_pick: tutorPick,
     attack_options: (g) => g.creatures().some((p) => p.name !== Y && canAttack(g, p)),
     // used by the human controls
     lib: { Y, AG, outlet, chooseFodder, chooseTarget, sacOnce, yawgLoop, fodderValue, castable, meathookX, bestGyCreature, coffers,
       blackMarket, liliana, clampTargets, equipClamp, witchTargets, witchActivate, skeletonReturn, reclaim, castleDraw, warRoom,
-      aiAttackers, canAttack, respondRemoval, respondWipe, oppEndStep, bestOpp, score, devotion },
+      aiAttackers, canAttack, decayedSac, tutorScores, MIK, respondRemoval, respondWipe, oppEndStep, bestOpp, score, devotion },
   };
 })();

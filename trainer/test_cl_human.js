@@ -1,7 +1,7 @@
 // Random human play must never crash; "always pick the AI option" must reproduce AI-quality results;
 // a rollout from any decision point must work.
 const { CL, CL_DECKS, CLH } = require('./load_cl.js');
-const D = CL_DECKS.yawgmoth;
+const D = CL_DECKS[process.env.DECK || 'yawgmoth'];
 function play(seed, mode, pick) {
   const g = new CL.Game(D.main, D.cmd, { mode }, seed, CL.PLANS.yawgmoth, { manual: true });
   g.start(); let n = 0;

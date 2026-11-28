@@ -7,7 +7,7 @@ const CLUI = (() => {
     { name: 'Inaccuracy', cls: 'inac' }, { name: 'Mistake', cls: 'mist' }, { name: 'Blunder', cls: 'blun' }];
   const CUT = { goldfish: [0.08, 0.2, 0.4, 0.8, 1.6], archenemy: [1.5, 3, 6, 12, 24] };
   const TAU = { goldfish: 0.7, archenemy: 10 };
-  const DECKS = { yawgmoth: { title: 'Yawgmoth', plan: 'yawgmoth' } };
+  const DECKS = { yawgmoth: { title: 'Yawgmoth', plan: 'yawgmoth' }, yawgmoth_swaps: { title: 'Yawgmoth (swap list)', plan: 'yawgmoth' } };
   const KEY = 'commander-lab-trainer';
   const tick = () => new Promise((r) => setTimeout(r, 0));
   const $ = (id) => document.getElementById(id);

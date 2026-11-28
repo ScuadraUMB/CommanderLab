@@ -384,7 +384,8 @@ CARDS['Necromancy']['types'] = {'S'}; CARDS['Necromancy']['spell'] = _reanimate
 
 
 def best_gy_creature(g, max_mv=99):
-    cs = [c for c in sorted(set(g.gy)) if c in CARDS and 'C' in CARDS[c]['types'] and CARDS[c]['mv'] <= max_mv]
+    cs = [c for c in sorted(set(g.gy)) if c in CARDS and 'C' in CARDS[c]['types'] and CARDS[c]['mv'] <= max_mv
+          and c != 'Treacherous Pit-Dweller']   # would go straight to an opponent
     if not cs:
         return None
     return max(cs, key=lambda c: CARDS[c]['val'] + (1.5 if CARDS[c].get('etb') else 0))
@@ -392,7 +393,8 @@ def best_gy_creature(g, max_mv=99):
 
 def _agadeem(g, x=0, **kw):  # return creature cards with different mana values X or less
     taken = set()
-    cs = sorted([c for c in sorted(set(g.gy)) if c in CARDS and 'C' in CARDS[c]['types'] and CARDS[c]['mv'] <= x],
+    cs = sorted([c for c in sorted(set(g.gy)) if c in CARDS and 'C' in CARDS[c]['types'] and CARDS[c]['mv'] <= x
+                 and c != 'Treacherous Pit-Dweller'],
                 key=lambda c: -CARDS[c]['val'])
     for c in cs:
         if CARDS[c]['mv'] not in taken:
@@ -422,6 +424,64 @@ land('Blast Zone', 'C')
 land('War Room', 'C')
 land('Cabal Coffers', 'C', prio=-2)
 land("Agadeem's Awakening // Agadeem, the Undercrypt", 'B', etb='mdfc', prio=-3)
+
+
+# ----------------------------------------------------------------- candidates (bought 28 Nov; tested as swaps)
+MIK = 'Mikaeus, the Unhallowed'
+PIT = 'Treacherous Pit-Dweller'
+def _non_human_other(g, q, p):
+    return p is not q and 'C' in p.d['types'] and not g.is_type(p, 'Human')
+# Other non-Human creatures you control get +1/+1 and have undying.
+card(MIK, '3BB', 'C', pt=(5, 5), sub={'Zombie', 'Cleric'}, threat=8, role='engine', val=6, key=True,
+     buff=lambda g, q, p: (1, 1) if _non_human_other(g, q, p) else (0, 0),
+     grant=lambda g, q, p: {'undying'} if _non_human_other(g, q, p) else set())
+
+# Whenever you cast a creature spell, create X 1/1 Thrulls (X = its mana value). 7+ Thrulls: sacrifice Endrek.
+def _endrek(g, q, name):
+    d = CARDS.get(name)
+    if d and 'C' in d['types'] and q in g.perms:
+        g.token('Thrull Token', d['mv'])
+        if sum(1 for p in g.creatures() if p.name == 'Thrull Token') >= 7 and q in g.perms:
+            g.sac(q)
+card('Endrek Sahr, Master Breeder', '4B', 'C', pt=(2, 2), sub={'Human', 'Wizard'}, threat=5, role='fodder', val=3,
+     on_cast=_endrek)
+card('Thrull Token', '0', 'C', pt=(1, 1), sub={'Thrull'}, colors=B, role='token', val=0.15)
+
+# At the beginning of your end step, if you control no decayed creatures, create a 2/2 decayed Zombie.
+def _jadar(g, q):
+    if not g.has('Decayed Zombie Token'):
+        g.token('Decayed Zombie Token')
+card('Jadar, Ghoulcaller of Nephalia', '1B', 'C', pt=(1, 1), sub={'Human', 'Wizard'}, threat=3, role='fodder', val=3,
+     on_my_end=_jadar)
+card('Decayed Zombie Token', '0', 'C', pt=(2, 2), kw={'cant_block', 'decayed'}, sub={'Zombie'}, colors=B, role='token', val=0.15)
+
+# When this dies, add {C}.
+def _moon(g, q, ev):
+    if ev['perm'] is q:
+        g.pool.append('C')
+card('Myr Moonvessel', '1', 'AC', pt=(1, 1), sub={'Myr'}, colors=set(), threat=1, role='fodder', val=1.5, dies=_moon)
+
+card('Sightless Ghoul', '3B', 'C', pt=(2, 2), kw={'undying', 'cant_block'}, sub={'Zombie', 'Soldier'}, threat=2, role='fodder', val=2)
+
+# Undying. When it enters from your graveyard, target opponent gains control of it.
+def _pit(g, p):
+    if g.flags.get('from_gy') and g.living():
+        from engine.core import OC
+        i = min(g.living(), key=lambda j: (len(g.opps[j].cr), -g.opps[j].life))
+        c = OC(g.power(p), g.tough(p)); c.tapped = False
+        g.leave(p)
+        g.opps[i].cr.append(c)
+        g.L('Treacherous Pit-Dweller goes to opponent', i)
+card(PIT, 'BB', 'C', pt=(4, 3), kw={'undying'}, sub={'Demon'}, threat=3, role='beater', val=2.5, etb=_pit)
+
+# Search your library for a card, put it into your hand.
+def _tutor(g, **kw):
+    pick = g.plan.tutor_pick(g) if hasattr(g.plan, 'tutor_pick') else None
+    if pick and pick in g.lib:
+        g.lib.remove(pick); g.hand.append(pick); g.rng.shuffle(g.lib)
+        g.seen.setdefault(pick, g.round)
+        g.L('tutor', pick)
+card('Diabolic Tutor', '2BB', 'S', threat=0, role='tutor', val=4, spell=_tutor)
 
 # ----------------------------------------------------------------- salt
 REAL = {'Sol Ring': 1.5939, 'Arcane Signet': 0.4, 'Fellwar Stone': 0.0, 'Dark Ritual': 0.6474,

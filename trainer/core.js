@@ -118,7 +118,12 @@ const CL = (() => {
     newUid() { return ++this.uid; }
 
     // ------------------------------------------------------------ P/T and keywords
-    kws(p) { const s = new Set(CARDS[p.name].kw); for (const k of p.tkw) s.add(k); for (const k of p.pkw) s.add(k); return s; }
+    kws(p) {
+      const s = new Set(CARDS[p.name].kw); for (const k of p.tkw) s.add(k); for (const k of p.pkw) s.add(k);
+      for (const q of this.perms) { const h = CARDS[q.name].grant; if (h) for (const k of h(this, q, p)) s.add(k); }   // Mikaeus
+      return s;
+    }
+    hasUndying(p, kw) { return (kw || this.kws(p)).has('undying') && p.plus === 0; }
     isType(p, t) { const d = CARDS[p.name]; return d.sub.has(t) || p.xsub.includes(t) || d.kw.has('changeling'); }
     countType(t) { return this.creatures().filter((p) => this.isType(p, t)).length; }
     basePt(p) { const d = CARDS[p.name]; if (d.pt_fn) return d.pt_fn(this, p); return d.pt || [0, 0]; }
@@ -200,8 +205,8 @@ const CL = (() => {
       plist = plist.filter((p) => this.perms.includes(p));
       if (!plist.length) return;
       const before = this.perms.slice();
-      const equipped = {}, lki = {};
-      for (const p of plist) { equipped[p.uid] = before.filter((q) => q.equip === p.uid).map((q) => q.name); lki[p.uid] = [this.power(p), this.tough(p)]; }
+      const equipped = {}, lki = {}, lkw = {};
+      for (const p of plist) { equipped[p.uid] = before.filter((q) => q.equip === p.uid).map((q) => q.name); lki[p.uid] = [this.power(p), this.tough(p)]; lkw[p.uid] = this.kws(p); }
       for (const p of plist) this.leave(p);
       const returners = [];
       for (const p of plist) {
@@ -213,12 +218,12 @@ const CL = (() => {
           for (const q of before) { const h = CARDS[q.name].dies; if (h && (this.perms.includes(q) || plist.includes(q))) h(this, q, ev); }
         }
         if (p.token) continue;
-        const und = (d.kw.has('undying') || p.tkw.includes('undying')) && p.plus === 0;
+        const und = this.hasUndying(p, lkw[p.uid]);
         if (p.name === this.cmd && !und) { this.cmd_zone = true; continue; }
         this.gy.push(p.name);
         if (isc) {
           this.gyEvent('creature_to_gy', p);
-          const per = (d.kw.has('persist') || p.tkw.includes('persist')) && p.minus === 0;
+          const per = lkw[p.uid].has('persist') && p.minus === 0;
           if (und || per) returners.push([p.name, und]);
         }
       }
@@ -227,7 +232,8 @@ const CL = (() => {
         if (this.gy.includes(name)) {
           removeOne(this.gy, name); this.emit('left_gy', name);
           this.L(`${name} returned with ${und ? 'undying' : 'persist'}.`);
-          this.enter(name, { plus: und ? 1 : 0, minus: und ? 0 : 1 });
+          this.flags.from_gy = true;
+          try { this.enter(name, { plus: und ? 1 : 0, minus: und ? 0 : 1 }); } finally { this.flags.from_gy = false; }
         }
       }
       this.sba();
@@ -240,7 +246,8 @@ const CL = (() => {
     fromGy(name, tapped = false) {
       if (!this.gy.includes(name)) return null;
       removeOne(this.gy, name); this.emit('left_gy', name);
-      return this.enter(name, { tapped });
+      this.flags.from_gy = true;
+      try { return this.enter(name, { tapped }); } finally { this.flags.from_gy = false; }
     }
 
     // ------------------------------------------------------------ opponents' creatures
@@ -758,6 +765,6 @@ const CL = (() => {
   }
 
   const PLANS = {};
-  return { CARDS, LANDS, BASE, card, land, Game, RNG, Win, Lose, PLANS, defaultBlocks, removeOne, inc, has };
+  return { CARDS, LANDS, BASE, card, land, Game, RNG, Win, Lose, PLANS, defaultBlocks, removeOne, inc, has, newOC };
 })();
 if (typeof module !== 'undefined') module.exports = CL;

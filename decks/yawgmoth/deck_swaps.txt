@@ -1,0 +1,84 @@
+// Swap list for testing (28 Nov 2026): see results/yawgmoth/swaps.md
+// COMMANDER
+1 Yawgmoth, Thran Physician
+
+// MAINBOARD
+1 Bastion of Remembrance
+1 Blood Artist
+1 Falkenrath Noble
+1 Gray Merchant of Asphodel
+1 Mikaeus, the Unhallowed
+1 Syr Konrad, the Grim
+1 Vindictive Vampire
+1 Zulaport Cutthroat
+1 Ayara, First of Locthwain
+1 Black Market Connections
+1 Gix, Yawgmoth Praetor
+1 Liliana, Dreadhorde General
+1 Diabolic Tutor
+1 Midnight Reaper
+1 Night's Whisper
+1 Phyrexian Arena
+1 Skullclamp
+1 Village Rites
+1 Blast Zone
+1 Bojuka Bog
+1 Cabal Coffers
+1 Castle Locthwain
+29 Swamp
+1 Takenuma, Abandoned Mire
+1 War Room
+1 Deathgreeter
+1 Lightning Greaves
+1 Undying Evil
+1 Endrek Sahr, Master Breeder
+1 Carrier Thrall
+1 Charcoal Diamond
+1 Crypt Ghast
+1 Dark Ritual
+1 Fellwar Stone
+1 Jet Medallion
+1 Mind Stone
+1 Pawn of Ulamog
+1 Pitiless Plunderer
+1 Sol Ring
+1 Agadeem's Awakening // Agadeem, the Undercrypt
+1 Animate Dead
+1 Bloodghast
+1 Butcher Ghoul
+1 Evernight Shade
+1 Geralf's Messenger
+1 Necromancy
+1 Nether Traitor
+1 Phyrexian Reclamation
+1 Reassembling Skeleton
+1 Myr Moonvessel
+1 Damnation
+1 Deadly Rollick
+1 Dictate of Erebos
+1 Feed the Swarm
+1 Grave Pact
+1 Infernal Grasp
+1 Maha, Its Feathers Night
+1 Jadar, Ghoulcaller of Nephalia
+1 Ravenous Chupacabra
+1 Shriekmaw
+1 The Meathook Massacre
+1 Toxic Deluge
+1 Sightless Ghoul
+1 Viscera Seer
+1 Dauthi Voidwalker
+1 Bitterblossom
+1 Blight Mound
+1 Chittering Witch
+1 Kalitas, Traitor of Ghet
+1 Nest of Scarabs
+1 Ophiomancer
+
+// MAYBEBOARD
+1 Kokusho, the Evening Star
+1 Tragic Slip
+1 Massacre Wurm
+1 Arcane Signet
+1 Bitter Triumph
+1 Liliana's Standard Bearer

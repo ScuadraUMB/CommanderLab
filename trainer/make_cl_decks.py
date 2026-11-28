@@ -9,11 +9,12 @@ TOKENS = {
   'Eldrazi Scion': '1/1 Eldrazi Scion token. Sacrifice it: Add {C}.', 'Human Soldier Token': '1/1 white Human Soldier creature token.',
   'Insect Token': '1/1 black Insect creature token.', 'Pest Token': '1/1 black and green Pest token. When it dies, you gain 1 life.',
   'Rat Token': '1/1 black Rat creature token.', 'Snake Token': '1/1 black Snake creature token with deathtouch.',
-  'Faerie Token': '1/1 black Faerie Rogue creature token with flying.', 'Shapeshifter Token': '3/2 colorless Shapeshifter creature token with changeling.',
+  'Faerie Token': '1/1 black Faerie Rogue creature token with flying.', 'Thrull Token': '1/1 black Thrull creature token.',
+  'Decayed Zombie Token': '2/2 black Zombie token with decayed (can\'t block; when it attacks, sacrifice it at end of combat).', 'Shapeshifter Token': '3/2 colorless Shapeshifter creature token with changeling.',
 }
 out = {}
-for deck in ['yawgmoth']:
-    cmd, main, _ = load_deck(os.path.join(os.path.dirname(__file__), f'../decks/{deck}/deck.txt'))
+for deck, f in [('yawgmoth', 'yawgmoth/deck.txt'), ('yawgmoth_swaps', 'yawgmoth/deck_swaps.txt')]:
+    cmd, main, _ = load_deck(os.path.join(os.path.dirname(__file__), f'../decks/{f}'))
     text = dict(TOKENS)
     for n in sorted(set(main + [cmd])):
         c = db.get(n) or db.get(n.split(' // ')[0])

@@ -88,6 +88,11 @@ const CLH = (() => {
       if (lib.castable(g, n, 0, [1, ['B']])) add('c:Shriekmaw:evoke', 'Evoke Shriekmaw for {1}{B} (destroy, then it dies)', n, 'cast', (x) => { x.flags.evoke = true; x.cast(n, { alt: [1, ['B']] }); }, null, [1, ['B']]);
       return;
     }
+    if (n === 'Diabolic Tutor') {
+      const top = lib.tutorScores(g).slice(0, 8).map((t) => t[1]);
+      for (const t of top) cast(`c:${n}:${t}`, `Cast Diabolic Tutor for ${t}`, { pick: t }, [c, p]);
+      return;
+    }
     if (n === 'Deadly Rollick' && g.has(Y)) { cast('c:' + n + ':free', 'Cast Deadly Rollick for free (you control your commander)', { alt: [0, []] }, [0, []]); return; }
     let text = `Cast ${n}`;
     if (d.role === 'removal' && !d.types.has('C')) { const t = lib.bestOpp(g); text += t ? ` on opponent ${t[0] + 1}'s ${oc(t[1])}` : ' (no target)'; if (!t) return; }
@@ -168,7 +173,7 @@ const CLH = (() => {
     if (p.kind === 'main') { mainActions(g, add, Y, lib, p.step); return acts; }
     if (p.kind === 'attack') {
       const [i, att] = lib.aiAttackers(g);
-      if (i !== null && att.length) add('atk:ai', `Attack opponent ${i + 1} with ${att.map(label).join(', ')} (the AI's attack)`, null, 'attack', (x) => { const [ii, aa] = lib.aiAttackers(x); if (ii !== null) x.myAttack(aa, ii); }, null, null, true);
+      if (i !== null && att.length) add('atk:ai', `Attack opponent ${i + 1} with ${att.map(label).join(', ')} (the AI's attack)`, null, 'attack', (x) => { const [ii, aa] = lib.aiAttackers(x); if (ii !== null) { x.myAttack(aa, ii); lib.decayedSac(x, aa); } }, null, null, true);
       add('atk:none', "Don't attack", null, 'attack', () => {}, null, null, true);
       return acts;
     }
@@ -208,7 +213,7 @@ const CLH = (() => {
   function customAttack(g, i, uids) {
     const names = uids.map((u) => byUid(g, u)).filter(Boolean).map(label);
     return { key: `atk:${i}:${uids.join(',')}`, label: uids.length ? `Attack opponent ${i + 1} with ${names.join(', ')}` : "Don't attack", kind: 'attack', ends: true,
-      run: (x) => { const ps = uids.map((u) => byUid(x, u)).filter((q) => q && !q.tapped); if (ps.length) x.myAttack(ps, i); } };
+      run: (x) => { const ps = uids.map((u) => byUid(x, u)).filter((q) => q && !q.tapped); if (ps.length) { x.myAttack(ps, i); x.plan.lib.decayedSac(x, ps); } } };
   }
   function customBlocks(g, blocks) {
     const p = g.pending, parts = [];

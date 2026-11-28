@@ -127,4 +127,44 @@ g = fresh(); g.gy = ['Bloodghast']; g.hand = ['Swamp']
 g.play_land()
 check('Bloodghast returns on landfall', g.has('Bloodghast'))
 
+# ---- candidates (28 Nov)
+from decks.yawgmoth.cards import MIK, PIT
+# Mikaeus: other non-Humans +1/+1 and undying; Humans and Mikaeus himself don't get it
+g = fresh(); m = g.enter(MIK); a = g.enter('Insect Token'); h = g.enter('Zulaport Cutthroat'); r = g.enter('Carrier Thrall')
+check('Mikaeus buffs non-Humans only', g.power(a) == 2 and g.power(h) == 1 and g.power(m) == 5)
+check('Mikaeus grants undying to non-Humans only', 'undying' in g.kws(r) and 'undying' not in g.kws(h) and 'undying' not in g.kws(m))
+g.sac(r)
+check('Mikaeus: nontoken non-Human returns with +1/+1', len(g.mine('Carrier Thrall')) == 1 and g.mine('Carrier Thrall')[0].plus == 1)
+# Yawgmoth + Mikaeus + two non-Humans + a drain card loops to a win
+g = fresh(); g.life = 40
+for n in (Y, MIK, 'Carrier Thrall', 'Blight Mound', 'Zulaport Cutthroat'):
+    g.enter(n)
+try:
+    plan.yawg_loop(g, 'main'); won = False
+except Win:
+    won = True
+check('Yawgmoth + Mikaeus + 2 non-Humans + Zulaport kills the table', won)
+# Pit-Dweller: undying return goes to an opponent
+g = fresh('archenemy'); p = g.enter(PIT); g.sac(p)
+check('Pit-Dweller returns under an opponent\'s control', not g.mine(PIT) and any(c.p == 5 and c.t == 4 for i, c in g.opp_creatures()))
+# Endrek: X Thrulls per creature spell, sacrificed at 7+
+g = fresh(); g.enter('Endrek Sahr, Master Breeder'); g.pool = ['B'] * 10
+g.hand = ['Ravenous Chupacabra', 'Sightless Ghoul']; g.cast('Ravenous Chupacabra')
+check('Endrek: 4 Thrulls for a 4-drop', len(g.mine('Thrull Token')) == 4)
+g.cast('Sightless Ghoul')
+check('Endrek sacrificed at 7+ Thrulls', len(g.mine('Thrull Token')) == 8 and not g.has('Endrek Sahr, Master Breeder'))
+# Jadar: one decayed Zombie at a time; it is sacrificed after attacking
+g = fresh(); g.enter('Jadar, Ghoulcaller of Nephalia'); g.emit('my_end'); g.emit('my_end')
+check('Jadar: one decayed Zombie', len(g.mine('Decayed Zombie Token')) == 1)
+z = g.mine('Decayed Zombie Token')[0]; z.sick = False
+plan.combat(g)
+check('decayed Zombie sacrificed after attacking', not g.mine('Decayed Zombie Token'))
+# Myr Moonvessel adds {C} when it dies
+g = fresh(); g.pool = []; g.sac(g.enter('Myr Moonvessel'))
+check('Myr Moonvessel adds C', g.pool == ['C'])
+# Diabolic Tutor finds a card from the library
+g = fresh(); g.lib = ['Swamp'] * 20 + ["Geralf's Messenger", 'Tragic Slip']; g.pool = ['B'] * 4; g.hand = ['Diabolic Tutor']
+g.cast('Diabolic Tutor')
+check('Diabolic Tutor fetches a creature', "Geralf's Messenger" in g.hand)
+
 print('ALL PASS' if not FAILS else f'{len(FAILS)} FAILED')

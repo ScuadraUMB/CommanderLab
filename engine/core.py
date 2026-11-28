@@ -211,7 +211,15 @@ class Game:
 
     # ---------------------------------------------------------- P/T
     def kws(self, p):
-        return p.d['kw'] | p.tkw | p.pkw
+        k = p.d['kw'] | p.tkw | p.pkw
+        for q in self.perms:          # keywords granted by other permanents (Mikaeus: undying)
+            h = CARDS[q.name].get('grant')
+            if h:
+                k = k | h(self, q, p)
+        return k
+
+    def has_undying(self, p, kw=None):
+        return 'undying' in (kw if kw is not None else self.kws(p)) and p.plus == 0
 
     def is_type(self, p, t):
         d = p.d
@@ -378,6 +386,7 @@ class Game:
         board_before = list(self.perms)
         equipped = {p.uid: [q.name for q in board_before if q.equip == p.uid] for p in plist}
         lki = {p.uid: (self.power(p), self.tough(p)) for p in plist}
+        lkw = {p.uid: self.kws(p) for p in plist}     # last-known keywords (granted undying)
         for p in plist:
             self.leave(p)
         returners = []
@@ -395,7 +404,7 @@ class Game:
                         h(self, q, ev)
             if p.token:
                 continue
-            und_now = ('undying' in d['kw'] or 'undying' in p.tkw) and p.plus == 0
+            und_now = self.has_undying(p, lkw[p.uid])
             if p.name == self.cmd and not und_now:
                 self.cmd_zone = True
                 continue
@@ -403,8 +412,8 @@ class Game:
             self.gy.append(p.name)
             if isc:
                 self.gy_event('creature_to_gy', p)
-                und = ('undying' in d['kw'] or 'undying' in p.tkw) and p.plus == 0
-                per = ('persist' in d['kw'] or 'persist' in p.tkw) and p.minus == 0
+                und = self.has_undying(p, lkw[p.uid])
+                per = 'persist' in lkw[p.uid] and p.minus == 0
                 if und or per:
                     returners.append((p.name, und))
         for p in plist:   # tokens also hit the graveyard briefly (Nether Traitor)
@@ -414,7 +423,9 @@ class Game:
             if name in self.gy:
                 self.gy.remove(name)
                 self.emit('left_gy', name)
+                self.flags['from_gy'] = True
                 self.enter(name, plus=1 if und else 0, minus=0 if und else 1)
+                self.flags['from_gy'] = False
         self.sba()
 
     def sac(self, p):
@@ -438,7 +449,11 @@ class Game:
             return None
         self.gy.remove(name)
         self.emit('left_gy', name)
-        return self.enter(name, tapped=tapped)
+        self.flags['from_gy'] = True
+        try:
+            return self.enter(name, tapped=tapped)
+        finally:
+            self.flags['from_gy'] = False
 
     # ---------------------------------------------------------- zones: opponents
     def opp_kill(self, i, clist):

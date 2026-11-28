@@ -8,11 +8,12 @@ so the loop keeps going until the opponents are dead, the library is nearly empt
 or life gets low.
 """
 from engine.core import CARDS, LANDS
-from decks.yawgmoth.cards import Y, best_gy_creature, _best_opp
+from decks.yawgmoth.cards import Y, MIK, PIT, best_gy_creature, _best_opp
 
 TOKEN_FV = {'Eldrazi Spawn': 0.1, 'Eldrazi Scion': 0.12, 'Pest Token': 0.12, 'Insect Token': 0.12,
             'Rat Token': 0.18, 'Human Soldier Token': 0.18, 'Snake Token': 0.22, 'Faerie Token': 0.3,
-            'Zombie Token': 0.35, 'Shapeshifter Token': 0.6}
+            'Zombie Token': 0.35, 'Shapeshifter Token': 0.6, 'Thrull Token': 0.15, 'Decayed Zombie Token': 0.12}
+FV_FIXED = {PIT: 2.5, 'Myr Moonvessel': 0.3}   # Pit-Dweller's undying hands it to an opponent
 RECUR_FV = {'Reassembling Skeleton': 0.3, 'Bloodghast': 0.35, 'Nether Traitor': 0.25, 'Carrier Thrall': 0.45}
 DRAIN_EACH = ('Zulaport Cutthroat', 'Bastion of Remembrance', 'Vindictive Vampire', 'The Meathook Massacre',
               'Syr Konrad, the Grim')
@@ -28,7 +29,9 @@ def fodder_value(g, p):
             v = 0.1
         return v
     d = p.d
-    if ('undying' in d['kw'] or 'undying' in p.tkw) and p.plus == 0:
+    if p.name in FV_FIXED:
+        return FV_FIXED[p.name]
+    if g.has_undying(p):
         return 0.05 if p.name == "Geralf's Messenger" else 0.1
     if p.name in RECUR_FV:
         return RECUR_FV[p.name]
@@ -67,7 +70,7 @@ def drain_per_death(g, p, mine=True):
     if mine and p is not None:
         if p.name == 'Kokusho, the Evening Star':
             v += 5 * k
-        returns = ('undying' in p.d['kw'] or 'undying' in p.tkw) and p.plus == 0 and not p.token
+        returns = g.has_undying(p) and not p.token and p.name != PIT
         if returns:
             if p.name == "Geralf's Messenger":
                 v += 2
@@ -116,7 +119,7 @@ def choose_target(g, fod):
     mine = [p for p in g.creatures() if p is not fod and p.name != Y]
     # 1. reset an undying creature so it can be sacrificed again
     for p in mine:
-        if p.plus > 0 and ('undying' in p.d['kw'] or 'undying' in p.tkw) and not p.token:
+        if p.plus > 0 and 'undying' in g.kws(p) and not p.token and p.name != PIT:
             return ('me', p)
     # 2. kill an opposing creature
     killable = [(i, c) for i, c in g.opp_creatures() if g.otough(c) - c.dmg <= 1]
@@ -126,7 +129,7 @@ def choose_target(g, fod):
     # 3. an undying 1-toughness creature of mine with no +1/+1 counter: dies and returns
     if drain_per_death(g, None) > 0:
         for p in mine:
-            if p.plus == 0 and 'undying' in p.d['kw'] and g.tough(p) == 1 and not p.token:
+            if p.plus == 0 and 'undying' in g.kws(p) and g.tough(p) == 1 and not p.token and p.name != PIT:
                 return ('me', p)
     # 4. shrink the biggest opposing creature
     opp = g.opp_creatures()
@@ -144,7 +147,7 @@ def choose_target(g, fod):
 def is_free(g, fod, tgt):
     if fod.token and g.has('Nest of Scarabs') and tgt is not None:
         return True
-    und = ('undying' in fod.d['kw'] or 'undying' in fod.tkw) and fod.plus == 0 and not fod.token
+    und = g.has_undying(fod) and not fod.token and fod.name != PIT
     if und and tgt is not None and tgt[0] == 'me' and tgt[1].plus > 0:
         return True
     if und and g.has('Nest of Scarabs') and tgt is not None:
@@ -284,6 +287,8 @@ def score(g, n):
         if g.life <= 15 and opp_power(g) >= 8:
             return 6
         return -1
+    if n == 'Diabolic Tutor':
+        return 4.5 if len(g.lib) > 15 else -1
     if n == "Night's Whisper":
         return 4 if len(g.hand) <= 5 and g.life > 10 else -1
     if n == 'Village Rites':
@@ -317,35 +322,58 @@ def score(g, n):
 
 CLAMP_FIRST = False   # tested: equipping before casting lost 0.55 win points (experiments: /tmp/clamp_ab)
 
-UNDYING = ('Butcher Ghoul', 'Evernight Shade', "Geralf's Messenger")
+UNDYING = ('Butcher Ghoul', 'Evernight Shade', "Geralf's Messenger", 'Sightless Ghoul')
+
+
+def _loops(g, p_name, mik):
+    """Would this nontoken creature come back when sacrificed (a loop piece)?"""
+    d = CARDS[p_name]
+    if p_name in (Y, PIT, MIK) or 'C' not in d['types']:
+        return False
+    return 'undying' in d['kw'] or (mik and 'Human' not in d['sub'] and 'changeling' not in d['kw'])
 
 
 def combo_bonus(g, n):
-    """Undying creatures and Pawn of Ulamog are combo pieces with Yawgmoth: Yawgmoth + two undying
-    creatures, or + Pawn + one undying creature, + a drain card loops until the table is dead."""
-    if n not in UNDYING + ('Pawn of Ulamog',) + DRAIN_EACH + DRAIN_ONE:
+    """Combo pieces with Yawgmoth: Yawgmoth + two creatures that return (undying, or any non-Human with
+    Mikaeus out), or + Pawn + one, + a drain card loops until the table is dead."""
+    mik = g.has(MIK) or n == MIK
+    relevant = n in UNDYING + ('Pawn of Ulamog', MIK) + DRAIN_EACH + DRAIN_ONE or (mik and _loops(g, n, True))
+    if not relevant:
         return 0
-    yawg = g.has(Y) or g.cmd_zone
-    if not yawg:
+    if not (g.has(Y) or g.cmd_zone):
         return 0
-    und = sum(1 for p in g.creatures() if p.name in UNDYING and p.plus == 0) + \
-        sum(1 for p in g.creatures() if p.name in UNDYING and p.plus > 0)
+    und = sum(1 for p in g.creatures() if not p.token and _loops(g, p.name, mik))
     pawn = g.has('Pawn of Ulamog')
-    drain = any(g.has(d) for d in ('Zulaport Cutthroat', 'Bastion of Remembrance', 'Vindictive Vampire',
-                                   'The Meathook Massacre', 'Syr Konrad, the Grim', 'Blood Artist',
-                                   'Falkenrath Noble'))
-    if n in UNDYING:
-        und += 1
-    elif n == 'Pawn of Ulamog':
+    drain = any(g.has(d) for d in DRAIN_EACH + DRAIN_ONE)
+    if n == 'Pawn of Ulamog':
         pawn = True
-    else:
+    elif n in DRAIN_EACH + DRAIN_ONE:
         drain = True
+    if n != MIK and _loops(g, n, mik):
+        und += 1
     loop = (und >= 2 or (pawn and und >= 1))
     if loop and drain:
         return 6 if g.has(Y) else 3          # this card completes (or all but completes) the combo
+    if n == MIK:
+        return 2.5 if g.has(Y) else 1.2
     if n in UNDYING or n == 'Pawn of Ulamog':
         return 1.5 if g.has(Y) else 0.8
     return 0
+
+
+def tutor_pick(g):
+    """Diabolic Tutor: the library card the casting AI would most like to have now."""
+    best, bv = None, -99
+    for n in sorted(set(g.lib)):
+        if n not in CARDS or n == 'BLANK' or g.is_land(n):
+            continue
+        d = CARDS[n]
+        if d['role'] in ('removal', 'wipe') or n in ('Diabolic Tutor', 'Dark Ritual', 'Undying Evil'):
+            continue
+        v = score(g, n) + combo_bonus(g, n) * 0.5 - 0.2 * max(0, d['mv'] - 4)
+        if v > bv:
+            best, bv = n, v
+    return best
 
 
 def castable(g, n, x=0, alt=None):
@@ -617,6 +645,9 @@ def combat(g):
         elif fv <= 0.4:
             att.append(p)
     g.my_attack(att, i)
+    for p in att:      # decayed: sacrifice it at end of combat
+        if 'decayed' in p.d['kw'] and p in g.perms:
+            g.sac(p)
 
 
 # ----------------------------------------------------------------- responses
