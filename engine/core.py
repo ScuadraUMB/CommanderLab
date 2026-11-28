@@ -953,6 +953,12 @@ class Game:
             return
         k = len(self.living())
         p = min(0.35, 0.05 + 0.03 * (self.round - self.P['hazard_start'])) * k / 3
+        hb = self.P.get('hazard_board')
+        if hb:
+            # sensitivity option: the chance another player wins scales with the creature power
+            # opponents have on board (hb = typical power per opponent mid-game)
+            pw = sum(max(0, self.opower(c)) for i in self.living() for c in self.opps[i].cr)
+            p *= 0.5 + 0.5 * min(2.0, pw / (hb * max(1, k)))
         if self.rng.random() < p:
             if hasattr(self.plan, 'stop_hazard') and self.plan.stop_hazard(self):
                 return
