@@ -1,0 +1,392 @@
+[
+ {
+  "card": "Sol Ring",
+  "zone": "Main",
+  "salt": 1.5939,
+  "basis": "EDHREC (read 25 Nov 2026)"
+ },
+ {
+  "card": "Toxic Deluge",
+  "zone": "Main",
+  "salt": 0.813,
+  "basis": "EDHREC (read 25 Nov 2026)"
+ },
+ {
+  "card": "Damnation",
+  "zone": "Main",
+  "salt": 0.6577,
+  "basis": "EDHREC (read 25 Nov 2026)"
+ },
+ {
+  "card": "Dark Ritual",
+  "zone": "Main",
+  "salt": 0.6474,
+  "basis": "EDHREC (read 25 Nov 2026)"
+ },
+ {
+  "card": "Lightning Greaves",
+  "zone": "Main",
+  "salt": 0.5296,
+  "basis": "EDHREC (read 25 Nov 2026)"
+ },
+ {
+  "card": "Arcane Signet",
+  "zone": "Main",
+  "salt": 0.4,
+  "basis": "EDHREC (read 25 Nov 2026)"
+ },
+ {
+  "card": "Infernal Grasp",
+  "zone": "Main",
+  "salt": 0.1981,
+  "basis": "EDHREC (read 25 Nov 2026)"
+ },
+ {
+  "card": "Feed the Swarm",
+  "zone": "Main",
+  "salt": 0.186,
+  "basis": "EDHREC (read 25 Nov 2026)"
+ },
+ {
+  "card": "Fellwar Stone",
+  "zone": "Main",
+  "salt": 0.0,
+  "basis": "EDHREC (read 25 Nov 2026)"
+ },
+ {
+  "card": "Dictate of Erebos",
+  "zone": "Main",
+  "salt": 1.8,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Grave Pact",
+  "zone": "Main",
+  "salt": 1.8,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Maha, Its Feathers Night",
+  "zone": "Main",
+  "salt": 1.8,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Yawgmoth, Thran Physician",
+  "zone": "Commander",
+  "salt": 1.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Agadeem's Awakening // Agadeem, the Undercrypt",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Animate Dead",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Ayara, First of Locthwain",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Bastion of Remembrance",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Bitter Triumph",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Bitterblossom",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Black Market Connections",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Blight Mound",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Blood Artist",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Bloodghast",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Butcher Ghoul",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Carrier Thrall",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Charcoal Diamond",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Chittering Witch",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Crypt Ghast",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Dauthi Voidwalker",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Deadly Rollick",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Deathgreeter",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Evernight Shade",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Falkenrath Noble",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Geralf's Messenger",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Gix, Yawgmoth Praetor",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Gray Merchant of Asphodel",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Jet Medallion",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Kalitas, Traitor of Ghet",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Kokusho, the Evening Star",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Liliana's Standard Bearer",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Liliana, Dreadhorde General",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Massacre Wurm",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Midnight Reaper",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Mind Stone",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Necromancy",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Nest of Scarabs",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Nether Traitor",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Night's Whisper",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Ophiomancer",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Pawn of Ulamog",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Phyrexian Arena",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Phyrexian Reclamation",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Pitiless Plunderer",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Ravenous Chupacabra",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Reassembling Skeleton",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Shriekmaw",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Skullclamp",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Syr Konrad, the Grim",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "The Meathook Massacre",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Tragic Slip",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Undying Evil",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Village Rites",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Vindictive Vampire",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Viscera Seer",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Zulaport Cutthroat",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ }
+]

@@ -1,0 +1,388 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.nk { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
+.nk h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.nk h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.nk .lede { font-size: var(--cds-font-size-body); margin: var(--cds-gap-sm) 0 0; max-width: 70ch; line-height: 1.5; }
+.nk .sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-md); max-width: 75ch; line-height: 1.45; }
+.nk .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md); }
+.nk .tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.nk .tile .k { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.nk .tile .v { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin-top: var(--cds-gap-xs); min-height: 1.2em; }
+.nk .tile .w { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin-top: var(--cds-gap-xs); }
+.nk .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.nk .chart { position: relative; width: 100%; }
+.nk .chart svg { display: block; width: 100%; overflow: visible; }
+.nk .chart .tick text, .nk .chart .lab { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+.nk .chart .tick line, .nk .chart .domain { stroke: var(--cds-chart-axis); }
+.nk .chart .grid line { stroke: var(--cds-chart-grid); }
+.nk .chart .grid .domain { display: none; }
+.nk .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 5; }
+.nk .legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-sm); }
+.nk .legend span.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.nk .tw { overflow-x: auto; }
+.nk table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.nk th { text-align: left; color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.nk td { padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
+.nk td.n, .nk th.n { text-align: right; }
+.nk .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-lg); }
+.nk ul.recs { margin: 0; padding-left: 1.2em; line-height: 1.55; }
+.nk details summary { cursor: pointer; color: var(--color-fg-muted); }
+.nk details ul { line-height: 1.5; font-size: var(--cds-font-size-caption); }
+.nk .err { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+</style>
+
+<div class="nk">
+  <header id="top">
+    <h1>Beorn the Fierce: 4,000-game simulation</h1>
+    <p class="lede" data-read lang="en">Goldfished, the deck kills on turn <b data-draw="t-gf-turn" data-source="modes" data-field="mean_win_turn" data-where="mode=goldfish" class="dash-skeleton">—</b> on average. Against a table that aims interaction by your archenemy score, it wins <b data-draw="t-ae-win" data-source="modes" data-field="win" data-where="mode=archenemy" class="dash-skeleton">—</b> of 4-player games, and <b data-draw="t-ae-t7" data-source="modes" data-field="win_t7" data-where="mode=archenemy" class="dash-skeleton">—</b> by turn 7. Combat decides it: Beorn, Lumra and Gigantic Big Bear deal most of the damage, and Unnatural Growth, Craterhoof and Stampede make the fast kills.</p>
+  </header>
+
+  <section id="kpis" class="tiles">
+    <div class="tile"><div class="k">Goldfish average kill turn</div><div class="v dash-skeleton" data-draw="k-gf-turn" data-source="modes" data-field="mean_win_turn" data-where="mode=goldfish">—</div><div class="w">No interaction</div></div>
+    <div class="tile"><div class="k">Goldfish kill by turn 7</div><div class="v dash-skeleton" data-draw="k-gf-t7" data-source="modes" data-field="win_t7" data-where="mode=goldfish">—</div><div class="w">Share of all games</div></div>
+    <div class="tile"><div class="k">Goldfish kill by turn 10</div><div class="v dash-skeleton" data-draw="k-gf-t10" data-source="modes" data-field="win_t10" data-where="mode=goldfish">—</div><div class="w">Share of all games</div></div>
+    <div class="tile"><div class="k">Win rate, archenemy table</div><div class="v dash-skeleton" data-draw="k-ae-win" data-source="modes" data-field="win" data-where="mode=archenemy">—</div><div class="w">Fair share in a 4-pod is 25%</div></div>
+    <div class="tile"><div class="k">Win rate, flat table</div><div class="v dash-skeleton" data-draw="k-fl-win" data-source="modes" data-field="win" data-where="mode=flat">—</div><div class="w">Interaction aimed at random</div></div>
+    <div class="tile"><div class="k">Beorn first resolves</div><div class="v dash-skeleton" data-draw="k-cmd" data-source="modes" data-field="cmd_first_turn" data-where="mode=goldfish">—</div><div class="w">Average turn, goldfish</div></div>
+  </section>
+
+  <section id="curve-sec" class="card">
+    <h2>How fast it wins at each interaction level</h2>
+    <p class="sub">Share of all games won on or before each turn. Flat: each opponent aims removal, counters, wipes and attacks at a random player. Archenemy: the chance they aim at you grows with the total salt of the cards you've cast. The last line doubles all interaction rates.</p>
+    <div class="legend" id="curve-legend">
+      <span><span class="sw" data-sw="0"></span>Goldfish (no interaction)</span>
+      <span><span class="sw" data-sw="1"></span>Flat interaction</span>
+      <span><span class="sw" data-sw="2"></span>Archenemy-scaled</span>
+      <span><span class="sw" data-sw="3"></span>Archenemy, 2x interaction</span>
+    </div>
+    <div class="chart" id="curve-chart" data-draw="curve" data-source="curve" style="min-height:280px"></div>
+    <div class="tw"><table data-source="modes" data-row-key="mode" id="modes-table">
+      <thead><tr><th data-field="label">Mode</th><th class="n" data-field="win">Win</th><th class="n" data-field="win_t6">By T6</th><th class="n" data-field="win_t7">By T7</th><th class="n" data-field="win_t8">By T8</th><th class="n" data-field="win_t10">By T10</th><th class="n" data-field="mean_win_turn">Avg win turn</th><th class="n" data-field="opp_won">Someone else won</th><th class="n" data-field="died">You died</th><th class="n" data-field="decked">Decked</th><th class="n" data-field="cmd_casts">Beorn casts</th></tr></thead>
+      <tbody data-draw="modes-table"></tbody>
+    </table></div>
+  </section>
+
+  <section id="cards-sec" class="card">
+    <h2>Which cards pull their weight</h2>
+    <p class="sub">Each card swapped for a blank, then replayed on the same 4,000 shuffles against the archenemy table. The bar is the win rate the deck loses without the card; the whisker is ±2 standard errors. Bars whose whisker crosses zero are indistinguishable from a blank. Opponents' threats are abstract, so removal and protection score low here. Judge those yourself.</p>
+    <div class="legend" id="cards-legend">
+      <span><span class="sw" style="background:var(--color-ok)"></span>Pulling weight</span>
+      <span><span class="sw" style="background:var(--cds-chart-muted)"></span>Filler (no clear effect)</span>
+      <span><span class="sw" data-sw="0"></span>Interaction (model undervalues)</span>
+      <span><span class="sw" style="background:var(--color-warn)"></span>Draws hate, adds little</span>
+      <span><span class="sw" style="background:var(--color-bad)"></span>Cut</span>
+    </div>
+    <div class="chart" id="cards-chart" data-draw="cards" data-source="cards" style="min-height:900px"></div>
+  </section>
+
+  <section id="fast-sec" class="card">
+    <h2>Which cards make the deck fast</h2>
+    <p class="sub">Same test, scored by goldfish kills on or before turn 7 instead of overall wins. The bar is how many turn-7 kills per 100 games the deck loses without the card; the whisker is ±2 standard errors. Negative bars are cards that slow the deck down.</p>
+    <div class="legend" id="fast-legend">
+      <span><span class="sw" data-sw="0"></span>Speeds the deck up</span>
+      <span><span class="sw" style="background:var(--color-warn)"></span>Slows the deck down</span>
+    </div>
+    <div class="chart" id="fast-chart" data-draw="fast" data-source="cards" style="min-height:900px"></div>
+  </section>
+
+  <section id="cards-table-sec" class="card">
+    <h2>Card detail</h2>
+    <p class="sub">Win points lost without the card in archenemy mode. T7 columns are turn-7 wins lost per 100 games. Goldfish turns slower without it (a loss counts as turn 17). Damage is life the card itself took from opponents per goldfish game, from triggers or combat. Removed is how often opponents killed it per archenemy game.</p>
+    <div class="tw"><table data-source="cards" data-row-key="card" id="cards-table">
+      <thead><tr><th data-field="card">Card</th><th data-field="verdict">Verdict</th><th class="n" data-field="d_win_pts">Win pts (archenemy)</th><th class="n" data-field="se_pts">± s.e.</th><th class="n" data-field="gf_t7_pts">T7 kills (goldfish)</th><th class="n" data-field="ae_t7_pts">T7 wins (archenemy)</th><th class="n" data-field="d_goldfish_turns">Goldfish turns</th><th class="n" data-field="goldfish_dmg_per_game">Damage / game</th><th class="n" data-field="removed_per_game_ae">Removed / game</th><th class="n" data-field="salt">Salt</th></tr></thead>
+      <tbody data-draw="cards-table"></tbody>
+    </table></div>
+  </section>
+
+  <section id="cmd-sec" class="two">
+    <div class="card" id="cmdturn-card">
+      <h2>Win rate by the turn Beorn landed</h2>
+      <p class="sub">Archenemy mode, cast as soon as possible. A late commander also means a weak draw, so this overstates the cost of waiting. Turns with fewer than 30 games are left out.</p>
+      <div class="chart" id="cmdturn-chart" data-draw="cmdturn" data-source="cmdturn" style="min-height:240px"></div>
+    </div>
+    <div class="card" id="dmg-card">
+      <h2>Where the damage comes from</h2>
+      <p class="sub">Average life taken from opponents per game, credited to the card that dealt it: its triggers, or its combat damage.</p>
+      <div class="legend" id="dmg-legend">
+        <span><span class="sw" data-sw="0"></span>Goldfish</span>
+        <span><span class="sw" data-sw="2"></span>Archenemy</span>
+      </div>
+      <div class="chart" id="dmg-chart" data-draw="damage" data-source="damage" style="min-height:420px"></div>
+    </div>
+  </section>
+
+  <section id="salt-sec" class="card">
+    <h2>Salt scores</h2>
+    <p class="sub">The salt each card adds to your archenemy score when cast. Only cards that the Nekusar list shares have real EDHREC scores so far; the rest are placeholders until EDHREC can be read, so treat the archenemy numbers as provisional.</p>
+    <div class="tw"><table data-source="salt" data-row-key="card" id="salt-table">
+      <thead><tr><th data-field="card">Card</th><th data-field="zone">Zone</th><th class="n" data-field="salt">Salt used</th><th data-field="basis">Basis</th></tr></thead>
+      <tbody data-draw="salt-table"></tbody>
+    </table></div>
+  </section>
+
+  <section id="recs" class="card" data-read lang="en">
+    <h2>What to change</h2>
+    <ul class="recs">
+      <li><b>It is at Nekusar's level.</b> Its archenemy and flat win rates are close to what Nekusar scored on the old engine.</li>
+      <li><b>No single card carries it.</b> The deck is redundant: the most valuable card, Unnatural Growth, is worth about 2.5 win points, and most cards are within about 1.</li>
+      <li><b>Speed comes from the finishers and ramp.</b> Craterhoof, Unnatural Growth, The Earth King, Sol Ring and Overwhelming Stampede add the most turn-7 kills.</li>
+      <li><b>Natural Order breaks your no-tutor-Game-Changers rule.</b> It is the only Game Changer in the 99. Green Sun's Zenith, already in the list, is the non-Game Changer alternative.</li>
+      <li><b>Weakest slots:</b> Elemental Bond, Owlbear, Savage Punch, Blinding Fog, Garruk's Uprising and Return of the Wildspeaker score about zero. Krosan Grip and Force of Vigor score zero only because opponents' artifacts and enchantments aren't modelled.</li>
+      <li><b>Earlier Beorn wins more.</b> Games where Beorn lands on turn 3 or 4 win noticeably more often than ones where he lands on turn 6.</li>
+    </ul>
+  </section>
+
+  <details id="notes">
+    <summary>How the simulation works, and what it can't see</summary>
+    <ul data-read lang="en">
+      <li>Four-player pod, 40 life each, random seat, free first mulligan. Your 99 are played card by card by a greedy AI on the shared Commander Lab engine: it plays a land, then casts the best-scoring card it can until nothing is worth casting, and attacks where the attack is safe or lethal.</li>
+      <li>Opponents have real creatures with power, toughness, flying, reach and deathtouch. They block with a simple rule (free kills, chump when an attack is lethal or big, sometimes trade) and attack you when you are their target. Their creatures also die to the rest of the table at a fixed rate. These settings were chosen so the damage you take by turn matches the old Nekusar opponent model.</li>
+      <li>Interaction from turn 2: each opponent has a 30% chance per turn to cast removal, 4% for a board wipe (from turn 4) and 6% to counter each key spell you cast (from turn 3). From turn 6 there's a rising chance someone else wins.</li>
+      <li>Archenemy score is the total salt of every card you've cast. Each opponent aims at you with probability score ÷ (score + other opponents × 0.65 × turn).</li>
+      <li>Blind spots: opponents' artifacts and enchantments aren't modelled, so removal for them has no target, and creature removal has only abstract creatures to aim at. Most salt scores are placeholders. Results within about one standard error of zero are noise.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+window.NK = {
+  pct: d3.format('.1%'),
+  pct0: d3.format('.0%'),
+  tip(box) {
+    const t = document.createElement('div');
+    t.className = 'tip'; t.hidden = true; box.appendChild(t);
+    return {
+      show(ev, text) {
+        t.textContent = text; t.hidden = false;
+        const r = box.getBoundingClientRect();
+        let x = ev.clientX - r.left + 12, y = ev.clientY - r.top + 12;
+        const w = t.offsetWidth;
+        if (x + w > box.clientWidth) x = Math.max(0, ev.clientX - r.left - w - 12);
+        t.style.left = x + 'px'; t.style.top = y + 'px';
+      },
+      hide() { t.hidden = true; }
+    };
+  },
+  fail(el, st) {
+    el.replaceChildren();
+    const p = document.createElement('p');
+    p.className = 'err';
+    p.textContent = st === 'error' ? 'This chart failed to load.' : '';
+    if (st !== 'loading') { el.classList.remove('dash-skeleton'); el.appendChild(p); }
+    else el.textContent = '—';
+  },
+  verdictColor(v) {
+    return ({'Pulling weight': 'var(--color-ok)', 'Filler (no clear effect)': 'var(--cds-chart-muted)',
+      'Interaction (model undervalues)': dash.colors[0], 'Draws hate, adds little': 'var(--color-warn)',
+      'Cut': 'var(--color-bad)'})[v] || 'var(--cds-chart-muted)';
+  },
+  shortName(s) { return s.split(' // ')[0].split(',')[0]; },
+  modeOrder: ['Goldfish (no interaction)', 'Flat interaction', 'Archenemy-scaled', 'Archenemy, 2x interaction']
+};
+dash.onData(() => {
+  document.querySelectorAll('[data-sw]').forEach((s) => { s.style.background = dash.colors[+s.dataset.sw]; });
+});
+</script>
+
+<script>
+function single(name, mode, field, fmt) {
+  dash.draw(name, (el) => {
+    const d = dash.data('modes');
+    if (d.status !== 'ok') { el.textContent = '—'; if (d.status !== 'loading') el.classList.remove('dash-skeleton'); return; }
+    const r = d.data.find((x) => x.mode === mode);
+    el.classList.remove('dash-skeleton');
+    el.textContent = r && r[field] != null ? fmt(+r[field]) : '—';
+  });
+}
+const t2 = d3.format('.1f');
+single('t-gf-turn', 'goldfish', 'mean_win_turn', t2);
+single('t-ae-win', 'archenemy', 'win', NK.pct0);
+single('t-ae-t7', 'archenemy', 'win_t7', NK.pct0);
+single('k-gf-turn', 'goldfish', 'mean_win_turn', t2);
+single('k-gf-t7', 'goldfish', 'win_t7', NK.pct0);
+single('k-gf-t10', 'goldfish', 'win_t10', NK.pct0);
+single('k-ae-win', 'archenemy', 'win', NK.pct0);
+single('k-fl-win', 'flat', 'win', NK.pct0);
+single('k-cmd', 'goldfish', 'cmd_first_turn', t2);
+
+dash.draw('modes-table', (tb) => {
+  const d = dash.data('modes');
+  tb.replaceChildren();
+  if (d.status !== 'ok') return;
+  for (const r of d.data) {
+    const tr = document.createElement('tr');
+    tr.dataset.key = r.mode;
+    const cells = [r.label, NK.pct(+r.win), NK.pct(+r.win_t6), NK.pct(+r.win_t7), NK.pct(+r.win_t8), NK.pct(+r.win_t10), t2(+r.mean_win_turn), NK.pct(+r.opp_won), NK.pct(+r.died), NK.pct(+r.decked), t2(+r.cmd_casts)];
+    cells.forEach((c, i) => { const td = document.createElement('td'); td.textContent = c; if (i) td.className = 'n'; tr.appendChild(td); });
+    tb.appendChild(tr);
+  }
+});
+</script>
+
+<script>
+dash.draw('curve', (el) => {
+  const d = dash.data('curve');
+  if (d.status !== 'ok') return NK.fail(el, d.status);
+  el.replaceChildren();
+  const W = el.clientWidth, H = 280, m = {t: 10, r: 14, b: 30, l: 40};
+  const rows = d.data.map((r) => ({mode: r.mode, turn: +r.turn, v: +r.win_by_turn}));
+  const x = d3.scaleLinear().domain(d3.extent(rows, (r) => r.turn)).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`)
+    .attr('role', 'img').attr('aria-label', 'Cumulative win rate by turn for each interaction level');
+  svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(''));
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.min(13, Math.floor(W / 45))).tickFormat((t) => 'T' + t));
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(NK.pct0));
+  const groups = d3.group(rows, (r) => r.mode);
+  NK.modeOrder.forEach((mode, i) => {
+    const g = groups.get(mode); if (!g) return;
+    svg.append('path').datum(g).attr('fill', 'none').style('stroke', dash.colors[i]).attr('stroke-width', 2)
+      .attr('d', d3.line().x((r) => x(r.turn)).y((r) => y(r.v)));
+  });
+  const tip = NK.tip(el);
+  const turns = [...new Set(rows.map((r) => r.turn))];
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+    .on('pointermove', (ev) => {
+      const tx = x.invert(d3.pointer(ev)[0]);
+      const t = turns.reduce((a, b) => Math.abs(b - tx) < Math.abs(a - tx) ? b : a);
+      const parts = NK.modeOrder.map((mo) => { const r = rows.find((q) => q.mode === mo && q.turn === t); return r ? `${mo.split(' ')[0]} ${NK.pct0(r.v)}` : ''; });
+      tip.show(ev, `By T${t}: ` + parts.filter(Boolean).join(' · '));
+    }).on('pointerleave', () => tip.hide());
+});
+</script>
+
+<script>
+function valueBars(el, rows, opts) {
+  el.replaceChildren();
+  const W = el.clientWidth, bh = 15, m = {t: 24, r: 12, b: 8};
+  const maxLab = W < 520 ? 22 : 34;
+  const short = (s) => s.length > maxLab ? s.slice(0, maxLab - 1) + '…' : s;
+  const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', opts.label);
+  const probe = svg.append('g'); let lw = 0;
+  rows.forEach((r) => { const t = probe.append('text').attr('class', 'lab').text(short(r.card)); lw = Math.max(lw, t.node().getComputedTextLength()); });
+  probe.remove();
+  m.l = Math.min(lw + 10, W * 0.5);
+  const H = m.t + rows.length * bh + m.b;
+  svg.attr('height', H).attr('viewBox', `0 0 ${W} ${H}`);
+  const lo = d3.min(rows, (r) => r.v - 2 * r.se), hi = d3.max(rows, (r) => r.v + 2 * r.se);
+  const x = d3.scaleLinear().domain([Math.min(lo, -0.5), hi]).nice().range([m.l, W - m.r]);
+  const y = d3.scaleBand().domain(rows.map((r) => r.card)).range([m.t, H - m.b]).padding(0.2);
+  const nt = Math.max(3, Math.floor((W - m.l) / 70));
+  svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${m.t})`).call(d3.axisTop(x).ticks(nt).tickSize(-(H - m.t - m.b)).tickFormat(''));
+  svg.append('g').attr('transform', `translate(0,${m.t})`).call(d3.axisTop(x).ticks(nt).tickFormat(opts.tick));
+  svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)');
+  const tip = NK.tip(el);
+  const g = svg.append('g').selectAll('g').data(rows).join('g');
+  g.append('text').attr('class', 'lab').attr('x', m.l - 6).attr('y', (r) => y(r.card) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((r) => short(r.card));
+  g.append('rect').attr('x', (r) => x(Math.min(0, r.v))).attr('width', (r) => Math.abs(x(r.v) - x(0))).attr('y', (r) => y(r.card)).attr('height', y.bandwidth())
+    .style('fill', opts.color);
+  g.append('line').attr('x1', (r) => x(r.v - 2 * r.se)).attr('x2', (r) => x(r.v + 2 * r.se))
+    .attr('y1', (r) => y(r.card) + y.bandwidth() / 2).attr('y2', (r) => y(r.card) + y.bandwidth() / 2).style('stroke', 'var(--color-fg-muted)');
+  g.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('y', (r) => y(r.card)).attr('height', y.step()).attr('fill', 'transparent')
+    .on('pointermove', (ev, r) => tip.show(ev, opts.tipText(r)))
+    .on('pointerleave', () => tip.hide());
+}
+
+dash.draw('cards', (el) => {
+  const d = dash.data('cards');
+  if (d.status !== 'ok') return NK.fail(el, d.status);
+  const rows = d.data.map((r) => ({card: r.card, verdict: r.verdict, v: +r.d_win_pts, se: +r.se_pts})).sort((a, b) => b.v - a.v);
+  valueBars(el, rows, {label: 'Win percentage points lost when each card is replaced by a blank',
+    tick: (v) => d3.format('+')(v) + ' pt', color: (r) => NK.verdictColor(r.verdict),
+    tipText: (r) => `${r.card}: ${d3.format('+.2f')(r.v)} win pts (±${r.se.toFixed(2)}), ${r.verdict}`});
+});
+
+dash.draw('fast', (el) => {
+  const d = dash.data('cards');
+  if (d.status !== 'ok') return NK.fail(el, d.status);
+  const rows = d.data.map((r) => ({card: r.card, v: +r.gf_t7_pts, se: +r.gf_t7_se})).sort((a, b) => b.v - a.v);
+  valueBars(el, rows, {label: 'Goldfish turn-7 kills per 100 games lost when each card is replaced by a blank',
+    tick: (v) => d3.format('+')(v), color: (r) => r.v >= 0 ? dash.colors[0] : 'var(--color-warn)',
+    tipText: (r) => `${r.card}: ${d3.format('+.2f')(r.v)} turn-7 kills per 100 games (±${r.se.toFixed(2)})`});
+});
+
+dash.draw('cards-table', (tb) => {
+  const d = dash.data('cards');
+  tb.replaceChildren();
+  if (d.status !== 'ok') return;
+  const f2 = d3.format('+.2f'), f3 = d3.format('+.3f');
+  for (const r of d.data) {
+    const tr = document.createElement('tr');
+    tr.dataset.key = r.card;
+    const salt = r.salt == null || r.salt === '' ? '' : (+r.salt).toFixed(2);
+    const cells = [r.card, r.verdict, f2(+r.d_win_pts), (+r.se_pts).toFixed(2), f2(+r.gf_t7_pts), f2(+r.ae_t7_pts), f3(+r.d_goldfish_turns), (+r.goldfish_dmg_per_game).toFixed(1), (+r.removed_per_game_ae).toFixed(3), salt];
+    cells.forEach((c, i) => { const td = document.createElement('td'); td.textContent = c; if (i > 1) td.className = 'n'; tr.appendChild(td); });
+    tb.appendChild(tr);
+  }
+});
+
+dash.draw('salt-table', (tb) => {
+  const d = dash.data('salt');
+  tb.replaceChildren();
+  if (d.status !== 'ok') return;
+  for (const r of d.data) {
+    const tr = document.createElement('tr'); tr.dataset.key = r.card;
+    [r.card, r.zone, (+r.salt).toFixed(2), r.basis].forEach((c, i) => { const td = document.createElement('td'); td.textContent = c; if (i === 2) td.className = 'n'; tr.appendChild(td); });
+    tb.appendChild(tr);
+  }
+});
+</script>
+
+<script>
+function hbars(el, rows, opts) {
+  el.replaceChildren();
+  const W = el.clientWidth, bh = opts.bh || 26, m = {t: 22, r: 44, b: 6};
+  const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', opts.label);
+  const probe = svg.append('g'); let lw = 0;
+  rows.forEach((r) => { const t = probe.append('text').attr('class', 'lab').text(r.name); lw = Math.max(lw, t.node().getComputedTextLength()); });
+  probe.remove();
+  m.l = Math.min(lw + 10, W * 0.55);
+  const H = m.t + rows.length * bh + m.b;
+  svg.attr('height', H).attr('viewBox', `0 0 ${W} ${H}`);
+  const x = d3.scaleLinear().domain(opts.domain).range([m.l, W - m.r]);
+  const y = d3.scaleBand().domain(rows.map((r) => r.name)).range([m.t, H - m.b]).padding(0.25);
+  svg.append('g').attr('transform', `translate(0,${m.t})`).call(d3.axisTop(x).ticks(Math.max(2, Math.floor((W - m.l) / 80))).tickFormat(opts.fmt));
+  const tip = NK.tip(el);
+  const nser = rows[0].vals.length;
+  const sub = d3.scaleBand().domain(d3.range(nser)).range([0, y.bandwidth()]).padding(0.1);
+  const g = svg.append('g').selectAll('g').data(rows).join('g');
+  g.append('text').attr('class', 'lab').attr('x', m.l - 6).attr('y', (r) => y(r.name) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((r) => r.name);
+  rows.forEach((r) => r.vals.forEach((v, i) => {
+    svg.append('rect').attr('x', x(opts.domain[0])).attr('y', y(r.name) + sub(i)).attr('height', sub.bandwidth())
+      .attr('width', Math.max(0, x(v) - x(opts.domain[0]))).style('fill', opts.colors[i]);
+  }));
+  g.append('rect').attr('x', 0).attr('width', W).attr('y', (r) => y(r.name)).attr('height', y.step()).attr('fill', 'transparent')
+    .on('pointermove', (ev, r) => tip.show(ev, r.full + ': ' + r.vals.map((v, i) => (opts.series ? opts.series[i] + ' ' : '') + opts.fmt(v)).join(' · ')))
+    .on('pointerleave', () => tip.hide());
+}
+
+dash.draw('cmdturn', (el) => {
+  const d = dash.data('cmdturn');
+  if (d.status !== 'ok') return NK.fail(el, d.status);
+  el.replaceChildren();
+  const rows = d.data.map((r) => ({t: +r.cmd_turn, v: +r.win, n: +r.games}));
+  const W = el.clientWidth, H = 240, m = {t: 18, r: 8, b: 30, l: 40};
+  const x = d3.scaleBand().domain(rows.map((r) => r.t)).range([m.l, W - m.r]).padding(0.2);
+  const y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('height', H).attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Win rate by the turn the commander first resolved');
+  svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat(''));
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickFormat((t) => 'T' + t));
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(NK.pct0));
+  const tip = NK.tip(el);
+  svg.selectAll('.b').data(rows).join('rect').attr('x', (r) => x(r.t)).attr('width', x.bandwidth()).attr('y', (r) => y(r.v)).attr('height', (r) => y(0) - y(r.v))
+    .style('fill', dash.colors[0])
+    .on('pointermove', (ev, r) => tip.show(ev, `Landed on T${r.t}: ${NK.pct(r.v)} wins (${r.n} games)`)).on('pointerleave', () => tip.hide());
+  if (x.bandwidth() > 22) svg.selectAll('.vl').data(rows).join('text').attr('class', 'lab').attr('text-anchor', 'middle')
+    .attr('x', (r) => x(r.t) + x.bandwidth() / 2).attr('y', (r) => y(r.v) - 4).text((r) => NK.pct0(r.v));
+});
+
+dash.draw('damage', (el) => {
+  const d = dash.data('damage');
+  if (d.status !== 'ok') return NK.fail(el, d.status);
+  const rows = d.data.slice(0, 20).map((r) => ({name: NK.shortName(r.source), full: r.source, vals: [+r.goldfish, +r.archenemy]}));
+  if (!rows.length) return NK.fail(el, 'error');
+  hbars(el, rows, {domain: [0, d3.max(rows, (r) => d3.max(r.vals)) * 1.05], fmt: d3.format('.1f'), colors: [dash.colors[0], dash.colors[2]], series: ['Goldfish', 'Archenemy'], bh: 22, label: 'Average damage per game by source card'});
+});
+</script>

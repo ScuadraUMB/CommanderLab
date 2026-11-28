@@ -1,0 +1,62 @@
+[
+ {
+  "mode": "goldfish",
+  "label": "Goldfish (no interaction)",
+  "win": 0.95825,
+  "win_t6": 0.0205,
+  "win_t7": 0.0615,
+  "win_t8": 0.14125,
+  "win_t10": 0.4955,
+  "mean_win_turn": 10.581789720845292,
+  "opp_won": 0.0,
+  "died": 0.001,
+  "decked": 0.01,
+  "cmd_casts": 1.0,
+  "cmd_first_turn": 3.8435
+ },
+ {
+  "mode": "flat",
+  "label": "Flat interaction",
+  "win": 0.36025,
+  "win_t6": 0.007,
+  "win_t7": 0.0135,
+  "win_t8": 0.03125,
+  "win_t10": 0.1145,
+  "mean_win_turn": 11.5676613462873,
+  "opp_won": 0.59775,
+  "died": 0.01,
+  "decked": 0.01125,
+  "cmd_casts": 2.61775,
+  "cmd_first_turn": 4.187788609543356
+ },
+ {
+  "mode": "archenemy",
+  "label": "Archenemy-scaled",
+  "win": 0.3415,
+  "win_t6": 0.0065,
+  "win_t7": 0.01375,
+  "win_t8": 0.02825,
+  "win_t10": 0.11175,
+  "mean_win_turn": 11.603221083455344,
+  "opp_won": 0.61275,
+  "died": 0.01375,
+  "decked": 0.0075,
+  "cmd_casts": 2.72775,
+  "cmd_first_turn": 4.142126789366054
+ },
+ {
+  "mode": "heavy",
+  "label": "Archenemy, 2x interaction",
+  "win": 0.08575,
+  "win_t6": 0.0015,
+  "win_t7": 0.0045,
+  "win_t8": 0.00925,
+  "win_t10": 0.02175,
+  "mean_win_turn": 12.28862973760933,
+  "opp_won": 0.82325,
+  "died": 0.017,
+  "decked": 0.0055,
+  "cmd_casts": 3.36375,
+  "cmd_first_turn": 4.473487876365574
+ }
+]

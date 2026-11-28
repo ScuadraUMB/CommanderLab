@@ -1,0 +1,374 @@
+[
+ {
+  "card": "Sol Ring",
+  "zone": "Main",
+  "salt": 1.5939,
+  "basis": "EDHREC (read 25 Nov 2026)"
+ },
+ {
+  "card": "Lightning Greaves",
+  "zone": "Main",
+  "salt": 0.5296,
+  "basis": "EDHREC (read 25 Nov 2026)"
+ },
+ {
+  "card": "Arcane Signet",
+  "zone": "Main",
+  "salt": 0.4,
+  "basis": "EDHREC (read 25 Nov 2026)"
+ },
+ {
+  "card": "Beorn the Fierce",
+  "zone": "Commander",
+  "salt": 1.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Adaptive Automaton",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Ashcoat Bear",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Ayula, Queen Among Bears",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Beast Whisperer",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Beast Within",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Beorn's Hospitality",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Beorn, Reluctant Host // Till and Tend",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Birds of Paradise",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Blinding Fog",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Chomping Changeling",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Craterhoof Behemoth",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Dancing from Dark to Dawn",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Delighted Halfling",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Elemental Bond",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Elvish Mystic",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Epic Fight",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Evercoat Ursine",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Fanatic of Rhonas",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Force of Vigor",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Fyndhorn Elves",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Garruk's Uprising",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Gigantic Big Bear",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Goreclaw, Terror of Qal Sisma",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Green Sun's Zenith",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Heroic Intervention",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Krosan Grip",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Little Bear",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Llanowar Elves",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Lumra, Bellow of the Woods",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Masked Vandal",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Metallic Mimic",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Mother Bear",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Natural Order",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Nature's Lore",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Overwhelming Stampede",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Owlbear",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Radagast of Rhosgobel",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Ram Through",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Rampaging Yao Guai",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Rampant Growth",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Realmwalker",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Return of the Wildspeaker",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Rishkar's Expertise",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Ruxa, Patient Professor",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Savage Punch",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Studious First-Year // Rampant Growth",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Sylvan Library",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Tamiyo's Safekeeping",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "The Earth King",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Three Visits",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Trash the Town",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Tyvar's Stand",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Unnatural Growth",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Ursine Monstrosity",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Vastlands Scavenger // Bind to Life",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Veil of Summer",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Werebear",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ },
+ {
+  "card": "Wilson, Refined Grizzly",
+  "zone": "Main",
+  "salt": 0.5,
+  "basis": "Placeholder (no real score yet)"
+ }
+]
