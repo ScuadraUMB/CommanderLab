@@ -1,207 +1,207 @@
 [
  {
-  "source": "Gray Merchant of Asphodel",
-  "goldfish": 11.037,
-  "archenemy": 6.406
+  "source": "Bastion of Remembrance",
+  "goldfish": 10.094,
+  "archenemy": 7.686
  },
  {
   "source": "Ayara, First of Locthwain",
-  "goldfish": 11.188,
-  "archenemy": 6.041
- },
- {
-  "source": "Bastion of Remembrance",
-  "goldfish": 9.677,
-  "archenemy": 7.222
+  "goldfish": 10.835,
+  "archenemy": 6.148
  },
  {
   "source": "Syr Konrad, the Grim",
-  "goldfish": 10.95,
-  "archenemy": 5.418
+  "goldfish": 10.939,
+  "archenemy": 5.857
+ },
+ {
+  "source": "Gray Merchant of Asphodel",
+  "goldfish": 9.931,
+  "archenemy": 6.137
  },
  {
   "source": "The Meathook Massacre",
-  "goldfish": 10.219,
-  "archenemy": 5.259
+  "goldfish": 10.245,
+  "archenemy": 5.47
  },
  {
   "source": "Zulaport Cutthroat",
-  "goldfish": 9.59,
-  "archenemy": 4.824
+  "goldfish": 9.923,
+  "archenemy": 5.06
  },
  {
   "source": "Vindictive Vampire",
-  "goldfish": 9.065,
-  "archenemy": 4.258
+  "goldfish": 9.362,
+  "archenemy": 4.63
  },
  {
   "source": "Geralf's Messenger",
-  "goldfish": 6.154,
-  "archenemy": 3.362
+  "goldfish": 7.621,
+  "archenemy": 4.234
  },
  {
   "source": "Falkenrath Noble",
-  "goldfish": 5.58,
-  "archenemy": 2.896
+  "goldfish": 5.565,
+  "archenemy": 3.018
  },
  {
   "source": "Blood Artist",
-  "goldfish": 5.016,
-  "archenemy": 2.874
- },
- {
-  "source": "Maha, Its Feathers Night",
-  "goldfish": 4.687,
-  "archenemy": 2.148
+  "goldfish": 5.103,
+  "archenemy": 3.108
  },
  {
   "source": "Massacre Wurm",
-  "goldfish": 3.707,
-  "archenemy": 3.068
+  "goldfish": 3.533,
+  "archenemy": 3.047
+ },
+ {
+  "source": "Maha, Its Feathers Night",
+  "goldfish": 4.362,
+  "archenemy": 2.085
  },
  {
   "source": "Kokusho, the Evening Star",
-  "goldfish": 3.154,
-  "archenemy": 2.457
+  "goldfish": 2.946,
+  "archenemy": 2.328
  },
  {
   "source": "Dauthi Voidwalker",
-  "goldfish": 2.558,
-  "archenemy": 1.228
+  "goldfish": 2.417,
+  "archenemy": 1.196
  },
  {
   "source": "Crypt Ghast (extort)",
-  "goldfish": 2.327,
-  "archenemy": 1.14
+  "goldfish": 2.216,
+  "archenemy": 1.108
  },
  {
   "source": "Midnight Reaper",
-  "goldfish": 2.087,
-  "archenemy": 0.581
+  "goldfish": 2.014,
+  "archenemy": 0.574
  },
  {
   "source": "Kalitas, Traitor of Ghet",
-  "goldfish": 1.54,
-  "archenemy": 0.536
+  "goldfish": 1.563,
+  "archenemy": 0.546
  },
  {
   "source": "Gix, Yawgmoth Praetor",
-  "goldfish": 1.047,
-  "archenemy": 0.419
+  "goldfish": 1.036,
+  "archenemy": 0.427
  },
  {
   "source": "Blight Mound",
-  "goldfish": 1.03,
+  "goldfish": 1.016,
+  "archenemy": 0.239
+ },
+ {
+  "source": "Viscera Seer",
+  "goldfish": 0.962,
   "archenemy": 0.243
  },
  {
   "source": "Ophiomancer",
-  "goldfish": 0.848,
-  "archenemy": 0.399
- },
- {
-  "source": "Viscera Seer",
-  "goldfish": 0.991,
-  "archenemy": 0.253
+  "goldfish": 0.758,
+  "archenemy": 0.344
  },
  {
   "source": "Deathgreeter",
-  "goldfish": 0.829,
-  "archenemy": 0.163
- },
- {
-  "source": "Crypt Ghast",
-  "goldfish": 0.742,
-  "archenemy": 0.199
- },
- {
-  "source": "Pawn of Ulamog",
-  "goldfish": 0.693,
-  "archenemy": 0.143
- },
- {
-  "source": "Butcher Ghoul",
-  "goldfish": 0.54,
-  "archenemy": 0.158
- },
- {
-  "source": "Shapeshifter Token",
-  "goldfish": 0.483,
-  "archenemy": 0.185
- },
- {
-  "source": "Chittering Witch",
-  "goldfish": 0.484,
-  "archenemy": 0.152
- },
- {
-  "source": "Ravenous Chupacabra",
-  "goldfish": 0.443,
+  "goldfish": 0.802,
   "archenemy": 0.159
  },
  {
-  "source": "Pitiless Plunderer",
-  "goldfish": 0.385,
+  "source": "Crypt Ghast",
+  "goldfish": 0.754,
+  "archenemy": 0.201
+ },
+ {
+  "source": "Pawn of Ulamog",
+  "goldfish": 0.76,
   "archenemy": 0.148
  },
  {
+  "source": "Butcher Ghoul",
+  "goldfish": 0.538,
+  "archenemy": 0.164
+ },
+ {
+  "source": "Shapeshifter Token",
+  "goldfish": 0.489,
+  "archenemy": 0.191
+ },
+ {
+  "source": "Ravenous Chupacabra",
+  "goldfish": 0.416,
+  "archenemy": 0.16
+ },
+ {
+  "source": "Chittering Witch",
+  "goldfish": 0.424,
+  "archenemy": 0.134
+ },
+ {
+  "source": "Pitiless Plunderer",
+  "goldfish": 0.388,
+  "archenemy": 0.162
+ },
+ {
   "source": "Bloodghast",
-  "goldfish": 0.255,
-  "archenemy": 0.189
+  "goldfish": 0.261,
+  "archenemy": 0.188
  },
  {
   "source": "Faerie Token",
-  "goldfish": 0.237,
-  "archenemy": 0.185
+  "goldfish": 0.234,
+  "archenemy": 0.169
  },
  {
   "source": "Nether Traitor",
-  "goldfish": 0.159,
-  "archenemy": 0.216
- },
- {
-  "source": "Zombie Token",
-  "goldfish": 0.095,
-  "archenemy": 0.177
- },
- {
-  "source": "Carrier Thrall",
-  "goldfish": 0.18,
-  "archenemy": 0.068
+  "goldfish": 0.158,
+  "archenemy": 0.211
  },
  {
   "source": "Evernight Shade",
-  "goldfish": 0.174,
-  "archenemy": 0.059
+  "goldfish": 0.229,
+  "archenemy": 0.069
+ },
+ {
+  "source": "Zombie Token",
+  "goldfish": 0.1,
+  "archenemy": 0.176
+ },
+ {
+  "source": "Carrier Thrall",
+  "goldfish": 0.183,
+  "archenemy": 0.075
  },
  {
   "source": "Liliana's Standard Bearer",
-  "goldfish": 0.131,
-  "archenemy": 0.068
+  "goldfish": 0.119,
+  "archenemy": 0.072
  },
  {
   "source": "Reassembling Skeleton",
-  "goldfish": 0.094,
-  "archenemy": 0.058
+  "goldfish": 0.099,
+  "archenemy": 0.064
  },
  {
   "source": "Shriekmaw",
   "goldfish": 0.0,
-  "archenemy": 0.135
+  "archenemy": 0.133
  },
  {
   "source": "Insect Token",
-  "goldfish": 0.086,
-  "archenemy": 0.047
+  "goldfish": 0.085,
+  "archenemy": 0.046
  },
  {
   "source": "Pest Token",
-  "goldfish": 0.054,
-  "archenemy": 0.074
+  "goldfish": 0.047,
+  "archenemy": 0.062
  },
  {
   "source": "Snake Token",
-  "goldfish": 0.034,
-  "archenemy": 0.072
+  "goldfish": 0.032,
+  "archenemy": 0.064
  }
 ]

@@ -22,62 +22,62 @@
  {
   "mode": "Goldfish (no interaction)",
   "turn": 5,
-  "win_by_turn": 0.00625
+  "win_by_turn": 0.009
  },
  {
   "mode": "Goldfish (no interaction)",
   "turn": 6,
-  "win_by_turn": 0.0205
+  "win_by_turn": 0.034
  },
  {
   "mode": "Goldfish (no interaction)",
   "turn": 7,
-  "win_by_turn": 0.0615
+  "win_by_turn": 0.0895
  },
  {
   "mode": "Goldfish (no interaction)",
   "turn": 8,
-  "win_by_turn": 0.14125
+  "win_by_turn": 0.18975
  },
  {
   "mode": "Goldfish (no interaction)",
   "turn": 9,
-  "win_by_turn": 0.29725
+  "win_by_turn": 0.34725
  },
  {
   "mode": "Goldfish (no interaction)",
   "turn": 10,
-  "win_by_turn": 0.4955
+  "win_by_turn": 0.538
  },
  {
   "mode": "Goldfish (no interaction)",
   "turn": 11,
-  "win_by_turn": 0.67025
+  "win_by_turn": 0.69725
  },
  {
   "mode": "Goldfish (no interaction)",
   "turn": 12,
-  "win_by_turn": 0.78225
+  "win_by_turn": 0.7975
  },
  {
   "mode": "Goldfish (no interaction)",
   "turn": 13,
-  "win_by_turn": 0.8655
+  "win_by_turn": 0.87225
  },
  {
   "mode": "Goldfish (no interaction)",
   "turn": 14,
-  "win_by_turn": 0.91125
+  "win_by_turn": 0.913
  },
  {
   "mode": "Goldfish (no interaction)",
   "turn": 15,
-  "win_by_turn": 0.9395
+  "win_by_turn": 0.93925
  },
  {
   "mode": "Goldfish (no interaction)",
   "turn": 16,
-  "win_by_turn": 0.95825
+  "win_by_turn": 0.957
  },
  {
   "mode": "Flat interaction",
@@ -102,221 +102,221 @@
  {
   "mode": "Flat interaction",
   "turn": 5,
-  "win_by_turn": 0.00275
+  "win_by_turn": 0.00425
  },
  {
   "mode": "Flat interaction",
   "turn": 6,
-  "win_by_turn": 0.007
+  "win_by_turn": 0.01125
  },
  {
   "mode": "Flat interaction",
   "turn": 7,
-  "win_by_turn": 0.0135
+  "win_by_turn": 0.0215
  },
  {
   "mode": "Flat interaction",
   "turn": 8,
+  "win_by_turn": 0.04775
+ },
+ {
+  "mode": "Flat interaction",
+  "turn": 9,
+  "win_by_turn": 0.0875
+ },
+ {
+  "mode": "Flat interaction",
+  "turn": 10,
+  "win_by_turn": 0.14375
+ },
+ {
+  "mode": "Flat interaction",
+  "turn": 11,
+  "win_by_turn": 0.20925
+ },
+ {
+  "mode": "Flat interaction",
+  "turn": 12,
+  "win_by_turn": 0.269
+ },
+ {
+  "mode": "Flat interaction",
+  "turn": 13,
+  "win_by_turn": 0.31575
+ },
+ {
+  "mode": "Flat interaction",
+  "turn": 14,
+  "win_by_turn": 0.3485
+ },
+ {
+  "mode": "Flat interaction",
+  "turn": 15,
+  "win_by_turn": 0.37
+ },
+ {
+  "mode": "Flat interaction",
+  "turn": 16,
+  "win_by_turn": 0.384
+ },
+ {
+  "mode": "Archenemy-scaled",
+  "turn": 1,
+  "win_by_turn": 0.0
+ },
+ {
+  "mode": "Archenemy-scaled",
+  "turn": 2,
+  "win_by_turn": 0.0
+ },
+ {
+  "mode": "Archenemy-scaled",
+  "turn": 3,
+  "win_by_turn": 0.0
+ },
+ {
+  "mode": "Archenemy-scaled",
+  "turn": 4,
+  "win_by_turn": 0.0005
+ },
+ {
+  "mode": "Archenemy-scaled",
+  "turn": 5,
+  "win_by_turn": 0.004
+ },
+ {
+  "mode": "Archenemy-scaled",
+  "turn": 6,
+  "win_by_turn": 0.011
+ },
+ {
+  "mode": "Archenemy-scaled",
+  "turn": 7,
+  "win_by_turn": 0.0225
+ },
+ {
+  "mode": "Archenemy-scaled",
+  "turn": 8,
+  "win_by_turn": 0.04525
+ },
+ {
+  "mode": "Archenemy-scaled",
+  "turn": 9,
+  "win_by_turn": 0.08425
+ },
+ {
+  "mode": "Archenemy-scaled",
+  "turn": 10,
+  "win_by_turn": 0.13975
+ },
+ {
+  "mode": "Archenemy-scaled",
+  "turn": 11,
+  "win_by_turn": 0.19825
+ },
+ {
+  "mode": "Archenemy-scaled",
+  "turn": 12,
+  "win_by_turn": 0.2525
+ },
+ {
+  "mode": "Archenemy-scaled",
+  "turn": 13,
+  "win_by_turn": 0.29475
+ },
+ {
+  "mode": "Archenemy-scaled",
+  "turn": 14,
+  "win_by_turn": 0.33275
+ },
+ {
+  "mode": "Archenemy-scaled",
+  "turn": 15,
+  "win_by_turn": 0.35675
+ },
+ {
+  "mode": "Archenemy-scaled",
+  "turn": 16,
+  "win_by_turn": 0.368
+ },
+ {
+  "mode": "Archenemy, 2x interaction",
+  "turn": 1,
+  "win_by_turn": 0.0
+ },
+ {
+  "mode": "Archenemy, 2x interaction",
+  "turn": 2,
+  "win_by_turn": 0.0
+ },
+ {
+  "mode": "Archenemy, 2x interaction",
+  "turn": 3,
+  "win_by_turn": 0.0
+ },
+ {
+  "mode": "Archenemy, 2x interaction",
+  "turn": 4,
+  "win_by_turn": 0.0
+ },
+ {
+  "mode": "Archenemy, 2x interaction",
+  "turn": 5,
+  "win_by_turn": 0.001
+ },
+ {
+  "mode": "Archenemy, 2x interaction",
+  "turn": 6,
+  "win_by_turn": 0.0025
+ },
+ {
+  "mode": "Archenemy, 2x interaction",
+  "turn": 7,
+  "win_by_turn": 0.0075
+ },
+ {
+  "mode": "Archenemy, 2x interaction",
+  "turn": 8,
+  "win_by_turn": 0.01275
+ },
+ {
+  "mode": "Archenemy, 2x interaction",
+  "turn": 9,
+  "win_by_turn": 0.021
+ },
+ {
+  "mode": "Archenemy, 2x interaction",
+  "turn": 10,
   "win_by_turn": 0.03125
  },
  {
-  "mode": "Flat interaction",
-  "turn": 9,
-  "win_by_turn": 0.061
- },
- {
-  "mode": "Flat interaction",
-  "turn": 10,
-  "win_by_turn": 0.1145
- },
- {
-  "mode": "Flat interaction",
-  "turn": 11,
-  "win_by_turn": 0.17675
- },
- {
-  "mode": "Flat interaction",
-  "turn": 12,
-  "win_by_turn": 0.23925
- },
- {
-  "mode": "Flat interaction",
-  "turn": 13,
-  "win_by_turn": 0.28375
- },
- {
-  "mode": "Flat interaction",
-  "turn": 14,
-  "win_by_turn": 0.32025
- },
- {
-  "mode": "Flat interaction",
-  "turn": 15,
-  "win_by_turn": 0.34625
- },
- {
-  "mode": "Flat interaction",
-  "turn": 16,
-  "win_by_turn": 0.36025
- },
- {
-  "mode": "Archenemy-scaled",
-  "turn": 1,
-  "win_by_turn": 0.0
- },
- {
-  "mode": "Archenemy-scaled",
-  "turn": 2,
-  "win_by_turn": 0.0
- },
- {
-  "mode": "Archenemy-scaled",
-  "turn": 3,
-  "win_by_turn": 0.0
- },
- {
-  "mode": "Archenemy-scaled",
-  "turn": 4,
-  "win_by_turn": 0.0005
- },
- {
-  "mode": "Archenemy-scaled",
-  "turn": 5,
-  "win_by_turn": 0.00275
- },
- {
-  "mode": "Archenemy-scaled",
-  "turn": 6,
-  "win_by_turn": 0.0065
- },
- {
-  "mode": "Archenemy-scaled",
-  "turn": 7,
-  "win_by_turn": 0.01375
- },
- {
-  "mode": "Archenemy-scaled",
-  "turn": 8,
-  "win_by_turn": 0.02825
- },
- {
-  "mode": "Archenemy-scaled",
-  "turn": 9,
-  "win_by_turn": 0.06025
- },
- {
-  "mode": "Archenemy-scaled",
-  "turn": 10,
-  "win_by_turn": 0.11175
- },
- {
-  "mode": "Archenemy-scaled",
-  "turn": 11,
-  "win_by_turn": 0.163
- },
- {
-  "mode": "Archenemy-scaled",
-  "turn": 12,
-  "win_by_turn": 0.2185
- },
- {
-  "mode": "Archenemy-scaled",
-  "turn": 13,
-  "win_by_turn": 0.264
- },
- {
-  "mode": "Archenemy-scaled",
-  "turn": 14,
-  "win_by_turn": 0.3055
- },
- {
-  "mode": "Archenemy-scaled",
-  "turn": 15,
-  "win_by_turn": 0.32675
- },
- {
-  "mode": "Archenemy-scaled",
-  "turn": 16,
-  "win_by_turn": 0.3415
- },
- {
-  "mode": "Archenemy, 2x interaction",
-  "turn": 1,
-  "win_by_turn": 0.0
- },
- {
-  "mode": "Archenemy, 2x interaction",
-  "turn": 2,
-  "win_by_turn": 0.0
- },
- {
-  "mode": "Archenemy, 2x interaction",
-  "turn": 3,
-  "win_by_turn": 0.0
- },
- {
-  "mode": "Archenemy, 2x interaction",
-  "turn": 4,
-  "win_by_turn": 0.0
- },
- {
-  "mode": "Archenemy, 2x interaction",
-  "turn": 5,
-  "win_by_turn": 0.00025
- },
- {
-  "mode": "Archenemy, 2x interaction",
-  "turn": 6,
-  "win_by_turn": 0.0015
- },
- {
-  "mode": "Archenemy, 2x interaction",
-  "turn": 7,
-  "win_by_turn": 0.0045
- },
- {
-  "mode": "Archenemy, 2x interaction",
-  "turn": 8,
-  "win_by_turn": 0.00925
- },
- {
-  "mode": "Archenemy, 2x interaction",
-  "turn": 9,
-  "win_by_turn": 0.0155
- },
- {
-  "mode": "Archenemy, 2x interaction",
-  "turn": 10,
-  "win_by_turn": 0.02175
- },
- {
   "mode": "Archenemy, 2x interaction",
   "turn": 11,
-  "win_by_turn": 0.0295
+  "win_by_turn": 0.04025
  },
  {
   "mode": "Archenemy, 2x interaction",
   "turn": 12,
-  "win_by_turn": 0.04175
+  "win_by_turn": 0.0535
  },
  {
   "mode": "Archenemy, 2x interaction",
   "turn": 13,
-  "win_by_turn": 0.054
+  "win_by_turn": 0.06625
  },
  {
   "mode": "Archenemy, 2x interaction",
   "turn": 14,
-  "win_by_turn": 0.0645
+  "win_by_turn": 0.079
  },
  {
   "mode": "Archenemy, 2x interaction",
   "turn": 15,
-  "win_by_turn": 0.07575
+  "win_by_turn": 0.0905
  },
  {
   "mode": "Archenemy, 2x interaction",
   "turn": 16,
-  "win_by_turn": 0.08575
+  "win_by_turn": 0.09975
  }
 ]

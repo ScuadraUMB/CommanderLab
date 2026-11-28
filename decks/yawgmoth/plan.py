@@ -298,8 +298,14 @@ def score(g, n):
         return 4 if g.died_mine_turn >= 2 else (0.5 if len(g.hand) <= 1 else -1)
     if r in ('payoff',):
         base += 1 if (has_fodder(g) or g.has(Y)) else 0
+    base += combo_bonus(g, n)
     if n == 'Skullclamp':
         base += 1.5
+    if n in ('Grave Pact', 'Dictate of Erebos'):
+        # a payoff for a running sacrifice engine: worth little on an empty board
+        fod = sum(1 for p in g.creatures() if p.name != Y and fodder_value(g, p) <= 1.5)
+        if not (outlet(g) and fod >= 2):
+            return 1.5
     if n == 'Gray Merchant of Asphodel':
         base += 0.25 * sum(CARDS[q.name]['pips'].count('B') for q in g.perms if not q.token)
     if n == 'Massacre Wurm':
@@ -307,6 +313,39 @@ def score(g, n):
     if r == 'equip':
         return 3 if g.has(Y) else 0.5
     return base
+
+
+CLAMP_FIRST = False   # tested: equipping before casting lost 0.55 win points (experiments: /tmp/clamp_ab)
+
+UNDYING = ('Butcher Ghoul', 'Evernight Shade', "Geralf's Messenger")
+
+
+def combo_bonus(g, n):
+    """Undying creatures and Pawn of Ulamog are combo pieces with Yawgmoth: Yawgmoth + two undying
+    creatures, or + Pawn + one undying creature, + a drain card loops until the table is dead."""
+    if n not in UNDYING + ('Pawn of Ulamog',) + DRAIN_EACH + DRAIN_ONE:
+        return 0
+    yawg = g.has(Y) or g.cmd_zone
+    if not yawg:
+        return 0
+    und = sum(1 for p in g.creatures() if p.name in UNDYING and p.plus == 0) + \
+        sum(1 for p in g.creatures() if p.name in UNDYING and p.plus > 0)
+    pawn = g.has('Pawn of Ulamog')
+    drain = any(g.has(d) for d in ('Zulaport Cutthroat', 'Bastion of Remembrance', 'Vindictive Vampire',
+                                   'The Meathook Massacre', 'Syr Konrad, the Grim', 'Blood Artist',
+                                   'Falkenrath Noble'))
+    if n in UNDYING:
+        und += 1
+    elif n == 'Pawn of Ulamog':
+        pawn = True
+    else:
+        drain = True
+    loop = (und >= 2 or (pawn and und >= 1))
+    if loop and drain:
+        return 6 if g.has(Y) else 3          # this card completes (or all but completes) the combo
+    if n in UNDYING or n == 'Pawn of Ulamog':
+        return 1.5 if g.has(Y) else 0.8
+    return 0
 
 
 def castable(g, n, x=0, alt=None):
@@ -475,7 +514,7 @@ def skullclamp(g):
             break
         cs = [p for p in g.creatures() if g.tough(p) == 1 and fodder_value(g, p) <= 0.6
               and p.uid != clamp.equip]
-        if not cs or len(g.lib) < 6:
+        if not cs or len(g.lib) < 15:
             break
         p = min(cs, key=lambda p: fodder_value(g, p))
         g.pay(1, [])
@@ -533,6 +572,8 @@ def main(g, phase):
         greaves(g)
         if lethal_available(g):
             yawg_loop(g, 'lethal')
+        if CLAMP_FIRST and len(g.hand) <= 6 and skullclamp(g):   # 2 cards for 1 mana
+            continue
         if cast_best(g):
             continue
         if skullclamp(g):
