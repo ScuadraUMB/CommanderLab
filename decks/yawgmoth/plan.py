@@ -13,7 +13,7 @@ from decks.yawgmoth.cards import Y, MIK, PIT, best_gy_creature, _best_opp
 TOKEN_FV = {'Eldrazi Spawn': 0.1, 'Eldrazi Scion': 0.12, 'Pest Token': 0.12, 'Insect Token': 0.12,
             'Rat Token': 0.18, 'Human Soldier Token': 0.18, 'Snake Token': 0.22, 'Faerie Token': 0.3,
             'Zombie Token': 0.35, 'Shapeshifter Token': 0.6, 'Thrull Token': 0.15, 'Decayed Zombie Token': 0.12}
-FV_FIXED = {PIT: 2.5, 'Myr Moonvessel': 0.3}   # Pit-Dweller's undying hands it to an opponent
+FV_FIXED = {'Myr Moonvessel': 0.3}
 RECUR_FV = {'Reassembling Skeleton': 0.3, 'Bloodghast': 0.35, 'Nether Traitor': 0.25, 'Carrier Thrall': 0.45}
 DRAIN_EACH = ('Zulaport Cutthroat', 'Bastion of Remembrance', 'Vindictive Vampire', 'The Meathook Massacre',
               'Syr Konrad, the Grim')
@@ -31,6 +31,8 @@ def fodder_value(g, p):
     d = p.d
     if p.name in FV_FIXED:
         return FV_FIXED[p.name]
+    if p.name == PIT and not outlet(g):
+        return 2.5          # dying with no outlet means its undying return goes to an opponent
     if g.has_undying(p):
         return 0.05 if p.name == "Geralf's Messenger" else 0.1
     if p.name in RECUR_FV:
@@ -70,7 +72,7 @@ def drain_per_death(g, p, mine=True):
     if mine and p is not None:
         if p.name == 'Kokusho, the Evening Star':
             v += 5 * k
-        returns = g.has_undying(p) and not p.token and p.name != PIT
+        returns = g.has_undying(p) and not p.token
         if returns:
             if p.name == "Geralf's Messenger":
                 v += 2
@@ -119,7 +121,7 @@ def choose_target(g, fod):
     mine = [p for p in g.creatures() if p is not fod and p.name != Y]
     # 1. reset an undying creature so it can be sacrificed again
     for p in mine:
-        if p.plus > 0 and 'undying' in g.kws(p) and not p.token and p.name != PIT:
+        if p.plus > 0 and 'undying' in g.kws(p) and not p.token:
             return ('me', p)
     # 2. kill an opposing creature
     killable = [(i, c) for i, c in g.opp_creatures() if g.otough(c) - c.dmg <= 1]
@@ -129,7 +131,7 @@ def choose_target(g, fod):
     # 3. an undying 1-toughness creature of mine with no +1/+1 counter: dies and returns
     if drain_per_death(g, None) > 0:
         for p in mine:
-            if p.plus == 0 and 'undying' in g.kws(p) and g.tough(p) == 1 and not p.token and p.name != PIT:
+            if p.plus == 0 and 'undying' in g.kws(p) and g.tough(p) == 1 and not p.token:
                 return ('me', p)
     # 4. shrink the biggest opposing creature
     opp = g.opp_creatures()
@@ -147,7 +149,7 @@ def choose_target(g, fod):
 def is_free(g, fod, tgt):
     if fod.token and g.has('Nest of Scarabs') and tgt is not None:
         return True
-    und = g.has_undying(fod) and not fod.token and fod.name != PIT
+    und = g.has_undying(fod) and not fod.token
     if und and tgt is not None and tgt[0] == 'me' and tgt[1].plus > 0:
         return True
     if und and g.has('Nest of Scarabs') and tgt is not None:
@@ -171,6 +173,32 @@ def lethal_available(g):
         if iters * drain_per_death(g, fod) >= total_opp_life(g):
             return True
     return sum(per) >= total_opp_life(g) + 3
+
+
+def pit_response(g, p):
+    """Treacherous Pit-Dweller came back from the graveyard: its control-change trigger is on the stack.
+    Sacrifice it in response. With Yawgmoth and spare fodder, first reset it (-1/-1 counter cancels the
+    +1/+1) so it returns again; each return is a new trigger and the old one fizzles."""
+    how = outlet(g)
+    if not how or g.life <= 1:
+        return False
+    depth = g.flags.get('pit_depth', 0)
+    g.flags['pit_depth'] = depth + 1
+    try:
+        if how == 'yawg' and g.life > 3 and depth < 30 and len(g.lib) > 6:
+            others = [q for q in g.creatures() if q is not p and q.name != Y]
+            if others:
+                f = min(others, key=lambda q: (fodder_value(g, q), q.uid))
+                if fodder_value(g, f) <= 0.6:
+                    sac_once(g, f, ('me', p), 'yawg')
+        if p in g.perms:
+            if how == 'yawg' and len(g.lib) > 2:
+                sac_once(g, p, choose_target(g, p), 'yawg')
+            else:
+                g.sac(p)
+    finally:
+        g.flags['pit_depth'] = depth
+    return True
 
 
 def sac_once(g, fod, tgt, how):
@@ -328,7 +356,7 @@ UNDYING = ('Butcher Ghoul', 'Evernight Shade', "Geralf's Messenger", 'Sightless 
 def _loops(g, p_name, mik):
     """Would this nontoken creature come back when sacrificed (a loop piece)?"""
     d = CARDS[p_name]
-    if p_name in (Y, PIT, MIK) or 'C' not in d['types']:
+    if p_name in (Y, MIK) or 'C' not in d['types']:
         return False
     return 'undying' in d['kw'] or (mik and 'Human' not in d['sub'] and 'changeling' not in d['kw'])
 

@@ -2397,6 +2397,7 @@ if (typeof module !== 'undefined') module.exports = CL;
   card('Sightless Ghoul', '3B', 'C', { pt: [2, 2], kw: ['undying', 'cant_block'], sub: ['Zombie', 'Soldier'], threat: 2, role: 'fodder', val: 2 });
   card(PIT, 'BB', 'C', { pt: [4, 3], kw: ['undying'], sub: ['Demon'], threat: 3, role: 'beater', val: 2.5,
     etb: (g, p) => { if (!g.flags.from_gy || !g.living().length) return;
+      if (g.plan.pit_response && g.plan.pit_response(g, p)) return;   // sacrificed in response to the trigger
       const i = g.living().reduce((a, b) => { const ka = [g.opps[a].cr.length, -g.opps[a].life], kb = [g.opps[b].cr.length, -g.opps[b].life]; return kb[0] < ka[0] || (kb[0] === ka[0] && kb[1] < ka[1]) ? b : a; });
       const c = newOC(g.power(p), g.tough(p), {}); c.id = ++g.ocid; c.sick = false; g.leave(p); g.opps[i].cr.push(c);
       g.L(`Treacherous Pit-Dweller went to opponent ${i + 1}.`); } });
@@ -2419,7 +2420,7 @@ if (typeof module !== 'undefined') module.exports = CL;
   const TOKEN_FV = { 'Eldrazi Spawn': 0.1, 'Eldrazi Scion': 0.12, 'Pest Token': 0.12, 'Insect Token': 0.12, 'Rat Token': 0.18,
     'Human Soldier Token': 0.18, 'Snake Token': 0.22, 'Faerie Token': 0.3, 'Zombie Token': 0.35, 'Shapeshifter Token': 0.6,
     'Thrull Token': 0.15, 'Decayed Zombie Token': 0.12 };
-  const FV_FIXED = { [PIT]: 2.5, 'Myr Moonvessel': 0.3 };
+  const FV_FIXED = { 'Myr Moonvessel': 0.3 };
   const RECUR_FV = { 'Reassembling Skeleton': 0.3, Bloodghast: 0.35, 'Nether Traitor': 0.25, 'Carrier Thrall': 0.45 };
   const DRAIN_EACH = ['Zulaport Cutthroat', 'Bastion of Remembrance', 'Vindictive Vampire', 'The Meathook Massacre', 'Syr Konrad, the Grim'];
   const DRAIN_ONE = ['Blood Artist', 'Falkenrath Noble'];
@@ -2431,6 +2432,7 @@ if (typeof module !== 'undefined') module.exports = CL;
     if (p.name === Y) return 99;
     if (p.token) { let v = TOKEN_FV[p.name] ?? 0.3; if (p.name === 'Snake Token' && g.has('Ophiomancer')) v = 0.1; return v; }
     if (p.name in FV_FIXED) return FV_FIXED[p.name];
+    if (p.name === PIT && !outlet(g)) return 2.5;
     if (g.hasUndying(p)) return p.name === "Geralf's Messenger" ? 0.05 : 0.1;
     if (p.name in RECUR_FV) return RECUR_FV[p.name];
     return CARDS[p.name].val;
@@ -2447,7 +2449,7 @@ if (typeof module !== 'undefined') module.exports = CL;
     }
     if (mine && p) {
       if (p.name === 'Kokusho, the Evening Star') v += 5 * k;
-      if (g.hasUndying(p) && !p.token && p.name !== PIT) {
+      if (g.hasUndying(p) && !p.token) {
         if (p.name === "Geralf's Messenger") v += 2;
         if (g.has('Ayara, First of Locthwain') && CARDS[p.name].colors.has('B')) v += k;
       }
@@ -2474,11 +2476,11 @@ if (typeof module !== 'undefined') module.exports = CL;
   }
   function chooseTarget(g, fod) {
     const mine = g.creatures().filter((p) => p !== fod && p.name !== Y);
-    for (const p of mine) if (p.plus > 0 && g.kws(p).has('undying') && !p.token && p.name !== PIT) return ['me', p];
+    for (const p of mine) if (p.plus > 0 && g.kws(p).has('undying') && !p.token) return ['me', p];
     const killable = g.oppCreatures().filter(([, c]) => g.otough(c) - c.dmg <= 1);
     const ov = ([, c]) => g.opower(c) + 2 * c.fly;
     if (killable.length) return ['opp', maxBy(killable, ov)];
-    if (drainPerDeath(g, null) > 0) for (const p of mine) if (p.plus === 0 && g.kws(p).has('undying') && g.tough(p) === 1 && !p.token && p.name !== PIT) return ['me', p];
+    if (drainPerDeath(g, null) > 0) for (const p of mine) if (p.plus === 0 && g.kws(p).has('undying') && g.tough(p) === 1 && !p.token) return ['me', p];
     const opp = g.oppCreatures();
     if (opp.length) return ['opp', maxBy(opp, ov)];
     if (g.has('Nest of Scarabs')) {
@@ -2489,7 +2491,7 @@ if (typeof module !== 'undefined') module.exports = CL;
   }
   function isFree(g, fod, tgt) {
     if (fod.token && g.has('Nest of Scarabs') && tgt) return true;
-    const und = g.hasUndying(fod) && !fod.token && fod.name !== PIT;
+    const und = g.hasUndying(fod) && !fod.token;
     return !!(und && tgt && tgt[0] === 'me' && tgt[1].plus > 0);
   }
   function lethalAvailable(g) {
@@ -2504,6 +2506,21 @@ if (typeof module !== 'undefined') module.exports = CL;
       if (iters * drainPerDeath(g, fod) >= totalOppLife(g)) return true;
     }
     return per.reduce((a, b) => a + b, 0) >= totalOppLife(g) + 3;
+  }
+  function pitResponse(g, p) {
+    const how = outlet(g);
+    if (!how || g.life <= 1) return false;
+    const depth = g.flags.pit_depth || 0; g.flags.pit_depth = depth + 1;
+    try {
+      if (how === 'yawg' && g.life > 3 && depth < 30 && g.lib.length > 6) {
+        const others = g.creatures().filter((q) => q.uid !== p.uid && q.name !== Y);
+        if (others.length) { const f = others.reduce((a, b) => { const fa = fodderValue(g, a), fb = fodderValue(g, b); return fb < fa || (fb === fa && b.uid < a.uid) ? b : a; });
+          if (fodderValue(g, f) <= 0.6) sacOnce(g, f, ['me', p], 'yawg'); }
+      }
+      if (g.perms.includes(p)) { if (how === 'yawg' && g.lib.length > 2) sacOnce(g, p, chooseTarget(g, p), 'yawg'); else g.sac(p); }
+      g.L('You sacrificed Treacherous Pit-Dweller in response to its trigger.');
+    } finally { g.flags.pit_depth = depth; }
+    return true;
   }
   function sacOnce(g, fod, tgt, how) {
     if (how === 'yawg') g.loseLife(1);
@@ -2558,7 +2575,7 @@ if (typeof module !== 'undefined') module.exports = CL;
   const myBoardValue = (g) => g.creatures().filter((p) => !p.token && fodderValue(g, p) > 0.5).reduce((s, p) => s + CARDS[p.name].val, 0);
   const oppPower = (g) => g.oppCreatures().reduce((s, [, c]) => s + Math.max(0, g.opower(c)), 0);
   const hasFodder = (g) => g.creatures().some((p) => p.name !== Y);
-  const loops = (g, n, mik) => { const d = CARDS[n]; if ([Y, PIT, MIK].includes(n) || !d.types.has('C')) return false;
+  const loops = (g, n, mik) => { const d = CARDS[n]; if ([Y, MIK].includes(n) || !d.types.has('C')) return false;
     return d.kw.has('undying') || (mik && !d.sub.has('Human') && !d.kw.has('changeling')); };
   function comboBonus(g, n) {
     const mik = g.has(MIK) || n === MIK;
@@ -2830,7 +2847,7 @@ if (typeof module !== 'undefined') module.exports = CL;
     name: 'yawgmoth', cmd: Y,
     start_main_human: (g) => { if (g.has('Black Market Connections') && g.flags.bmc_done !== g.round) g.flags.bmc_pending = g.round; }, fodder_value: fodderValue, protected: isProtected, main, combat, respond_removal: respondRemoval,
     respond_wipe: respondWipe, opp_end_step: oppEndStep, blocks: (g, atk) => defaultBlocks(g, atk),
-    tutor_pick: tutorPick,
+    tutor_pick: tutorPick, pit_response: pitResponse,
     attack_options: (g) => g.creatures().some((p) => p.name !== Y && canAttack(g, p)),
     // used by the human controls
     lib: { Y, AG, outlet, chooseFodder, chooseTarget, sacOnce, yawgLoop, fodderValue, castable, meathookX, bestGyCreature, coffers,

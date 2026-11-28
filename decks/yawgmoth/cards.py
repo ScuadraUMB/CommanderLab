@@ -466,6 +466,8 @@ card('Sightless Ghoul', '3B', 'C', pt=(2, 2), kw={'undying', 'cant_block'}, sub=
 # Undying. When it enters from your graveyard, target opponent gains control of it.
 def _pit(g, p):
     if g.flags.get('from_gy') and g.living():
+        if hasattr(g.plan, 'pit_response') and g.plan.pit_response(g, p):
+            return                       # sacrificed in response to the control-change trigger
         from engine.core import OC
         i = min(g.living(), key=lambda j: (len(g.opps[j].cr), -g.opps[j].life))
         c = OC(g.power(p), g.tough(p)); c.tapped = False

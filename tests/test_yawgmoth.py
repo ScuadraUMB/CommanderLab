@@ -146,7 +146,11 @@ except Win:
 check('Yawgmoth + Mikaeus + 2 non-Humans + Zulaport kills the table', won)
 # Pit-Dweller: undying return goes to an opponent
 g = fresh('archenemy'); p = g.enter(PIT); g.sac(p)
-check('Pit-Dweller returns under an opponent\'s control', not g.mine(PIT) and any(c.p == 5 and c.t == 4 for i, c in g.opp_creatures()))
+check('Pit-Dweller with no outlet returns under an opponent\'s control', not g.mine(PIT) and any(c.p == 5 and c.t == 4 for i, c in g.opp_creatures()))
+g = fresh('archenemy'); g.enter(Y); g.enter('Zulaport Cutthroat'); p = g.enter(PIT); before = sum(o.life for o in g.opps); g.sac(p)
+check('Pit-Dweller with Yawgmoth: sacrificed in response, never donated', not g.opp_creatures() and PIT in g.gy and sum(o.life for o in g.opps) == before - 6)
+g = fresh('archenemy'); g.enter(Y); g.enter('Zulaport Cutthroat'); g.enter('Butcher Ghoul'); p = g.enter(PIT); g.sac(p)
+check('Pit-Dweller + Butcher Ghoul with Yawgmoth: reset and loop, never donated', not g.opp_creatures() and all(o.life <= 36 for o in g.opps))
 # Endrek: X Thrulls per creature spell, sacrificed at 7+
 g = fresh(); g.enter('Endrek Sahr, Master Breeder'); g.pool = ['B'] * 10
 g.hand = ['Ravenous Chupacabra', 'Sightless Ghoul']; g.cast('Ravenous Chupacabra')
