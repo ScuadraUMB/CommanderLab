@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nekusar Trainer</title>
+<title>Commander Lab Trainer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -128,6 +128,12 @@ tr.me td{background:rgba(224,176,74,.12)}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 details.help{color:var(--mut);font-size:14px}
 details.help summary{cursor:pointer;min-height:32px}
+.ocr{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.oc{font-size:13px;background:#2b2238;border:1px solid var(--edge);border-radius:5px;padding:1px 6px}.oc.tapped{opacity:.5;text-decoration:line-through}
+.status .ph{color:var(--gold);font-weight:600}
+.otext{white-space:pre-line}
+.lchip.ok{border-color:var(--gold)}
+.custom{flex-basis:100%;background:var(--felt);border:1px solid var(--gold);border-radius:10px;padding:10px 12px}.custom p{margin:0 0 8px}.custom label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}
+.bar .ask{flex-basis:100%}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.side{order:2}}
 @media(max-width:600px){.opps{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.opp{padding:8px}.oh{flex-direction:column;align-items:flex-start;gap:2px}.oh b{font-size:22px}.om{font-size:13px}.card{width:calc(50% - 4px);min-height:84px}header h1{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.card.on{transform:none}.pbar i{transition:none}}
@@ -138,7 +144,7 @@ details.help summary{cursor:pointer;min-height:32px}
   <h1>Nekusar <span>Trainer</span></h1>
   <div class="ctl">
     <select id="mode" aria-label="Opponents"><option value="goldfish">Goldfish (no interaction)</option><option value="archenemy">Archenemy table</option></select>
-    <select id="deck" aria-label="Deck list"><option value="four">4-swap list</option><option value="original">Original list</option></select>
+    <select id="deck" aria-label="Deck"><option value="four">Nekusar · 4-swap list</option><option value="original">Nekusar · original list</option><option value="yawgmoth">Yawgmoth, Thran Physician</option></select>
     <label class="tg"><input type="checkbox" id="ana" checked> Grade my moves</label>
     <label class="tg"><input type="checkbox" id="auto"> Auto-tap</label>
     <label class="tg"><input type="checkbox" id="hold"> Hold priority</label>
@@ -164,9 +170,9 @@ details.help summary{cursor:pointer;min-height:32px}
       <p>At every choice, each legal option is played to the end of the game a few hundred times by the same AI that ran the deck simulations. Your library is reshuffled for every playout, so the coach never knows your next draw. Every option sees the same set of futures, so differences come from the choice, not luck.</p>
       <p>Goldfish mode scores the average turn you kill all three opponents (unfinished games count as turn 17). Archenemy mode scores your chance to win, with opponents aiming removal, counters and attacks at you based on the salt of what you've cast.</p>
       <p>Grades come from how much worse your move did than the best one, after allowing for sampling noise: Best, Excellent, Good, Inaccuracy, Mistake or Blunder. Accuracy averages your moves the way a chess analysis does.</p>
-      <p>Tap lands and mana rocks yourself: the mana floats until you spend it or end your turn. A Signet needs {1} of floating mana. With auto-tap on, any shortfall is tapped for you. Tapping isn't graded directly, but tapping the wrong colors shows up in the grade of your next move.</p>
+      <div id="helpdeck"><p>Tap lands and mana rocks yourself: the mana floats until you spend it or end your turn. A Signet needs {1} of floating mana. With auto-tap on, any shortfall is tapped for you. Tapping isn't graded directly, but tapping the wrong colors shows up in the grade of your next move.</p>
       <p>With hold priority on, your spells wait on the stack so you can respond with instants or abilities (Twincast, Galvanic Iteration, Vision Skeins, Wheel and Deal, Dark Ritual, Jace's Archivist, Magus of the Wheel, Mikokoro). Letting things resolve is graded like any other choice.</p>
-      <p>Held counterspells and Deflecting Swat fire automatically when something important is targeted. "Best" means best for this AI's follow-up play, so an unusual line it would never take can be graded harshly.</p>
+      <p>Held counterspells and Deflecting Swat fire automatically when something important is targeted. "Best" means best for this AI's follow-up play, so an unusual line it would never take can be graded harshly.</p></div>
     </details>
   </aside>
 </main>
@@ -175,6 +181,10 @@ details.help summary{cursor:pointer;min-height:32px}
 <script>/*ENGINE*/</script>
 <script>/*HUMAN*/</script>
 <script>/*TEXT*/</script>
+<script>/*CLCORE*/</script>
+<script>/*CLDECKS*/</script>
+<script>/*CLHUMAN*/</script>
+<script>/*CLUI*/</script>
 <script>/*UI*/</script>
 </body>
 </html>

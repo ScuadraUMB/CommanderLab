@@ -349,6 +349,7 @@ function render() {
 
 // ---------------------------------------------------------------- events
 document.addEventListener('click', (e) => {
+  if (CLUI.S.active) { const bb = e.target.closest('button'); if (bb && bb.id === 'newg') { CLUI.newGame(); return; } CLUI.onClick(e); return; }
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.act) { choose('main', b.dataset.act); return; }
   if (b.dataset.mull) { choose('mull', b.dataset.mull); return; }
@@ -378,14 +379,32 @@ document.addEventListener('click', (e) => {
 });
 function readSettings() { S.mode = $('mode').value; S.deck = $('deck').value; S.analysis = $('ana').checked; S.auto = $('auto').checked; S.hold = $('hold').checked; }
 ['auto', 'hold'].forEach((id) => $(id).addEventListener('change', () => { S.auto = $('auto').checked; S.hold = $('hold').checked; S.cache = null; S.hint = null; render(); save(); }));
-$('ana').addEventListener('change', () => { S.analysis = $('ana').checked; render(); save(); });
-['mode', 'deck'].forEach((id) => $(id).addEventListener('change', () => { readSettings(); newGame(Math.floor(Math.random() * 1e9)); save(); }));
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { S.sel = null; S.src = null; render(); } });
+$('ana').addEventListener('change', () => { if (CLUI.S.active) { CLUI.setAnalysis($('ana').checked); return; } S.analysis = $('ana').checked; render(); save(); });
+document.addEventListener('change', (e) => { if (CLUI.S.active) CLUI.onChange(e); });
+function useNekusar() {
+  CLUI.S.active = false;
+  document.querySelector('header h1').innerHTML = 'Nekusar <span>Trainer</span>'; document.title = 'Nekusar Trainer';
+  for (const id of ['auto', 'hold']) $(id).closest('label').style.display = '';
+  $('helpdeck').innerHTML = NEK_HELP;
+}
+const NEK_HELP = $('helpdeck').innerHTML;
+function lastDeck(v) { try { if (v) localStorage.setItem('commander-lab-deck', v); return localStorage.getItem('commander-lab-deck'); } catch (e) { return null; } }
+$('mode').addEventListener('change', () => { if (CLUI.S.active) { CLUI.newGame(); return; } readSettings(); newGame(Math.floor(Math.random() * 1e9)); save(); });
+$('deck').addEventListener('change', () => {
+  const v = $('deck').value; lastDeck(v);
+  if (CLUI.DECKS[v]) { CLUI.activate(v, CLUI.load()); return; }
+  if (CLUI.S.active) useNekusar();
+  readSettings(); newGame(Math.floor(Math.random() * 1e9)); save();
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (CLUI.S.active) { CLUI.S.sel = null; CLUI.S.custom = null; CLUI.render(); return; } S.sel = null; S.src = null; render(); } });
 
 // ---------------------------------------------------------------- persistence
 function snap() { return { seed: S.seed, mode: S.mode, deck: S.deck, analysis: S.analysis, auto: S.auto, hold: S.hold, keys: S.keys, decisions: S.decisions }; }
 function save() { try { localStorage.setItem('nekusar-trainer', JSON.stringify(snap())); } catch (e) {} }
 function start(data) {
+  if (data && data.cl) { $('deck').value = data.cl.deck; CLUI.activate(data.cl.deck, data.cl); return; }
+  const ld = lastDeck();
+  if (ld && CLUI.DECKS[ld]) { $('deck').value = ld; CLUI.activate(ld, CLUI.load()); return; }
   let d = data && data.keys ? data : null;
   if (!d) { try { d = JSON.parse(localStorage.getItem('nekusar-trainer') || 'null'); } catch (e) { d = null; } }
   if (d && d.keys) {
@@ -396,7 +415,7 @@ function start(data) {
     S.decisions = saved; render();
   } else newGame(Math.floor(Math.random() * 1e9));
 }
-window.claude?.hot?.snapshot?.(() => snap());
+window.claude?.hot?.snapshot?.(() => (CLUI.S.active ? { cl: CLUI.snap() } : snap()));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 window.__S = S;
 }
