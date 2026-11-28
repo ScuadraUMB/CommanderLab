@@ -4,6 +4,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 from decks.yawgmoth.run import *
 from engine.core import LANDS
+DECK = 'yawgmoth'
 
 
 def metrics(res):
@@ -24,11 +25,16 @@ if __name__ == '__main__':
     for c in sorted({c for c in MAIN if c not in LANDS}):
         d = list(MAIN); d[d.index(c)] = 'BLANK'; variants['-' + c] = d
     d = list(MAIN); d[d.index('Swamp')] = 'BLANK'; variants['-1 land (Swamp)'] = d
-    out = {}
+    part = os.path.join(ROOT, 'results', DECK, 'exp2_partial.json')
+    out = json.load(open(part)) if os.path.exists(part) else {}
     for k, (name, deck) in enumerate(variants.items()):
+        if name in out:
+            continue
         Pg = dict(BASE); Pg['mode'] = 'goldfish'
         Pa = dict(BASE); Pa['mode'] = 'archenemy'
         out[name] = dict(g=metrics(simulate(deck, Pg, NG, pool=pool)), a=metrics(simulate(deck, Pa, NA, pool=pool)))
         print(k, name, round(out[name]['g']['turn'], 3), round(out[name]['a']['win'], 4), round(time.time() - t0), flush=True)
-    json.dump(out, open(os.path.join(ROOT, 'results', 'yawgmoth', 'exp2.json'), 'w'))
+        json.dump(out, open(part, 'w'))           # checkpoint after every variant
+    json.dump(out, open(os.path.join(ROOT, 'results', DECK, 'exp2.json'), 'w'))
+    os.remove(part)
     print('done', round(time.time() - t0))
