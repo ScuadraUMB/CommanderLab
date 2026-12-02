@@ -110,6 +110,10 @@ card('Library of Leng', '1', 'A', 0.30, 0, 'engine', nomax=True)
 card('The Locust God', '4UR', 'C', 0.60, 6, 'engine')
 card('Whirlpool Warrior', '2U', 'C', 0.40, 3, 'engine')
 card('BLANK', '0', 'X', 0.0, 0, 'blank')
+# Underworld Breach: until end of turn, each nonland card in your graveyard has escape (its mana cost
+# plus exile three other cards from your graveyard). Sacrifice it at the beginning of the end step.
+# Escaped instants and sorceries go back to the graveyard, so a wheel can be recast while fuel lasts.
+card('Underworld Breach', '1R', 'E', 1.60, 6, 'breach', gc=True)
 # candidate adds
 card('Wheel of Fortune', '2R', 'S', 1.2816, 0, 'wheel', wk='discard7')
 card('Timetwister', '2U', 'S', 1.5771, 0, 'wheel', wk='shuffle7')
@@ -160,7 +164,7 @@ def load_deck(path):
         if line.startswith('//'):
             sec = line[2:].strip().upper()
             continue
-        m = re.match(r'(\d+)\s+(.+?)\s+\(', line)
+        m = re.match(r'(\d+)\s+(.+?)(?:\s+\(|\s*$)', line)
         n, name = int(m.group(1)), m.group(2)
         if sec == 'COMMANDER':
             cmd = name
@@ -491,6 +495,25 @@ class Game:
         return (self.my_active and not self.kess_used and n in self.gy
                 and self.has('Kess, Dissident Mage'))
 
+    def breach_on(self):
+        return self.my_active and self.has('Underworld Breach')
+
+    def breach_fuel(self, n):
+        return len(self.gy) - 1 >= 3 if n in self.gy else len(self.gy) >= 3
+
+    def breach_exile(self, n):
+        """Exile three other cards from the graveyard: lands and dead cards first, wheels and Dark Ritual last."""
+        def keep(c):
+            d = CARDS.get(c)
+            if c in LANDS or d is None:
+                return 0
+            if d['role'] in ('wheel', 'ritual', 'galvanic'):
+                return 3 + d['g'] * 0.01
+            return 1 + d['salt'] * 0.1
+        for c in sorted(self.gy, key=keep)[:3]:
+            self.gy.remove(c)
+        self.casts['Breach exile (cards)'] += 3
+
     def kess_take(self, n):
         self.gy.remove(n)
         self.kess_used = True
@@ -512,6 +535,18 @@ class Game:
                     self.on_noncreature_cast()
                     self.pool = trial
                     return self.pay(g, pips, reserve)
+        while self.breach_on() and 'Dark Ritual' in self.gy and len(self.gy) - 1 >= 3 + getattr(self, 'breach_need', 0):
+            trial = self.solve(self.pool, 0, ['B'])
+            if trial is None:
+                break
+            trial = trial + [('B', 'X')] * 3
+            self.gy.remove('Dark Ritual'); self.breach_exile('Dark Ritual'); self.gy.append('Dark Ritual')
+            self.casts['Dark Ritual (escaped)'] += 1
+            self.A += CARDS['Dark Ritual']['salt']
+            self.on_noncreature_cast()
+            self.pool = trial
+            if self.pay(g, pips, reserve):
+                return True
         if self.kess_ok('Dark Ritual'):
             trial = self.solve(self.pool, 0, ['B'])
             if trial is not None:
@@ -812,6 +847,11 @@ class Game:
             for c in sorted(set(self.gy)):
                 if c in CARDS and CARDS[c]['role'] == 'wheel' and c != 'Echo of Eons':
                     base.append(('kess', c))
+        if self.breach_on() or ('Underworld Breach' in self.hand and self.my_active):
+            z = 'breach' if self.breach_on() else 'breach_cast'
+            for c in sorted(set(self.gy)):
+                if c in CARDS and CARDS[c]['role'] == 'wheel' and self.breach_fuel(c):
+                    base.append((z, c))
         for n in ("Jace's Archivist", 'Magus of the Wheel'):
             for p in self.perms:
                 if p['n'] == n and (not p['sick'] or self.haste()):
@@ -874,7 +914,32 @@ class Game:
             self.casts[n + ' (activation)'] += 1
             return True
         d = CARDS[n]
-        if zone == 'hand':
+        if zone == 'breach_cast':
+            bg, bp = self.cost_of('Underworld Breach')
+            g0, p0 = self.cost_of(n)
+            if self.solve(self.pool, bg + g0, bp + p0, reserve) is None and 'Dark Ritual' not in self.hand \
+                    and 'Dark Ritual' not in self.gy:
+                return False
+            if not self.cast('Underworld Breach', reserve=reserve):
+                return False
+            if not self.has('Underworld Breach'):
+                return True          # countered
+            zone = 'breach'
+        if zone == 'breach':
+            if n not in self.gy or not self.breach_fuel(n):
+                return False
+            g, p = self.cost_of(n)
+            self.gy.remove(n)              # on the stack; keep three cards back for its escape cost
+            self.breach_need = 3
+            try:
+                paid = self.ritual_help(g, p, reserve)
+            finally:
+                self.breach_need = 0
+            if not paid or len(self.gy) < 3:
+                self.gy.append(n)
+                return False
+            g, p = 0, []
+        elif zone == 'hand':
             g, p = self.cost_of(n)
         elif zone == 'fb':
             g, p = self.cost_of(n, d['fb'])
@@ -889,6 +954,9 @@ class Game:
             return False
         if zone == 'hand':
             self.hand.remove(n)
+        elif zone == 'breach':
+            self.breach_exile(n)
+            self.casts['Escaped: ' + n] += 1
         else:
             self.gy.remove(n)
             if zone == 'kess':
@@ -905,7 +973,7 @@ class Game:
                 self.on_noncreature_cast()
                 copies += 1
         if self.opp_counters(n):
-            if zone == 'hand':
+            if zone in ('hand', 'breach'):
                 self.gy.append(n)
             return True
         for _ in range(copies):
@@ -1194,6 +1262,8 @@ class Game:
                 self.draw_me(1)
 
     def end_step_me(self):
+        if self.has('Underworld Breach'):
+            self.remove_perm('Underworld Breach')
         if self.has('Fevered Visions'):
             self.draw_me(1)
         if self.has('Kuja, Genome Sorcerer') and not self.trance:
