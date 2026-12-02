@@ -26,3 +26,11 @@ Result: Breach is about a blank here. It is cast in about 2% of games. The deck 
 wheels from hand, and Breach needs a wheel in the graveyard, 4+ cards there and 2 extra mana at once.
 The +1.0 for the Propaganda slot is cutting Propaganda (it scored slightly negative in the old card-value run),
 not Breach adding value.
+
+## Sigil of Sleep vs Incendiary Command (2 Dec 2026, same seeds)
+| Change | Archenemy win (Δ pts) | Goldfish turn (Δ) |
+|---|---|---|
+| Blank for Sigil of Sleep | −0.5 ± 0.2 | 0.00 |
+| Incendiary Command for Sigil of Sleep | −0.0 ± 0.2 | −0.03 |
+| Incendiary Command for Khorvath's Fury | −0.1 ± 0.2 | +0.01 |
+A tie: Incendiary is a slightly faster goldfish card, Sigil a slightly better card with interaction.
